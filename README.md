@@ -1,2 +1,43 @@
 # monthly-budget
-Monthly Budget Dashboard
+
+Monthly Budget Dashboard: totals, a month-by-month strip and a Sankey diagram of where the money goes, fed by your own Google Sheet, a CSV file or sample data.
+
+**Only sample data belongs in this repository.** A published GitHub Pages site is public. Your real budget stays in your Google Sheet, and only people you share the sheet with can open it.
+
+## Turn on GitHub Pages
+
+1. GitHub Free only publishes public repositories. If this one is private: Settings > General > Danger Zone > Change visibility.
+2. Settings > Pages > Source: **Deploy from a branch**, branch **main**, folder **/ (root)**, Save.
+3. After a few minutes the dashboard is at <https://mlwithsandy.github.io/monthly-budget/>.
+
+## Connect Google Sheets
+
+Until this is done, the page works with sample data and CSV files only.
+
+1. In [Google Cloud](https://console.cloud.google.com/), create a project and [enable the Google Sheets API](https://console.cloud.google.com/apis/library/sheets.googleapis.com).
+2. In [Google Auth Platform](https://console.cloud.google.com/auth/overview), register the app with audience **External**. Under Audience, add each person's Google address as a test user.
+3. Under Clients, create a client of type **Web application** with the authorized JavaScript origin `https://mlwithsandy.github.io` (no path).
+4. Put the client ID in `config.js`. The ID is not a secret. Do not add the client secret; it is not used.
+
+Each visit asks which Google account to use. The sign-in is kept in memory only and ends when the page is closed or reloaded.
+
+To go straight to one sheet, bookmark `https://mlwithsandy.github.io/monthly-budget/?sheet=<sheet ID>`, or use Copy link in Settings.
+
+## The sheet
+
+A tab named `Budget` with the headings in `dummy-budget.csv`. Settings can add one to your sheet for you.
+
+- **Month**: such as `2026-12`; blank means every month.
+- **Type**: Income, Deduction, Expense, Savings or Note.
+- **Frequency** (optional): Recurring or One-off; blank decides automatically.
+
+Before saving, the page checks that the row has not changed in the sheet since it was read.
+
+## Files
+
+- `index.html`: the page
+- `sheets.js`: Google sign-in, reading and saving
+- `config.js`: the OAuth client ID
+- `dummy-budget.csv`: made-up data in the sheet's format
+
+Icons are from [Lucide](https://lucide.dev), see `lucide-LICENSE.txt`.
