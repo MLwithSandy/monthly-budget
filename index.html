@@ -441,7 +441,7 @@ async function server(fn,ops){
   mem=mem.filter(x=>!ops.some(o=>!o.now&&o.row===x.row))}
  return{rows:mem.map(x=>({row:x.row,v:[...x.v]}))}}
 function setBusy(b){busy=b;document.querySelectorAll('#edit button,#refresh').forEach(e=>e.disabled=b)}
-const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}, read at ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`:from+' Changes here are not saved.';
+const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last refreshed: ${new Date().toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}`:from+' Changes here are not saved.';
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
