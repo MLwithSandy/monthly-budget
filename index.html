@@ -175,8 +175,9 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 </section></div>
 <div id="tip" role="tooltip"></div>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<script src="config.js"></script>
-<script src="sheets.js"></script>
+<!-- raise v whenever config.js or sheets.js changes, so browsers do not run an old copy -->
+<script src="config.js?v=4"></script>
+<script src="sheets.js?v=4"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
