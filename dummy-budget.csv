@@ -46,5 +46,3 @@ Month,Type,Who,Level 1,Level 2,Level 3,Level 4,Level 5,Level 6,Level 7,Amount,Fr
 2026-10,Expense,,Transport,Car,New tyres,,,,,420,
 2026-12,Expense,,Family,Presents,,,,,,350,
 2026-12,Income,My wife,Bonus,,,,,,,800,
-,Note,,Regular income,Pay is entered before deductions. Payroll deductions come off before the money reaches the household budget.,,,,,,,
-,Note,,Yearly bills,"Car insurance is paid once a year, so it is entered in the month it is due.",,,,,,,
