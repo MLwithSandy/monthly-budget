@@ -156,10 +156,51 @@ window.BudgetSheets = (() => {
     return read(await open(link));
   }
 
+  // One set for the sheet, shared by everyone who opens it: a row for each preference
+  const PREFS = ['Include income from', 'Levels shown', 'Appearance', 'Currency', 'Values shown as'];
+  const PREF_HEAD = ['Preference', 'Value'];
+
+  async function prefsTab(id) {
+    const all = (await book(id)).sheets.map(s => s.properties), tabs = all.filter(p => p.gridProperties?.rowCount);
+    const q = new URLSearchParams(tabs.map(p => ['ranges', a1(p.title) + '!1:1']));
+    const heads = tabs.length ? (await api(API + id + '/values:batchGet?' + q)).valueRanges : [];
+    for (let i = 0; i < tabs.length; i++) {
+      const head = (heads[i].values?.[0] || []).map(h => String(h).trim().toLowerCase());
+      if (!PREF_HEAD.every((h, c) => head[c] === h.toLowerCase())) continue;
+      const grid = await values({ id, tab: tabs[i] }, 'UNFORMATTED_VALUE');
+      const rows = PREFS.map(p => grid.findIndex((g, n) => n && String(g[0] ?? '').trim().toLowerCase() === p.toLowerCase()));
+      return { all, sheetId: tabs[i].sheetId, rows, v: rows.map(r => r < 0 ? '' : String(grid[r][1] ?? '').trim()) };
+    }
+    return { all };
+  }
+
+  /** The saved preferences in the order of PREFS, or null if there are none yet. */
+  const getPrefs = async link => (await prefsTab(idOf(link))).v || null;
+
+  /** Saves in the background, so it never opens a sign-in window: an expired sign-in is reported instead. */
+  async function savePrefs(link, now) {
+    if (!token || Date.now() >= expires) throw new Error('EXPIRED');
+    const id = idOf(link), t = await prefsTab(id), requests = [];
+    const line = (v, bold) => ({ values: v.map(x => ({ userEnteredValue: { stringValue: x }, userEnteredFormat: { numberFormat: { type: 'TEXT' }, ...(bold && { textFormat: { bold } }) } })) });
+    if (!t.v) {
+      let title = 'Preferences', sheetId = 2;
+      for (let n = 2; t.all.some(p => p.title.toLowerCase() === title.toLowerCase()); n++) title = 'Preferences ' + n;
+      while (t.all.some(p => p.sheetId === sheetId)) sheetId++;
+      requests.push(
+        { addSheet: { properties: { sheetId, title, gridProperties: { rowCount: 50, columnCount: 2, frozenRowCount: 1 } } } },
+        { updateCells: { start: { sheetId, rowIndex: 0, columnIndex: 0 }, rows: [line(PREF_HEAD, true), ...PREFS.map((p, i) => line([p, now[i]]))], fields: 'userEnteredValue,userEnteredFormat' } });
+    } else {
+      now.forEach((x, i) => { if (t.rows[i] >= 0 && x !== t.v[i]) requests.push(put(t.sheetId, t.rows[i], 1, x, true)); });
+      const add = PREFS.flatMap((p, i) => t.rows[i] < 0 ? [line([p, now[i]])] : []);
+      if (add.length) requests.push({ appendCells: { sheetId: t.sheetId, rows: add, fields: 'userEnteredValue,userEnteredFormat.numberFormat' } });
+    }
+    if (requests.length) await api(API + id + ':batchUpdate', { requests });
+  }
+
   const actions = { getData: async link => read(await open(link)), addBudgetTab, save };
   return {
     ready: !!window.BUDGET_CLIENT_ID,
     call: async (fn, link, ops) => { idOf(link); await signIn(); return actions[fn](link, ops); },
-    whoami, forget
+    whoami, forget, getPrefs, savePrefs
   };
 })();

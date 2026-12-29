@@ -25,11 +25,13 @@ To go straight to one sheet, bookmark `https://mlwithsandy.github.io/monthly-bud
 
 ## The sheet
 
-A tab named `Budget` with the headings in `dummy-budget.csv`. Settings can add one to your sheet for you.
+A tab named `Budget` with the headings in `dummy-budget.csv`. The Settings panel can add one to your sheet for you.
 
 - **Month**: such as `2026-12`; blank means every month.
 - **Type**: Income, Deduction, Expense or Savings.
 - **Frequency** (optional): Recurring or One-off; blank decides automatically.
+
+Settings such as included incomes, levels, appearance, currency and amounts or % are saved in a tab named `Preferences`, which the page adds the first time one is changed. It holds one set, shared by everyone who uses the sheet.
 
 Before saving, the page checks that the row has not changed in the sheet since it was read.
 
