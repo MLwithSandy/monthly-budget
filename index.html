@@ -139,7 +139,7 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 </div><div class="ways"><h3><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>View</h3><div id="view" hidden><fieldset><legend>Include income from</legend><div class="ppl" id="ppl"></div></fieldset>
 <label>Levels shown<select id="depth"></select></label></div>
 <div><label>Appearance<select id="theme"><option value="">Same as my device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
-<div><label>Currency<select id="cur"><option value="$">$ Dollar</option><option value="€">€ Euro</option><option value="£">£ Pound</option><option value="₹">₹ Rupee</option><option value="CHF ">CHF Swiss franc</option><option value="">No symbol</option></select></label></div></div></div></dialog>
+<div><label>Currency<select id="cur"><option value="$">$ Dollar</option><option value="€">€ Euro</option><option value="£">£ Pound</option><option value="₹">₹ Rupee</option><option value="CHF ">CHF Swiss franc</option><option value="">No symbol</option></select></label></div><p id="pst" class="soft" role="status"></p></div></div></dialog>
 <div id="app" hidden>
 <section class="band bar" id="bar" hidden aria-label="Options">
 
@@ -176,8 +176,8 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <div id="tip" role="tooltip"></div>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <!-- raise v whenever config.js or sheets.js changes, so browsers do not run an old copy -->
-<script src="config.js?v=4"></script>
-<script src="sheets.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="sheets.js?v=5"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -278,7 +278,7 @@ function setRows(data){
  $('i0').replaceChildren(...['',...new Set([...months,...run(addM(here,-6),addM(here,18))].sort())].map(m=>new Option(monthName(m),m)));
  const ppl=[...new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who))];off=new Set([...off].filter(p=>ppl.includes(p)));
  $('ppl').replaceChildren(...ppl.map((p,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='who'+i;c.checked=!off.has(p);
-  c.onchange=()=>{c.checked?off.delete(p):off.add(p);draw()};l.append(c,p);return l}));
+  c.onchange=()=>{c.checked?off.delete(p):off.add(p);draw();keep()};l.append(c,p);return l}));
  const deep=Math.max(1,...rows.filter(r=>!r.inc).map(r=>r.path.length)),d=store('depth')||'10';
  $('depth').replaceChildren(...Array.from({length:deep},(_,i)=>new Option(i+4,i+4)));$('depth').value=Math.min(+d,deep+3);
  const dl=(id,vals)=>{const e=document.createElement('datalist');e.id=id;e.append(...[...new Set(vals.filter(Boolean))].sort().map(v=>new Option(v,v)));return e};
@@ -449,22 +449,38 @@ async function server(fn,ops){
 function setBusy(b){busy=b;document.querySelectorAll('#edit button,#refresh').forEach(e=>e.disabled=b)}
 const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}, read at ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`:from+' Changes here are not saved.';
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
-async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));say(stamp())}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
+async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
-function show(d){$('month').replaceChildren();shown='';$('bar').hidden=!link;hues.clear();folded.clear();off.clear();sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;take(d);say(stamp())}
+function show(d,p){$('month').replaceChildren();shown='';$('bar').hidden=!link;hues.clear();folded.clear();off.clear();if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;take(d);say(stamp())}
+// the view settings live in the sheet as one shared set; without a sheet they stay in this browser
+let want=null,keeping=false,prefsOk=false;
+const pickOpt=(id,t)=>[...$(id).options].find(o=>[o.value.trim(),o.text].some(x=>x.toLowerCase()===t.toLowerCase()));
+function usePrefs([who,levels,look,cur,unit],data){const o=pickOpt('theme',look),c=pickOpt('cur',cur);
+ if(look&&o){$('theme').value=o.value;store('theme',o.value||null);theme(o.value)}
+ if(cur&&c){$('cur').value=c.value;store('cur',c.value)}
+ if(/^\d+$/.test(levels)&&+levels>3)store('depth',levels);if(unit)markUnit(unit==='%');
+ if(who&&!/^everyone$/i.test(who)){const on=who.split(';').map(x=>x.trim());off=new Set(data.filter(r=>/^inc/i.test(r.v[1])&&!on.includes(r.v[2])).map(r=>r.v[2]))}}
+function keep(){if(!web||!link||!prefsOk)return;const ppl=[...new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who))],text=id=>$(id).selectedOptions[0].text;
+ want=[link,[off.size?ppl.filter(p=>!off.has(p)).join('; ')||'No one':'Everyone',store('depth')||'10',text('theme'),text('cur'),asPct?'%':'Amounts']];flush()}
+async function flush(){if(keeping)return;keeping=true;
+ while(want){const w=want;try{$('pst').textContent='Saving preferences…';await BudgetSheets.savePrefs(...w);if(want===w)want=null;$('pst').textContent='Saved in the sheet’s Preferences tab.'}
+  catch(e){if(want!==w)continue;$('pst').textContent=e.message==='EXPIRED'||/expired/.test(e.message)?'Your Google sign-in has expired. These changes are saved the next time you reload or save.':'Not saved in the sheet: '+e.message;break}}
+ keeping=false}
 const gerr=t=>$('gerr').textContent=t;
 const sheetId=t=>/\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(t)?.[1]||(/^[\w-]{20,}$/.test(t)?t:'');
 const switcher=()=>{const id=link&&sheetId(link)||sheetId($('link').value.trim());if(app&&!web)$('other').href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(app+(id?'?sheet='+id:''))};
 // puts the open sheet in the browser address, so a bookmark comes back to it
 function address(){const id=link&&sheetId(link);$('share').hidden=!id||!app;if(id&&app)$('dash').value=app+'?sheet='+id;switcher();if(web)return history.replaceState(null,'',app+(id?'?sheet='+id:''));try{google.script.history.replace(null,id?{sheet:id}:{})}catch{}}
 async function openSheet(fn){const was=link,b=[$('go'),$('mk')];link=$('link').value.trim();gerr('');b.forEach(e=>e.disabled=true);$('go').textContent='Opening…';
- try{const d=await server(fn);$('mk').hidden=true;show(d);address();if(web)me(await BudgetSheets.whoami().catch(()=>({})))}
+ try{const d=await server(fn);let p=null,w={};if(web){want=null;prefsOk=true;$('pst').textContent='Changes to these are saved in the sheet’s Preferences tab, for everyone who uses it.';
+   [w,p]=await Promise.all([BudgetSheets.whoami().catch(()=>({})),BudgetSheets.getPrefs(link).catch(()=>{prefsOk=false;$('pst').textContent='The saved preferences could not be read, so changes to these stay on this device.'})])}
+  $('mk').hidden=true;show(d,p);address();if(web)me(w)}
  catch(e){link=was;$('share').hidden=!link;if($('app').hidden)say('The sheet did not open. See Settings.',true);if(!$('gate').open)$('gate').showModal();const no=/NOTAB/.test(e.message);$('mk').hidden=!no;gerr(no?'This sheet has no tab with the budget headings yet. You can add one with sample rows; your other tabs stay as they are.':e.message)}
  finally{b.forEach(e=>e.disabled=false);$('go').textContent=OPEN}}
 function local(rows,text){link='';from=text;mem=rows;show({rows:mem.map(x=>({row:x.row,v:[...x.v]}))});if(remote||web)address()}
 async function commit(ops,done){
  if(busy)return;setBusy(true);say('Saving…');$('err').textContent='';
- try{take(await server('save',ops));closeForm();say(done+' '+stamp())}
+ try{take(await server('save',ops));closeForm();say(done+' '+stamp());flush()}
  catch(e){const stale=/CHANGED/.test(e.message),t=stale?'Someone changed that row in the sheet, so nothing was saved. The latest rows are loaded now. Please make your change again.':'Not saved: '+e.message;
   if(stale){closeForm();try{take(await server('getData'))}catch{}}
   say(t,true);$('err').textContent=t}
@@ -484,20 +500,21 @@ $('f').onsubmit=e=>{e.preventDefault();const inc=pay($('i1').value),v=Array.from
 $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.path.length-1;if(!to||to.startsWith('=')||to===(sel.path[k]??sel.who))return;
  const ops=rows.filter(r=>under(r,sel)).map(r=>{const v=[...r.x.v];if(k<0)v[2]=to;else{let c=-1,i=3;for(;i<10;i++)if(v[i]&&++c===k)break;v[i<10?i:3]=to}return{row:r.x.row,was:r.x.v,now:v}});
  const old=sel;sel=k<0?{...sel,who:to}:{...sel,path:[...sel.path.slice(0,k),to]};sel.key='pool';sel.kids=false;
- if(k<0&&off.delete(old.who))off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
- commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}})};
+ const swap=k<0&&off.delete(old.who);if(swap)off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
+ commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
 $('cur').value=store('cur')??'$';
 const root=document.documentElement,own=root.dataset.theme,theme=t=>{if(t)root.dataset.theme=t;else if(own)root.dataset.theme=own;else delete root.dataset.theme};
 $('theme').value=store('theme')||'';if($('theme').value)theme($('theme').value);
-$('theme').onchange=()=>{store('theme',$('theme').value||null);theme($('theme').value)};
-$('month').onchange=()=>go($('month').value);$('first').onclick=()=>go(months[0]);$('last').onclick=()=>go(months.at(-1));$('prev').onclick=()=>go(months[months.indexOf($('month').value)-1]);$('next').onclick=()=>go(months[months.indexOf($('month').value)+1]);$('cur').onchange=()=>{store('cur',$('cur').value);unit(asPct)};
-$('depth').onchange=()=>{store('depth',$('depth').value);draw()};
+$('theme').onchange=()=>{store('theme',$('theme').value||null);theme($('theme').value);keep()};
+$('month').onchange=()=>go($('month').value);$('first').onclick=()=>go(months[0]);$('last').onclick=()=>go(months.at(-1));$('prev').onclick=()=>go(months[months.indexOf($('month').value)-1]);$('next').onclick=()=>go(months[months.indexOf($('month').value)+1]);$('cur').onchange=()=>{store('cur',$('cur').value);unit(asPct);keep()};
+$('depth').onchange=()=>{store('depth',$('depth').value);draw();keep()};
 $('refresh').onclick=load;
 $('strip').addEventListener('scroll',()=>{$('slide').value=$('strip').scrollLeft},{passive:true});
 $('slide').oninput=()=>{$('strip').scrollLeft=+$('slide').value};
-const unit=p=>{asPct=p;store('unit',p?'pct':null);$('u-pct').setAttribute('aria-pressed',p);$('u-amt').setAttribute('aria-pressed',!p);$('u-amt').textContent=$('cur').value.trim()||'123';draw()};
-$('u-amt').onclick=()=>unit(false);$('u-pct').onclick=()=>unit(true);unit(store('unit')==='pct');
+const markUnit=p=>{asPct=p;store('unit',p?'pct':null);$('u-pct').setAttribute('aria-pressed',p);$('u-amt').setAttribute('aria-pressed',!p);$('u-amt').textContent=$('cur').value.trim()||'123'};
+const unit=p=>{markUnit(p);draw()};
+$('u-amt').onclick=()=>{unit(false);keep()};$('u-pct').onclick=()=>{unit(true);keep()};unit(store('unit')==='pct');
 $('lf').onsubmit=e=>{e.preventDefault();openSheet('getData')};$('mk').onclick=()=>openSheet('addBudgetTab');$('link').oninput=()=>$('mk').hidden=true;
 $('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('dash').value)}catch{$('dash').select();ok=document.execCommand('copy')}txt('cp',ok?'Copied':'Select and copy the link above');setTimeout(()=>txt('cp','Copy link'),2500)};
 $('smp').onclick=()=>local(SAMPLE.map((v,i)=>({row:i+2,v:[...v]})),'Sample data.');
