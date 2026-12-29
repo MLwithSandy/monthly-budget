@@ -64,7 +64,7 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8p
 select,input:not([type=checkbox]),.ppl label{border-radius:10px}button.main{background:var(--act);border-color:var(--act);color:#fff}input[type=checkbox]{accent-color:var(--act)}
 .top.band{background:var(--brand);color:#fff;padding-block:22px}.top #status{color:#d5e8e6}.top #status.bad{color:#ffc9c4}#ini{background:#ffd166;color:#16292b}.corner button{background:#ffffff1f;border-color:#ffffff59;color:#fff}.corner button:hover{background:#ffffff33}
 .bar.band{background:none;padding-block:18px 0}
-main.band,.months.band,.src.band,.save.band,.notes.band{background:var(--bg);margin:16px max(3vw,16px);padding:20px;border-radius:16px;box-shadow:0 1px 3px #16292b1f}.tiles.band{margin:16px 0;padding-block:0}
+main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);padding:20px;border-radius:16px;box-shadow:0 1px 3px #16292b1f}.tiles.band{margin:16px 0;padding-block:0}
 .tiles button{background:var(--bg);border-radius:16px;box-shadow:0 1px 3px #16292b1f;padding:16px;justify-content:stretch;justify-items:start;font-weight:400}.tiles .chip{margin-bottom:6px}.tiles .short{border-color:var(--bad);background:var(--bg)}
 .chip{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 15%,transparent)}
 .key i.kr,i.kr{background:var(--k-rec)}.key i.ko,i.ko{background:var(--k-one)}.ki{background:var(--k-inc)}.ks{background:var(--k-sav);border:0}.key i{border-radius:3px}.pair i{border-radius:2px}
@@ -78,10 +78,6 @@ main.band,.months.band,.src.band,.save.band,.notes.band{background:var(--bg);mar
 .strip::-webkit-scrollbar{display:none}#slide{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;min-height:0;margin:4px 0 -8px;padding:0;border:0;background:none;cursor:pointer}
 #slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}#slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
 #slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw,80px);height:6px;border-radius:3px;background:var(--act);cursor:grab}#slide::-moz-range-thumb{width:var(--tw,80px);height:6px;border:0;border-radius:3px;background:var(--act);cursor:grab}
-.save{display:grid;gap:12px 40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}.save h2,.notes h2{font-weight:600}.save p{margin:0;color:var(--soft)}@media(max-width:800px){.save{grid-template-columns:minmax(0,1fr)}}
-.sbar{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden;margin-bottom:10px}.sbar i{display:block}.save .key{margin:0;gap:6px 28px}.save .key span{font-size:15px;color:var(--soft)}.save .key b{display:block;font-size:20px;line-height:1.2;font-weight:600}
-#notes{display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-bottom:16px}#notes h3{margin:0 0 4px}#notes p{margin:0 0 6px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}#notes .row{margin:0}#notes button{min-height:44px;padding:6px 10px;font-size:15px;border-color:transparent;background:var(--plane)}
-#nf{display:grid;gap:12px;max-width:640px;background:var(--plane);padding:16px;border-radius:14px;margin-bottom:16px}textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{display:flex!important;gap:8px;align-items:center}dialog h3 .i{color:var(--act)}
 </style></head><body>
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
@@ -154,13 +150,9 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <div class="step" role="group" aria-label="Choose a month"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
 <div class="strip" id="strip"></div><input type="range" id="slide" min="0" value="0" step="1" aria-label="Scroll through months"></section>
 <section class="band tiles" id="tiles" aria-label="Totals for the month"></section>
-<section class="band save" id="save" aria-labelledby="sh"><div><h2 id="sh">How much can we save?</h2><p id="sline"></p></div><div><div class="sbar" id="sbar"></div><div class="key" id="skey"></div></div></section>
 <main class="band"><h2>Where the money goes</h2><div class="scroll" id="box"><svg id="svg" role="group" aria-label="Budget Sankey diagram"></svg></div>
 <p class="soft" style="margin-top:10px;font-size:14px">Select any part of the diagram to edit what is in it.</p>
 <details><summary>See the numbers as a table</summary><table><thead><tr><th>Flow</th><th class="a">Amount</th><th class="a">Of income</th></tr></thead><tbody id="tb"></tbody></table></details></main>
-<section class="band notes" aria-labelledby="nh"><h2 id="nh">How we budget</h2><div id="notes"></div>
-<form id="nf" hidden><label>Heading<input id="n1" required autocomplete="off"></label><label>Note<textarea id="n2" rows="3"></textarea></label><p id="nerr" class="bad" role="alert"></p><div class="row"><button class="main">Save note</button><button type="button" id="nx">Cancel</button></div></form>
-<button id="na"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add a note</button></section>
 <section class="band src" id="edit" aria-labelledby="et"><h2 id="et" tabindex="-1"></h2>
 <div class="row"><button id="add" class="main" data-i="plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add an item</button><button id="fold" data-i="chevrons-down-up"><svg class="i" aria-hidden="true"><use href="#i-chevrons-down-up"/></svg>Fold</button><button id="all" data-i="list"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Show all items</button><button id="copy" data-i="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
 <form id="ren" class="row"><label>Rename in every month<input id="rn" required autocomplete="off"></label><button>Rename</button></form>
@@ -233,9 +225,7 @@ const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
 ["2026-08", "Expense", "", "Lifestyle", "Summer trip", "", "", "", "", "", 900, ""],
 ["2026-10", "Expense", "", "Transport", "Car", "New tyres", "", "", "", "", 420, ""],
 ["2026-12", "Expense", "", "Family", "Presents", "", "", "", "", "", 350, ""],
-["2026-12", "Income", "My wife", "Bonus", "", "", "", "", "", "", 800, ""],
-["", "Note", "", "Regular income", "Pay is entered before deductions. Payroll deductions come off before the money reaches the household budget.", "", "", "", "", "", "", ""],
-["", "Note", "", "Yearly bills", "Car insurance is paid once a year, so it is entered in the month it is due.", "", "", "", "", "", "", ""]];
+["2026-12", "Income", "My wife", "Bonus", "", "", "", "", "", "", 800, ""]];
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',MAXL=7;
 const el=(t,a={},s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;return e};
 const ic=n=>{const e=el('svg',{class:'i','aria-hidden':'true'});e.append(el('use',{href:'#i-'+n}));return e};
@@ -264,12 +254,12 @@ function month(s){s=String(s??'').trim();if(!s||/^(every|all)\b/i.test(s))return
 const monthName=m=>m?new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Every month';
 function amount(s){if(typeof s==='number')return s;s=String(s??'').replace(/[^\d.,-]/g,'');
  if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');return s===''?NaN:+s}
-const COLS=12,addM=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+n,1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};let months=[];let raw=[],bad=[],notes=[],sel=null,cur=null,busy=false;
+const COLS=12,addM=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+n,1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};let months=[];let raw=[],bad=[],sel=null,cur=null,busy=false;
 function setRows(data){
- raw=data;rows=[];bad=[];notes=[];
+ raw=data;rows=[];bad=[];
  for(const x of data){const v=x.v,ded=/^ded/i.test(v[1]),inc=ded||/^inc/i.test(v[1]),out=/^(out|exp|sav|spend)/i.test(v[1]),a=amount(v[10]),m=month(v[0]),path=v.slice(3,10).filter(Boolean),who=v[2];
-  if(/^note/i.test(v[1])){notes.push({x,m,h:v[3],t:v[4]});continue}
-  const why=!inc&&!out?'Type is not Income, Deduction, Expense, Savings or Note':!(a>=0)?'Amount is missing or not a positive number':m===null?'Month is not readable':out&&!path.length?'Level 1 is blank':inc&&!who?'Earner is blank':!m&&/^one/i.test(v[11])?'a one-off item needs a month':'';
+  if(/^note/i.test(v[1]))continue; // budget notes from earlier versions are left alone
+  const why=!inc&&!out?'Type is not Income, Deduction, Expense or Savings':!(a>=0)?'Amount is missing or not a positive number':m===null?'Month is not readable':out&&!path.length?'Level 1 is blank':inc&&!who?'Earner is blank':!m&&/^one/i.test(v[11])?'a one-off item needs a month':'';
   if(why)bad.push({x,why});else rows.push({x,m,inc,ded,who,path,a,sav:/^sav/i.test(v[1])})}
  // Frequency decides if filled in. Otherwise an item is recurring if it has no month, or is entered for more than one month
  const seen=new Map(),key=r=>[r.inc,r.ded,r.sav,r.who,...r.path].join('\u0001');
@@ -322,7 +312,7 @@ function draw(){
  if($('app').hidden)return;
  const {pool,src,inc,out,gap}=build(),svg=$('svg'),m=monthName($('month').value);
  store('cur',$('cur').value);panel();
- $('title').textContent=m+' budget';base=inc||out;tiles(inc,gap);strip();saving(inc,out);noteList();
+ $('title').textContent=m+' budget';base=inc||out;tiles(inc,gap);strip();
  const all=[],NW=12,PAD=8,K=pool.val?560/pool.val:0;
  const prep=n=>{n.has=n.kids.length>0;if(folded.has(n.path))n.kids=[];n.kids.forEach(prep)};prep(pool);
  // everything that is not broken down further lines up in one list on the right, whatever its level
@@ -395,19 +385,6 @@ function csv(t){t=t.replace(/^\uFEFF/,'');const d=t.split('\n')[0].includes('\t'
  return out.slice(1).map((r,i)=>({row:i+2,v:at.map(j=>(r[j]??'').trim())})).filter(x=>x.v.some(Boolean))}
 let shown='',stripW=0;
 function slider(){const b=$('strip'),s=$('slide'),room=b.scrollWidth-b.clientWidth;s.hidden=room<2;s.max=Math.max(1,room);s.value=b.scrollLeft;s.style.setProperty('--tw',Math.max(48,b.clientWidth/b.scrollWidth*b.clientWidth)+'px')}
-// what is left after expenses, set against the savings that are planned
-function saving(inc,out){
- const m=$('month').value,plan=rows.filter(r=>r.sav&&(!r.m||r.m===m)).reduce((t,r)=>t+r.a,0),left=inc-(out-plan),got=Math.max(0,Math.min(left,plan)),short=plan-got,more=Math.max(0,left-plan),r2=v=>Math.round(v*100)/100,show=v=>val(r2(v));
- $('sline').textContent=left<=0?`Expenses use up all of the income${left<0?`, and ${money(r2(-left))} more`:''}, so nothing is left to save.`:!plan?`After expenses, ${money(r2(left))} is left. No savings are planned yet.`:short>0.004?`After expenses, ${money(r2(left))} is left. That covers ${pct(got,plan)} of the planned savings.`:`After expenses, ${money(r2(left))} is left. That covers all of the planned savings${more>0.004?`, with ${money(r2(more))} to spare`:''}.`;
- const parts=[['Savings covered',got,'var(--k-sav)'],['Savings shortfall',short,'var(--bad)'],['Left to plan',more,'var(--in)']].filter((p,i)=>p[1]>0.004||i===0);
- $('sbar').replaceChildren(...parts.filter(p=>p[1]>0).map(p=>{const i=document.createElement('i');i.style.flex=p[1]+' 1 0';i.style.background=p[2];return i}));$('sbar').hidden=!parts.some(p=>p[1]>0);
- $('skey').replaceChildren(...parts.map(p=>{const s=document.createElement('span'),i=document.createElement('i'),b=document.createElement('b');i.style.background=p[2];b.textContent=show(p[1]);b.style.color=ink(p[2]);s.append(i,p[0],b);return s}))}
-let note=null;
-function noteForm(n){note=n;$('n1').value=n?.h||'';$('n2').value=n?.t||'';$('nerr').textContent='';$('nf').hidden=false;$('n1').focus()}
-function noteList(){const m=$('month').value;
- $('notes').replaceChildren(...notes.filter(n=>!n.m||n.m===m).map(n=>{const d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),r=document.createElement('div'),btn=(i,t,f)=>{const b=document.createElement('button');b.append(ic(i),t);b.setAttribute('aria-label',t+' note '+n.h);b.onclick=f;b.disabled=busy;return b};
-  h.textContent=n.h;p.textContent=n.t;r.className='row';const del=btn('trash-2','Delete',()=>{if(del.dataset.sure)commit([{row:n.x.row,was:n.x.v,now:null}],'Note deleted.');else{del.dataset.sure=1;del.replaceChildren(ic('trash-2'),'Delete for good?')}});del.onblur=()=>{delete del.dataset.sure;del.replaceChildren(ic('trash-2'),'Delete')};
-  r.append(btn('pencil','Edit',()=>noteForm(n)),del);d.append(h,p,r);return d}))}
 function strip(){
  const cur=$('month').value,T=months.map(m=>{const t={m,i:0,e:0,s:0,o:0};for(const r of rows)if(!r.m||r.m===m){if(r.inc){if(!off.has(r.who))t.i+=r.ded?-r.a:r.a}else if(r.sav)t.s+=r.a;else{t.e+=r.a;if(!r.rec)t.o+=r.a}}return t}),top=Math.max(1,...T.map(t=>Math.max(t.i,t.e+t.s)));
  const box=$('strip'),bar=(c,v)=>{const i=document.createElement('i');i.className=c;i.style.height=(v?Math.max(2,v/top*52):0)+'px';if(!v)i.hidden=true;return i};
@@ -468,7 +445,7 @@ async function server(fn,ops){
  if(ops){for(const o of ops)if(o.now){if(o.row)mem.find(x=>x.row===o.row).v=o.now;else mem.push({row:Math.max(1,...mem.map(x=>x.row))+1,v:o.now})}
   mem=mem.filter(x=>!ops.some(o=>!o.now&&o.row===x.row))}
  return{rows:mem.map(x=>({row:x.row,v:[...x.v]}))}}
-function setBusy(b){busy=b;document.querySelectorAll('#edit button,#refresh,.notes button').forEach(e=>e.disabled=b)}
+function setBusy(b){busy=b;document.querySelectorAll('#edit button,#refresh').forEach(e=>e.disabled=b)}
 const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}, read at ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`:from+' Changes here are not saved.';
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));say(stamp())}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
@@ -491,9 +468,7 @@ async function commit(ops,done){
   if(stale){closeForm();try{take(await server('getData'))}catch{}}
   say(t,true);$('err').textContent=t}
  finally{setBusy(false)}}
-$('i1').onchange=kind;$('i0').onchange=span;$('na').onclick=()=>noteForm(null);$('nx').onclick=()=>$('nf').hidden=true;
-$('nf').onsubmit=e=>{e.preventDefault();const h=$('n1').value.trim(),t=$('n2').value.trim();if(h.startsWith('=')||t.startsWith('='))return $('nerr').textContent='A note cannot start with an equals sign.';
- const v=note?[...note.x.v]:['','Note','','','','','','','','','',''];v[3]=h;v[4]=t;commit([{row:note?note.x.row:0,was:note?note.x.v:null,now:v}],link?'Note saved.':'Note updated.').then(()=>{if($('status').className==='bad')$('nerr').textContent=$('status').textContent;else $('nf').hidden=true})};
+$('i1').onchange=kind;$('i0').onchange=span;
 $('add').onclick=()=>form(null);$('cancel').onclick=closeForm;
 $('all').onclick=()=>{sel=null;closeForm();panel()};
 $('fold').onclick=()=>{folded.has(sel.key)?folded.delete(sel.key):folded.add(sel.key);draw()};
