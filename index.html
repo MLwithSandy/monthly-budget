@@ -46,7 +46,7 @@ dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);paddin
 .tiles button{display:grid;gap:2px;text-align:left;align-content:start;padding:14px 16px;background:var(--plane);border:1px solid transparent}.tiles button:hover{border-color:var(--ink)}
 .tiles span{font-size:15px}.tiles b{font-size:clamp(24px,2.5vw,34px);line-height:1.15;font-weight:600}.tiles small{font-size:14px;color:var(--soft)}
 .tiles .short{background:var(--bg);border-color:var(--bad)}.tiles .short b{color:var(--bad)}
-@media(max-width:1000px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles button{grid-column:span 2}.tiles button:nth-child(n+4){grid-column:span 3}}@media(max-width:600px){.tiles button:nth-child(n){grid-column:span 3}.tiles button:first-child{grid-column:1/-1}.tiles b{font-size:21px!important}}@media(hover:none){.tiles button:not(.short):hover,.strip button:not([aria-current]):hover{border-color:transparent}}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles button{grid-column:span 2}.tiles button:nth-child(n+4){grid-column:span 3}}@media(max-width:600px){.tiles button:nth-child(n){grid-column:span 3}.tiles button:first-child{grid-column:1/-1}}@media(hover:none){.tiles button:not(.short):hover,.strip button:not([aria-current]):hover{border-color:transparent}}
 .ways{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:24px}.ways>*{display:grid;gap:10px;align-content:start;justify-items:start}.ways label{width:100%}.ways p,.ways h2{margin:0}
 h3{font-size:18px;font-weight:600;margin:0 0 10px}#f{background:var(--bg);padding:16px;margin-bottom:20px}#f .row{margin:12px 0 0}
 input:not([type=checkbox]),.src select{width:100%}[hidden]{display:none!important}.bad{color:var(--bad);font-weight:600;margin:10px 0 0}.bad:empty{display:none}
@@ -78,6 +78,8 @@ main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);
 #slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw,80px);height:6px;border-radius:3px;background:var(--act);cursor:grab}#slide::-moz-range-thumb{width:var(--tw,80px);height:6px;border:0;border-radius:3px;background:var(--act);cursor:grab}
 #look{margin-bottom:14px}#look p{margin:0 0 8px;font-size:14px}#look div{display:flex;flex-wrap:wrap;gap:8px}#look button{padding:6px 12px;font-size:15px;border-color:transparent;background:var(--plane)}#look button[aria-current]{border-color:var(--act);background:var(--bg)}#look .i{width:17px;height:17px}
 @media(max-width:600px){#look button{padding:6px 10px}#look .i:not(.go){display:none}main.band,.months.band,.src.band{margin:12px;padding:14px}.tiles.band{margin:12px 0;padding-inline:12px}.top.band{padding:16px}}
+.tiles button{grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:12px 14px;border-radius:14px;align-items:center}.tiles .chip{width:32px;height:32px;border-radius:9px;margin:0 0 6px}.tiles .chip .i{width:18px;height:18px}.tiles span:not(.chip){font-size:14px;line-height:1.15;margin-bottom:6px}.tiles b{font-size:clamp(21px,2vw,26px)}.tiles b,.tiles small{grid-column:1/-1}.tiles small{font-size:13px;line-height:1.35}
+@media(max-width:600px){.tiles{gap:8px}.tiles button{padding:10px 12px}}@media(max-width:360px){.tiles b{font-size:18px}}
 svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{display:flex!important;gap:8px;align-items:center}dialog h3 .i{color:var(--act)}
 </style></head><body>
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
