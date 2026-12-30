@@ -4,9 +4,18 @@
  * The access token is kept in memory only: every visit, and every reload, asks for the Google account again.
  */
 window.BudgetSheets = (() => {
-  const TAB = 'Budget';
-  const COLS = ['Month', 'Type', 'Who', 'Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Level 6', 'Level 7', 'Amount', 'Frequency'];
-  const MONTH = 0, AMOUNT = 10, FREQ = 11; // Frequency is optional in the sheet; it is added the first time it is needed
+  // One entry for each kind of tab. months and amount say which columns hold those.
+  // The optional column may be missing in the sheet; it is added the first time it is needed.
+  const BUDGET = {
+    tab: 'Budget', months: [0], amount: 10, optional: 11,
+    cols: ['Month', 'Type', 'Who', 'Level 1', 'Level 2', 'Level 3', 'Level 4', 'Level 5', 'Level 6', 'Level 7', 'Amount', 'Frequency'],
+    noAmount: v => /^note/i.test(v[1])
+  };
+  const ESTATE = {
+    tab: 'Real Estate', months: [5, 6], amount: 3, optional: 7,
+    cols: ['Property', 'Type', 'Category', 'Amount', 'Repeats', 'From', 'Until', 'Note'],
+    lists: { 1: ['Income', 'Lost rent', 'Running cost', 'Tax', 'Mortgage', 'Improvement'], 4: ['Monthly', 'Quarterly', 'Yearly', 'Once'] }
+  };
   const SHEETS = 'https://www.googleapis.com/auth/spreadsheets';
   const API = 'https://sheets.googleapis.com/v4/spreadsheets/';
   let token = '', expires = 0, email = '';
@@ -62,16 +71,16 @@ window.BudgetSheets = (() => {
   const a1 = title => "'" + title.replace(/'/g, "''") + "'";
   const book = id => api(API + id + '?fields=spreadsheetUrl,properties.title,sheets.properties');
 
-  /** Uses the tab named Budget if it has the headings, otherwise the first tab that does. */
-  async function open(link) {
+  /** Uses the tab with the usual name if it has the headings, otherwise the first tab that does. */
+  async function open(link, kind) {
     const id = idOf(link), b = await book(id);
-    const tabs = b.sheets.map(s => s.properties).filter(p => p.gridProperties?.rowCount).sort((x, y) => (y.title === TAB) - (x.title === TAB));
+    const tabs = b.sheets.map(s => s.properties).filter(p => p.gridProperties?.rowCount).sort((x, y) => (y.title === kind.tab) - (x.title === kind.tab));
     const q = new URLSearchParams(tabs.map(p => ['ranges', a1(p.title) + '!1:1']));
     const heads = tabs.length ? (await api(API + id + '/values:batchGet?' + q)).valueRanges : [];
     for (let i = 0; i < tabs.length; i++) {
       const head = (heads[i].values?.[0] || []).map(h => String(h).trim().toLowerCase());
-      const at = COLS.map(c => head.indexOf(c.toLowerCase()));
-      if (at.every((c, j) => c >= 0 || j === FREQ)) return { id, at, tab: tabs[i], url: b.spreadsheetUrl, name: b.properties.title };
+      const at = kind.cols.map(c => head.indexOf(c.toLowerCase()));
+      if (at.every((c, j) => c >= 0 || j === kind.optional)) return { id, kind, at, tab: tabs[i], url: b.spreadsheetUrl, name: b.properties.title };
     }
     throw new Error('NOTAB');
   }
@@ -81,10 +90,10 @@ window.BudgetSheets = (() => {
 
   // Real dates arrive as days since 30 Dec 1899
   const asMonth = x => typeof x === 'number' && x > 20000 && x < 80000 ? new Date(Date.UTC(1899, 11, 30) + x * 864e5).toISOString().slice(0, 7) : String(x).trim();
-  const cell = (x = '', i) => i === MONTH ? asMonth(x) : i === AMOUNT && typeof x === 'number' ? x : String(x).trim();
+  const cell = (kind, x = '', i) => kind.months.includes(i) ? asMonth(x) : i === kind.amount && typeof x === 'number' ? x : String(x).trim();
 
   function parse(t, grid) {
-    const rows = grid.slice(1).map((r, i) => ({ row: i + 2, v: t.at.map((c, j) => c < 0 ? '' : cell(r[c], j)) })).filter(r => r.v.some(x => x !== ''));
+    const rows = grid.slice(1).map((r, i) => ({ row: i + 2, v: t.at.map((c, j) => c < 0 ? '' : cell(t.kind, r[c], j)) })).filter(r => r.v.some(x => x !== ''));
     return { rows, url: t.url, name: t.name };
   }
   const read = async t => parse(t, await values(t, 'UNFORMATTED_VALUE'));
@@ -98,33 +107,33 @@ window.BudgetSheets = (() => {
     }
   });
 
-  function check(v) {
-    if (v.length !== COLS.length) throw new Error('The item is incomplete.');
-    if (v.some((x, i) => i !== AMOUNT && (typeof x !== 'string' || /^\s*=/.test(x)))) throw new Error('Names cannot start with an equals sign.');
-    if (/^note/i.test(v[1]) && v[AMOUNT] === '') return;
-    if (typeof v[AMOUNT] !== 'number' || !(v[AMOUNT] >= 0) || !isFinite(v[AMOUNT])) throw new Error('Amount must be a positive number.');
+  function check(v, { cols, amount, noAmount }) {
+    if (v.length !== cols.length) throw new Error('The item is incomplete.');
+    if (v.some((x, i) => i !== amount && (typeof x !== 'string' || /^\s*=/.test(x)))) throw new Error('Names cannot start with an equals sign.');
+    if (noAmount?.(v) && v[amount] === '') return;
+    if (typeof v[amount] !== 'number' || !(v[amount] >= 0) || !isFinite(v[amount])) throw new Error('Amount must be a positive number.');
   }
 
   /** ops: [{row, was, now}]. row 0 adds a row; now null deletes one. All are checked first, then sent as one all-or-nothing update. */
-  async function save(link, ops) {
-    const t = await open(link), sheetId = t.tab.sheetId, size = t.tab.gridProperties;
+  async function save(link, ops, kind) {
+    const { cols, amount, optional } = kind, t = await open(link, kind), sheetId = t.tab.sheetId, size = t.tab.gridProperties;
     const [grid, raw] = await Promise.all([values(t, 'UNFORMATTED_VALUE'), values(t, 'FORMULA')]);
     const live = new Map(parse(t, grid).rows.map(r => [r.row, r.v]));
     for (const op of ops) {
       if (op.row && JSON.stringify(live.get(op.row)) !== JSON.stringify(op.was)) throw new Error('CHANGED');
       if (!op.now) continue;
-      check(op.now);
+      check(op.now, kind);
       if (op.row) op.now.forEach((x, i) => {
-        if (x !== op.was[i] && t.at[i] >= 0 && String(raw[op.row - 1]?.[t.at[i]] ?? '').startsWith('=')) throw new Error(COLS[i] + ' in row ' + op.row + ' is a formula. Change it in the sheet.');
+        if (x !== op.was[i] && t.at[i] >= 0 && String(raw[op.row - 1]?.[t.at[i]] ?? '').startsWith('=')) throw new Error(cols[i] + ' in row ' + op.row + ' is a formula. Change it in the sheet.');
       });
     }
     const requests = [];
-    if (t.at[FREQ] < 0 && ops.some(op => op.now && op.now[FREQ])) {
-      const c = t.at[FREQ] = Math.max(...grid.map(r => r.length));
+    if (t.at[optional] < 0 && ops.some(op => op.now && op.now[optional])) {
+      const c = t.at[optional] = Math.max(...grid.map(r => r.length));
       if (c >= size.columnCount) requests.push({ appendDimension: { sheetId, dimension: 'COLUMNS', length: 1 } });
-      requests.push(put(sheetId, 0, c, COLS[FREQ], true));
+      requests.push(put(sheetId, 0, c, cols[optional], true));
     }
-    const cells = (row, now, was) => now.forEach((x, i) => { if (t.at[i] >= 0 && x !== (was ? was[i] : '')) requests.push(put(sheetId, row, t.at[i], x, i !== AMOUNT)); });
+    const cells = (row, now, was) => now.forEach((x, i) => { if (t.at[i] >= 0 && x !== (was ? was[i] : '')) requests.push(put(sheetId, row, t.at[i], x, i !== amount)); });
     ops.filter(op => op.now && op.row).forEach(op => cells(op.row - 1, op.now, op.was));
     const add = ops.filter(op => op.now && !op.row), first = grid.length;
     if (first + add.length > size.rowCount) requests.push({ appendDimension: { sheetId, dimension: 'ROWS', length: first + add.length - size.rowCount } });
@@ -135,25 +144,31 @@ window.BudgetSheets = (() => {
     return read(t);
   }
 
-  /** Adds a tab with the headings and made-up rows. Runs only when the person presses the button for it. */
-  async function addBudgetTab(link) {
+  /** Adds a tab with the headings and the rows given, if any. Runs only when the person presses the button for it. */
+  async function addTab(link, data, { tab: TAB, cols, amount, lists = {} }) {
     const id = idOf(link), used = (await book(id)).sheets.map(s => s.properties);
     let title = TAB, sheetId = 1;
     for (let n = 2; used.some(p => p.title.toLowerCase() === title.toLowerCase()); n++) title = TAB + ' ' + n;
     while (used.some(p => p.sheetId === sheetId)) sheetId++;
-    const rows = [COLS, ...BudgetSheets.sample].map((r, n) => ({
+    const rows = [cols, ...data].map((r, n) => ({
       values: r.map((x, i) => ({
         userEnteredValue: x === '' ? {} : typeof x === 'number' ? { numberValue: x } : { stringValue: x },
-        userEnteredFormat: { numberFormat: i === AMOUNT ? { type: 'NUMBER', pattern: '#,##0.00' } : { type: 'TEXT' }, textFormat: { bold: !n } }
+        userEnteredFormat: { numberFormat: n && i === amount ? { type: 'NUMBER', pattern: '#,##0.00' } : { type: 'TEXT' }, textFormat: { bold: !n } }
       }))
     }));
     await api(API + id + ':batchUpdate', {
       requests: [
-        { addSheet: { properties: { sheetId, title, gridProperties: { rowCount: 1000, columnCount: COLS.length, frozenRowCount: 1 } } } },
-        { updateCells: { start: { sheetId, rowIndex: 0, columnIndex: 0 }, rows, fields: 'userEnteredValue,userEnteredFormat' } }
+        { addSheet: { properties: { sheetId, title, gridProperties: { rowCount: 1000, columnCount: cols.length, frozenRowCount: 1 } } } },
+        { updateCells: { start: { sheetId, rowIndex: 0, columnIndex: 0 }, rows, fields: 'userEnteredValue,userEnteredFormat' } },
+        // choices to pick from in the sheet; anything else is still accepted there, and the page points it out
+        ...Object.entries(lists).map(([c, l]) => ({
+          setDataValidation: {
+            range: { sheetId, startRowIndex: 1, startColumnIndex: +c, endColumnIndex: +c + 1 },
+            rule: { condition: { type: 'ONE_OF_LIST', values: l.map(x => ({ userEnteredValue: x })) }, showCustomUi: true, strict: false }
+          }
+        }))
       ]
     });
-    return read(await open(link));
   }
 
   // One set for the sheet, shared by everyone who opens it: a row for each preference
@@ -197,7 +212,20 @@ window.BudgetSheets = (() => {
     if (requests.length) await api(API + id + ':batchUpdate', { requests });
   }
 
-  const actions = { getData: async link => read(await open(link)), addBudgetTab, save };
+  const get = async (link, kind) => read(await open(link, kind));
+  const actions = {
+    getData: link => get(link, BUDGET),
+    save: (link, ops) => save(link, ops, BUDGET),
+    addBudgetTab: async link => { await addTab(link, BudgetSheets.sample, BUDGET); return get(link, BUDGET); },
+    getEstate: link => get(link, ESTATE),
+    saveEstate: (link, ops) => save(link, ops, ESTATE),
+    addEstateTab: async (link, rows) => {
+      // someone else may have added it since this page looked
+      try { return await get(link, ESTATE); } catch (e) { if (e.message !== 'NOTAB') throw e; }
+      await addTab(link, rows, ESTATE);
+      return get(link, ESTATE);
+    }
+  };
   return {
     ready: !!window.BUDGET_CLIENT_ID,
     call: async (fn, link, ops) => { idOf(link); await signIn(); return actions[fn](link, ops); },

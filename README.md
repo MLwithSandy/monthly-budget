@@ -31,6 +31,18 @@ A tab named `Budget` with the headings in `dummy-budget.csv`. The Settings panel
 - **Type**: Income, Deduction, Expense or Savings.
 - **Frequency** (optional): Recurring or One-off; blank decides automatically.
 
+### Real estate
+
+The Real Estate Cash Flow page keeps its items in a tab named `Real Estate` in the same sheet. The page offers to add it. One row is one item of one property:
+
+- **Property**, **Category**, **Note**: free text.
+- **Type**: Income, Lost rent, Running cost, Tax, Mortgage or Improvement. Lost rent is taken off income.
+- **Amount**: what is paid each time.
+- **Repeats**: Monthly, Quarterly, Yearly or Once, counted from the month in **From**.
+- **From**, **Until**: such as `2026-12`. Until is the last month; blank means it is ongoing.
+
+These items are not added to the budget.
+
 Settings such as included incomes, levels, appearance, currency and amounts or % are saved in a tab named `Preferences`, which the page adds the first time one is changed. It holds one set, shared by everyone who uses the sheet.
 
 Before saving, the page checks that the row has not changed in the sheet since it was read.
@@ -39,6 +51,7 @@ Before saving, the page checks that the row has not changed in the sheet since i
 
 - `index.html`: the page
 - `sheets.js`: Google sign-in, reading and saving
+- `realestate.js`, `realestate.css`: the Real Estate Cash Flow page
 - `config.js`: the OAuth client ID
 - `dummy-budget.csv`: made-up data in the sheet's format
 
