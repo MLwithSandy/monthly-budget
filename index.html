@@ -82,7 +82,16 @@ main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);
 @media(max-width:600px){.tiles{gap:8px}.tiles button{padding:10px 12px}}@media(max-width:360px){.tiles b{font-size:18px}}
 #et{margin:0}#ex{width:100%;justify-content:flex-start;text-align:left;padding:0;border:0;background:none;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:inherit}#ex .i{transition:transform .15s;transform:rotate(-90deg)}#ex[aria-expanded=true] .i{transform:none}#et+.row{margin:10px 0 0}#eb{margin-top:14px}#ren,#f{margin-top:14px}#ren{margin-bottom:0}@media(prefers-reduced-motion:reduce){#ex .i{transition:none}}
 svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{display:flex!important;gap:8px;align-items:center}dialog h3 .i{color:var(--act)}
-</style></head><body>
+/* the menu: beside the page on wide screens, where it folds to icons, and a drawer over the page on phones and upright tablets */
+#nav{position:fixed;z-index:3;inset:0 auto 0 0;width:var(--nav);padding:14px 12px;background:var(--bg);border-right:1px solid var(--line);overflow:hidden auto;display:flex;flex-direction:column;gap:6px}
+#nav a,#nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-decoration:none}#nav a:hover,#nav button:hover{background:var(--plane)}
+#nav a[aria-current]{background:color-mix(in srgb,var(--act) 14%,transparent);font-weight:600}#nav a[aria-current] .i{color:var(--act)}#nav .i{width:22px;height:22px}#nav button{margin-bottom:8px}#burger,#shade{display:none}
+@media(min-width:900px){body{--nav:248px;padding-left:var(--nav)}body.slim{--nav:72px}.slim #nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:899px){body{--nav:min(300px,84vw)}#nav{transform:translateX(-100%);visibility:hidden;transition:transform .18s,visibility .18s}.menu #nav{transform:none;visibility:visible;box-shadow:0 0 30px #0005}.menu #shade{display:block;position:fixed;z-index:2;inset:0;background:#0007}#burger{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:#ffffff1f;border-color:#ffffff59;color:#fff}#burger:hover{border-color:#fff}.top.band>div:nth-of-type(1){flex:1}}
+@media(max-width:600px){.top.band{position:relative}#burger{position:absolute;left:16px;top:16px}}
+@media(prefers-reduced-motion:reduce){#nav{transition:none}}
+body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{display:none}
+</style><link rel="stylesheet" href="realestate.css?v=1"></head><body data-page="budget">
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
@@ -131,8 +140,13 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
 <symbol id="i-chevrons-left" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5" /> <path d="m18 17-5-5 5-5" /></symbol>
 <symbol id="i-chevrons-right" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5" /> <path d="m13 17 5-5-5-5" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></symbol>
 </defs></svg>
-<header class="band top"><div><h1>Income &amp; Expense Tracking</h1><p id="status" class="soft" role="status"></p></div>
+<nav id="nav" aria-label="Main menu"><button type="button" id="navt" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button></nav><div id="shade"></div>
+<header class="band top"><button type="button" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><div><h1 id="h1">Income &amp; Expense Tracking</h1><p id="status" class="soft" role="status"></p></div>
 <div class="corner"><div class="seg" role="group" aria-label="Show values as"><button id="u-amt" aria-pressed="true" aria-label="Amounts"></button><button id="u-pct" aria-pressed="false" aria-label="Percent of income">%</button></div><button id="refresh" class="ico" hidden aria-label="Reload sheet" title="Reload sheet"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><a class="btn ico" id="open" target="_blank" rel="noopener" hidden aria-label="Open sheet in Google Sheets" title="Open sheet in Google Sheets"><svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a><button id="set" aria-haspopup="dialog"><svg class="i gear" aria-hidden="true"><use href="#i-settings"/></svg><i id="ini" aria-hidden="true"></i><span id="nm">Settings</span><svg class="i dn" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div></header>
 <dialog id="gate" aria-labelledby="gt"><div class="top"><h2 id="gt">Settings</h2><button id="cls" data-i="x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Close</button></div>
 <p id="who" role="status"></p><p><a class="btn" id="other" target="_top" hidden data-i="user-round-cog"><svg class="i" aria-hidden="true"><use href="#i-user-round-cog"/></svg>Use another Google account</a></p>
@@ -172,11 +186,39 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <div id="eb"><table><thead><tr><th>Item</th><th>Month</th><th class="a">Amount</th><th></th></tr></thead><tbody id="items"></tbody></table>
 <p id="none" class="soft" hidden>Nothing here for this month yet.</p></div>
 </section></div>
+<div id="estate" hidden>
+<section class="card" id="re-msg" hidden></section>
+<div id="re-body" hidden>
+<section class="card" aria-labelledby="re-h"><div id="re-props" role="group" aria-label="Property"></div>
+<div class="re-head"><h2 id="re-h">Cash flow by month</h2><div class="step" role="group" aria-label="Choose a year and month"><button type="button" id="re-prev" aria-label="Previous year" title="Previous year"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-year" aria-label="Year"></select><button type="button" id="re-next" aria-label="Next year" title="Next year"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><select id="re-month" aria-label="Month"></select></div></div>
+<div id="re-key"></div><div id="re-box"><svg id="re-svg" role="group" aria-label="Income, costs and net cash flow for each month of the year"></svg></div>
+<p class="soft hint">Select a month to see its details, or select it again for the whole year. <span id="re-later">Paler months are still to come.</span></p>
+<details><summary id="re-mh"></summary><table class="re-t" id="re-mt"></table></details></section>
+<section class="band tiles" id="re-tiles"></section>
+<section class="card" id="re-pbox" aria-labelledby="re-ph"><h2 id="re-ph"></h2><table class="re-t" id="re-pt"></table></section></div>
+<section class="card" id="re-edit" aria-labelledby="re-et" hidden><h2 id="re-et" tabindex="-1"><button type="button" id="re-ex" aria-controls="re-eb"><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="re-etx"></span></button></h2>
+<div class="row"><button type="button" id="re-add" class="main"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add an item</button><button type="button" id="re-alltypes">Show all types</button><button type="button" id="re-every"></button></div>
+<form id="re-f" hidden><h3 id="re-ft"></h3><div class="g">
+<label>Property<input id="re-i0" list="re-dp" autocomplete="off" placeholder="Such as Maple Street house"></label>
+<label>Type<select id="re-i1"></select></label>
+<label>Category<input id="re-i2" list="re-dc" autocomplete="off"></label>
+<label>Amount each time<input id="re-i3" inputmode="decimal" autocomplete="off"></label>
+<label>Repeats<select id="re-i4"></select></label>
+<label id="re-ls">Change applies to<select id="re-since"></select></label>
+<label id="re-lf"><span id="re-fl">From</span><input id="re-i5" type="month" placeholder="2027-01"></label>
+<label id="re-lu">Until (blank if ongoing)<input id="re-i6" type="month" placeholder="2027-12"></label>
+<label>Note (optional)<input id="re-i7" autocomplete="off"></label></div>
+<p id="re-err" class="bad" role="alert"></p>
+<div class="row"><button class="main">Save</button><button type="button" id="re-cancel">Cancel</button></div></form>
+<datalist id="re-dp"></datalist><datalist id="re-dc"></datalist>
+<div id="re-eb"><form id="re-ren" class="row"><label>Rename this property<input id="re-rn" required autocomplete="off"></label><button>Rename</button></form><ul id="re-items"></ul>
+<p id="re-none" class="soft" hidden>Nothing here for this period.</p></div></section></div>
 <div id="tip" role="tooltip"></div>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<!-- raise v whenever config.js or sheets.js changes, so browsers do not run an old copy -->
+<!-- raise v whenever one of these files, or realestate.css above, changes, so browsers do not run an old copy -->
 <script src="config.js?v=5"></script>
-<script src="sheets.js?v=5"></script>
+<script src="sheets.js?v=6"></script>
+<script src="realestate.js?v=1"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -315,9 +357,9 @@ const ink=c=>c==='var(--bad)'?c:c==='var(--in)'||c==='var(--ink)'?'var(--ink)':`
 // ways to lay out the diagram, from roomy to compact. The first that fits the screen is used, and levels are left out only when none does.
 const ROOMY={gap:26,leaf:210,name:170,bar:12,icons:true},TIGHT={...ROOMY,gap:9,tight:true},SNUG={...TIGHT,gap:7,leaf:150,name:110,icons:false},STACK={...SNUG,stack:true},
  PHONE={...SNUG,gap:12,leaf:120,name:90,bar:8,slim:true},PHONE2={...PHONE,leaf:112,stack:true};
-let lastW=0,focus=[];
+let lastW=0,focus=[],page='budget',estate=null;
 function draw(){
- if($('app').hidden)return;
+ if($('app').hidden)return;if(page!=='budget')return estate?.draw();
  const lim=levels(),full=build(lim),{inc,out,gap}=full,svg=$('svg'),m=monthName($('month').value);
  store('cur',$('cur').value);panel();
  $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap);strip();
@@ -469,12 +511,12 @@ async function server(fn,ops){
  if(ops){for(const o of ops)if(o.now){if(o.row)mem.find(x=>x.row===o.row).v=o.now;else mem.push({row:Math.max(1,...mem.map(x=>x.row))+1,v:o.now})}
   mem=mem.filter(x=>!ops.some(o=>!o.now&&o.row===x.row))}
  return{rows:mem.map(x=>({row:x.row,v:[...x.v]}))}}
-function setBusy(b){busy=b;document.querySelectorAll('#edit button:not(#ex),#refresh').forEach(e=>e.disabled=b)}
+function setBusy(b){busy=b;document.querySelectorAll('#edit button:not(#ex),#refresh,#re-msg button,#re-items button,#re-f .main').forEach(e=>e.disabled=b)}
 const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last refreshed: ${new Date().toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}`:from+' Changes here are not saved.';
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
-async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
+async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));if(page==='real-estate')await estate.load(true);else estate.stale();say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
-function show(d,p){$('month').replaceChildren();shown='';hues.clear();folded.clear();off.clear();focus=[];if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;take(d);say(stamp())}
+function show(d,p,sample){$('month').replaceChildren();shown='';hues.clear();folded.clear();off.clear();focus=[];if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
 // the view settings live in the sheet as one shared set; without a sheet they stay in this browser
 let want=null,keeping=false,prefsOk=false;
 const pickOpt=(id,t)=>[...$(id).options].find(o=>[o.value.trim(),o.text].some(x=>x.toLowerCase()===t.toLowerCase()));
@@ -493,14 +535,14 @@ const gerr=t=>$('gerr').textContent=t;
 const sheetId=t=>/\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(t)?.[1]||(/^[\w-]{20,}$/.test(t)?t:'');
 const switcher=()=>{const id=link&&sheetId(link)||sheetId($('link').value.trim());if(app&&!web)$('other').href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(app+(id?'?sheet='+id:''))};
 // puts the open sheet in the browser address, so a bookmark comes back to it
-function address(){const id=link&&sheetId(link);$('share').hidden=!id||!app;if(id&&app)$('dash').value=app+'?sheet='+id;switcher();if(web)return history.replaceState(null,'',app+(id?'?sheet='+id:''));try{google.script.history.replace(null,id?{sheet:id}:{})}catch{}}
+function address(){const id=link&&sheetId(link);$('share').hidden=!id||!app;if(id&&app)$('dash').value=app+'?sheet='+id;switcher();if(web)return history.replaceState(null,'',app+(id?'?sheet='+id:'')+location.hash);try{google.script.history.replace(null,id?{sheet:id}:{})}catch{}}
 async function openSheet(fn){const was=link,b=[$('go'),$('mk')];link=$('link').value.trim();gerr('');b.forEach(e=>e.disabled=true);$('go').textContent='Opening…';
  try{const d=await server(fn);let p=null,w={};if(web){want=null;prefsOk=true;$('pst').textContent='Changes to these are saved in the sheet’s Preferences tab, for everyone who uses it.';
    [w,p]=await Promise.all([BudgetSheets.whoami().catch(()=>({})),BudgetSheets.getPrefs(link).catch(()=>{prefsOk=false;$('pst').textContent='The saved preferences could not be read, so changes to these stay on this device.'})])}
   $('mk').hidden=true;show(d,p);address();if(web)me(w)}
  catch(e){link=was;$('share').hidden=!link;if($('app').hidden)say('The sheet did not open. See Settings.',true);if(!$('gate').open)$('gate').showModal();const no=/NOTAB/.test(e.message);$('mk').hidden=!no;gerr(no?'This sheet has no tab with the budget headings yet. You can add one with sample rows; your other tabs stay as they are.':e.message)}
  finally{b.forEach(e=>e.disabled=false);$('go').textContent=OPEN}}
-function local(rows,text){link='';from=text;mem=rows;show({rows:mem.map(x=>({row:x.row,v:[...x.v]}))});if(remote||web)address()}
+function local(rows,text,sample){link='';from=text;mem=rows;show({rows:mem.map(x=>({row:x.row,v:[...x.v]}))},null,sample);if(remote||web)address()}
 async function commit(ops,done){
  if(busy)return;setBusy(true);say('Saving…');$('err').textContent='';
  try{take(await server('save',ops));closeForm();say(done+' '+stamp());flush()}
@@ -527,6 +569,22 @@ $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.pat
  const swap=k<0&&off.delete(old.who);if(swap)off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
  commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
+estate=RealEstate({$,ic,chip,el,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
+// the menu. A new page needs a line here, a box in the HTML that shows for its data-page, and a call when it opens; its id is also its address, as in #real-estate
+const PAGES=[{id:'budget',name:'Income & Expense Tracking',icon:'wallet',open:()=>draw()},{id:'real-estate',name:'Real Estate Cash Flow',icon:'building-2',open:()=>{if(!$('app').hidden)estate.load()}}];
+$('nav').append(...PAGES.map(p=>{const a=document.createElement('a'),s=document.createElement('span');a.href='#'+p.id;a.id='nav-'+p.id;s.textContent=p.name;a.title=p.name;a.append(ic(p.icon),s);a.onclick=()=>drawer(false);return a}));
+const wideNav=matchMedia('(min-width:900px)');
+function drawer(on){const was=document.body.classList.contains('menu');on=on&&!wideNav.matches;document.body.classList.toggle('menu',on);$('burger').setAttribute('aria-expanded',on);if(on)$('nav').querySelector('a[aria-current]').focus();else if(was)$('burger').focus()}
+function fold(slim){document.body.classList.toggle('slim',slim);navName()}
+function navName(){const t=!wideNav.matches?'Close menu':document.body.classList.contains('slim')?'Expand menu':'Collapse menu';$('navt').setAttribute('aria-label',t);$('navt').title=t;if(wideNav.matches)$('navt').setAttribute('aria-expanded',!document.body.classList.contains('slim'));else $('navt').removeAttribute('aria-expanded')}
+$('burger').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false);
+$('navt').onclick=()=>{if(!wideNav.matches)return drawer(false);const s=!document.body.classList.contains('slim');store('menu',s?'folded':'open');fold(s)};
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});wideNav.onchange=()=>{drawer(false);navName()};
+fold((store('menu')||(innerWidth<1280?'folded':'open'))==='folded');
+function turn(){const p=PAGES.find(p=>'#'+p.id===location.hash)||PAGES[0];page=p.id;document.body.dataset.page=p.id;$('h1').textContent=document.title=p.name;$('tip').style.display='none';
+ PAGES.forEach(x=>{const a=$('nav-'+x.id);x===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});p.open();scrollTo(0,0)}
+addEventListener('hashchange',turn);
+
 $('cur').value=store('cur')??'$';
 const root=document.documentElement,own=root.dataset.theme,theme=t=>{if(t)root.dataset.theme=t;else if(own)root.dataset.theme=own;else delete root.dataset.theme};
 $('theme').value=store('theme')||'';if($('theme').value)theme($('theme').value);
@@ -541,7 +599,7 @@ const unit=p=>{markUnit(p);draw()};
 $('u-amt').onclick=()=>{unit(false);keep()};$('u-pct').onclick=()=>{unit(true);keep()};unit(store('unit')==='pct');
 $('lf').onsubmit=e=>{e.preventDefault();openSheet('getData')};$('mk').onclick=()=>openSheet('addBudgetTab');$('link').oninput=()=>$('mk').hidden=true;
 $('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('dash').value)}catch{$('dash').select();ok=document.execCommand('copy')}txt('cp',ok?'Copied':'Select and copy the link above');setTimeout(()=>txt('cp','Copy link'),2500)};
-$('smp').onclick=()=>local(SAMPLE.map((v,i)=>({row:i+2,v:[...v]})),'Sample data.');
+$('smp').onclick=()=>local(SAMPLE.map((v,i)=>({row:i+2,v:[...v]})),'Sample data.',true);
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;gerr('');try{const r=csv(await f.text());local(r,'From the CSV file you opened.')}catch(x){gerr(x.message)}};
 $('set').onclick=()=>{gerr('');$('mk').hidden=true;$('gate').showModal()};$('cls').onclick=()=>$('gate').close();
 const me=w=>{const n=w.name||w.email;$('who').textContent=n?`Signed in to Google as ${w.name&&w.email?`${w.name} (${w.email})`:n}.`:'You are signed in with Google.';
@@ -559,7 +617,8 @@ if(remote){$('go').disabled=true;$('who').textContent='Checking your Google acco
  $('other').onclick=e=>{e.preventDefault();BudgetSheets.forget();if($('lf').reportValidity())openSheet('getData')};
  if(id)$('link').value='https://docs.google.com/spreadsheets/d/'+id+'/edit';say(id?'Sign in with Google to open your sheet.':'Open your Google Sheet in Settings to see your budget.');$('gate').showModal();
 }else{$('who').textContent='Google Sheet links are not switched on for this page yet. You can use a CSV or the sample.';$('link').disabled=$('go').disabled=true;sample()}
-const ro=new ResizeObserver(()=>{if($('box').clientWidth!==lastW)draw()});ro.observe($('box'));
+turn();
+const ro=new ResizeObserver(()=>{if(page==='budget'&&$('box').clientWidth!==lastW)draw()});ro.observe($('box'));
 document.fonts?.ready.then(()=>{widths.clear();draw()});
 }
 </script></body></html>
