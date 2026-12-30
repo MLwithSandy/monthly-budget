@@ -48,15 +48,15 @@ dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);paddin
 .tiles .short{background:var(--bg);border-color:var(--bad)}.tiles .short b{color:var(--bad)}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles button{grid-column:span 2}.tiles button:nth-child(n+4){grid-column:span 3}}@media(max-width:600px){.tiles button:nth-child(n){grid-column:span 3}.tiles button:first-child{grid-column:1/-1}}@media(hover:none){.tiles button:not(.short):hover,.strip button:not([aria-current]):hover{border-color:transparent}}
 .ways{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:24px}.ways>*{display:grid;gap:10px;align-content:start;justify-items:start}.ways label{width:100%}.ways p,.ways h2{margin:0}
-h3{font-size:18px;font-weight:600;margin:0 0 10px}#f{background:var(--bg);padding:16px;margin-bottom:20px}#f .row{margin:12px 0 0}
+h3{font-size:18px;font-weight:600;margin:0 0 10px}:is(#f,#re-f){background:var(--bg);padding:16px;margin-bottom:20px}:is(#f,#re-f) .row{margin:12px 0 0}
 input:not([type=checkbox]),.src select{width:100%}[hidden]{display:none!important}.bad{color:var(--bad);font-weight:600;margin:10px 0 0}.bad:empty{display:none}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
-button:disabled{opacity:.5;cursor:default}#items td{vertical-align:middle}#items .row{justify-content:flex-end;flex-wrap:nowrap;margin:0}#items small{display:block;color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}:is(#items,#re-items) td{vertical-align:middle}:is(#items,#re-items) .row{justify-content:flex-end;flex-wrap:nowrap;margin:0}:is(#items,#re-items) small{display:block;color:var(--bad)}
 table{border-collapse:collapse;width:100%;max-width:900px}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 td.a,th.a{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:500}
-@media(max-width:600px){table{font-size:14px}#edit thead{display:none}#items tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}#items td{border:0;padding:0}#items td:nth-child(1){font-size:16px}#items td:nth-child(3){grid-area:1/2;font-size:16px;font-weight:600}#items .row{gap:4px}#items .row button{padding:0;width:44px;font-size:0;gap:0}#items .row button[data-sure]{width:auto;padding:0 10px;font-size:14px;gap:6px}#items tr{align-items:center}}
-#items button{white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}:is(#edit,#re-edit) thead{display:none}:is(#items,#re-items) tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}:is(#items,#re-items) td{border:0;padding:0}:is(#items,#re-items) td:nth-child(1){font-size:16px}:is(#items,#re-items) td:nth-child(3){grid-area:1/2;font-size:16px;font-weight:600}:is(#items,#re-items) .row{gap:4px}:is(#items,#re-items) .row button{padding:0;width:44px;font-size:0;gap:0}:is(#items,#re-items) .row button[data-sure]{width:auto;padding:0 10px;font-size:14px;gap:6px}:is(#items,#re-items) tr{align-items:center}}
+:is(#items,#re-items) button{white-space:nowrap}
 
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:500}button:not(:disabled):hover,.btn:hover{border-color:var(--act)}
@@ -67,20 +67,20 @@ main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);
 .chip{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 15%,transparent)}
 .key i.kr,i.kr{background:var(--k-rec)}.key i.ko,i.ko{background:var(--k-one)}.ki{background:var(--k-inc)}.ks{background:var(--k-sav);border:0}.key i{border-radius:3px}.pair i{border-radius:2px}
 .strip button{justify-content:stretch;justify-items:stretch;font-weight:400}.strip button[aria-current]{border-color:var(--act)}
-#f{background:var(--plane);border-radius:14px}#edit h2,.key h2,main h2{font-weight:600}.src{background:var(--bg)}
+:is(#f,#re-f){background:var(--plane);border-radius:14px}:is(#edit,#re-edit) h2,.key h2,main h2{font-weight:600}.src{background:var(--bg)}
 .it{display:flex;align-items:center;gap:12px}.it .chip{width:34px;height:34px;border-radius:10px}.tag{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--soft)}.tag .i{width:15px;height:15px}
-#items button{border-color:transparent;background:var(--plane)}#items button:hover{border-color:var(--act)}
-.tiles b{color:var(--t,var(--ink))}.tiles .left b{color:#fff}h1,h2,h3{letter-spacing:-.01em}.tiles .left{background:var(--act);color:#fff}.tiles .left small{color:#e3f2f1}.tiles .left .chip{color:#fff;background:#ffffff2b}#items td{column-gap:10px}#items td:nth-child(2) .tag{white-space:nowrap}@media(max-width:600px){#items td:nth-child(2){display:flex;flex-wrap:wrap;align-items:center}}
+:is(#items,#re-items) button{border-color:transparent;background:var(--plane)}:is(#items,#re-items) button:hover{border-color:var(--act)}
+.tiles b{color:var(--t,var(--ink))}.tiles .left b{color:#fff}h1,h2,h3{letter-spacing:-.01em}.tiles .left{background:var(--act);color:#fff}.tiles .left small{color:#e3f2f1}.tiles .left .chip{color:#fff;background:#ffffff2b}:is(#items,#re-items) td{column-gap:10px}:is(#items,#re-items) td:nth-child(2) .tag{display:flex;white-space:nowrap}@media(max-width:600px){:is(#items,#re-items) td:nth-child(2){display:flex;flex-wrap:wrap;align-items:center}}
 .seg{display:flex}.seg button{min-width:44px;border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px;border-right:0}.seg button:last-child{border-radius:0 10px 10px 0}.corner .seg button[aria-pressed=true]{background:#fff;color:#0b4f55}
 .key .step{margin-left:auto;gap:4px}.step button,.step select{border:1px solid var(--line)}.key{align-items:center}@media(max-width:600px){.key .step{margin:6px 0 0;width:100%}.step select{flex:1;padding-inline:8px 2px;font-size:16px}.key .step button{width:38px}}
-.strip::-webkit-scrollbar{display:none}#slide{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;min-height:0;margin:4px 0 -8px;padding:0;border:0;background:none;cursor:pointer}
-#slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}#slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
-#slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw,80px);height:6px;border-radius:3px;background:var(--act);cursor:grab}#slide::-moz-range-thumb{width:var(--tw,80px);height:6px;border:0;border-radius:3px;background:var(--act);cursor:grab}
-#look{margin-bottom:14px}#look p{margin:0 0 8px;font-size:14px}#look div{display:flex;flex-wrap:wrap;gap:8px}#look button{padding:6px 12px;font-size:15px;border-color:transparent;background:var(--plane)}#look button[aria-current]{border-color:var(--act);background:var(--bg)}#look .i{width:17px;height:17px}
-@media(max-width:600px){#look button{padding:6px 10px}#look .i:not(.go){display:none}main.band,.months.band,.src.band{margin:12px;padding:14px}.tiles.band{margin:12px 0;padding-inline:12px}.top.band{padding:16px}}
+.strip::-webkit-scrollbar{display:none}.strip+.slide{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;min-height:0;margin:4px 0 -8px;padding:0;border:0;background:none;cursor:pointer}
+.slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw,80px);height:6px;border-radius:3px;background:var(--act);cursor:grab}.slide::-moz-range-thumb{width:var(--tw,80px);height:6px;border:0;border-radius:3px;background:var(--act);cursor:grab}
+:is(#look,#re-look){margin-bottom:14px}:is(#look,#re-look) p{margin:0 0 8px;font-size:14px}:is(#look,#re-look) div{display:flex;flex-wrap:wrap;gap:8px}:is(#look,#re-look) button{padding:6px 12px;font-size:15px;border-color:transparent;background:var(--plane)}:is(#look,#re-look) button[aria-current]{border-color:var(--act);background:var(--bg)}:is(#look,#re-look) .i{width:17px;height:17px}
+@media(max-width:600px){:is(#look,#re-look) button{padding:6px 10px}:is(#look,#re-look) .i:not(.go){display:none}main.band,.months.band,.src.band{margin:12px;padding:14px}.tiles.band{margin:12px 0;padding-inline:12px}.top.band{padding:16px}}
 .tiles button{grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:12px 14px;border-radius:14px;align-items:center}.tiles .chip{width:32px;height:32px;border-radius:9px;margin:0 0 6px}.tiles .chip .i{width:18px;height:18px}.tiles span:not(.chip){font-size:14px;line-height:1.15;margin-bottom:6px}.tiles b{font-size:clamp(21px,2vw,26px)}.tiles b,.tiles small{grid-column:1/-1}.tiles small{font-size:13px;line-height:1.35}
 @media(max-width:600px){.tiles{gap:8px}.tiles button{padding:10px 12px}}@media(max-width:360px){.tiles b{font-size:18px}}
-#et{margin:0}#ex{width:100%;justify-content:flex-start;text-align:left;padding:0;border:0;background:none;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:inherit}#ex .i{transition:transform .15s;transform:rotate(-90deg)}#ex[aria-expanded=true] .i{transform:none}#et+.row{margin:10px 0 0}#eb{margin-top:14px}#ren,#f{margin-top:14px}#ren{margin-bottom:0}@media(prefers-reduced-motion:reduce){#ex .i{transition:none}}
+:is(#et,#re-et){margin:0}:is(#ex,#re-ex){width:100%;justify-content:flex-start;text-align:left;padding:0;border:0;background:none;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:inherit}:is(#ex,#re-ex) .i{transition:transform .15s;transform:rotate(-90deg)}:is(#ex,#re-ex)[aria-expanded=true] .i{transform:none}:is(#et,#re-et)+.row{margin:10px 0 0}:is(#eb,#re-eb){margin-top:14px}:is(#ren,#re-ren),:is(#f,#re-f){margin-top:14px}:is(#ren,#re-ren){margin-bottom:0}@media(prefers-reduced-motion:reduce){:is(#ex,#re-ex) .i{transition:none}}
 svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{display:flex!important;gap:8px;align-items:center}dialog h3 .i{color:var(--act)}
 /* the menu: beside the page on wide screens, where it folds to icons, and a drawer over the page on phones and upright tablets */
 #nav{position:fixed;z-index:3;inset:0 auto 0 0;width:var(--nav);padding:14px 12px;background:var(--bg);border-right:1px solid var(--line);overflow:hidden auto;display:flex;flex-direction:column;gap:6px}
@@ -91,7 +91,7 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 @media(max-width:600px){.top.band{position:relative}#burger{position:absolute;left:16px;top:16px}}
 @media(prefers-reduced-motion:reduce){#nav{transition:none}}
 body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{display:none}
-</style><link rel="stylesheet" href="realestate.css?v=1"></head><body data-page="budget">
+</style><link rel="stylesheet" href="realestate.css?v=2"></head><body data-page="budget">
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
@@ -161,7 +161,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <div id="app" hidden>
 <section class="band months" aria-labelledby="mh"><div class="key"><h2 id="mh">Month by month</h2><span><i class="ki"></i>Income</span><span><i class="kr"></i>Recurring</span><span><i class="ko"></i>One-off</span><span><i class="ks"></i>Savings</span>
 <div class="step" role="group" aria-label="Choose a month"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
-<div class="strip" id="strip"></div><input type="range" id="slide" min="0" value="0" step="1" aria-label="Scroll through months"></section>
+<div class="strip" id="strip"></div><input type="range" class="slide" id="slide" min="0" value="0" step="1" aria-label="Scroll through months"></section>
 <section class="band tiles" id="tiles" aria-label="Totals for the month"></section>
 <main class="band"><h2 id="wh">Where the money goes</h2><div id="look" role="group" aria-label="Part of the budget shown" hidden></div><div class="scroll" id="box"><svg id="svg" role="group" aria-label="Budget Sankey diagram"></svg></div>
 <p class="soft" style="margin-top:10px;font-size:14px">Select any part of the diagram to edit what is in it.</p>
@@ -187,17 +187,21 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <p id="none" class="soft" hidden>Nothing here for this month yet.</p></div>
 </section></div>
 <div id="estate" hidden>
-<section class="card" id="re-msg" hidden></section>
+<section class="band src" id="re-msg" hidden></section>
 <div id="re-body" hidden>
-<section class="card" aria-labelledby="re-h"><div id="re-props" role="group" aria-label="Property"></div>
-<div class="re-head"><h2 id="re-h">Cash flow by month</h2><div class="step" role="group" aria-label="Choose a year and month"><button type="button" id="re-prev" aria-label="Previous year" title="Previous year"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-year" aria-label="Year"></select><button type="button" id="re-next" aria-label="Next year" title="Next year"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><select id="re-month" aria-label="Month"></select></div></div>
-<div id="re-key"></div><div id="re-box"><svg id="re-svg" role="group" aria-label="Income, costs and net cash flow for each month of the year"></svg></div>
-<p class="soft hint">Select a month to see its details, or select it again for the whole year. <span id="re-later">Paler months are still to come.</span></p>
-<details><summary id="re-mh"></summary><table class="re-t" id="re-mt"></table></details></section>
+<div id="re-props" role="group" aria-label="Property"></div>
+<section class="band months" aria-labelledby="re-h"><div class="key"><h2 id="re-h">Month by month</h2><span id="re-key"></span>
+<div class="step" role="group" aria-label="Choose a month"><button type="button" id="re-first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button type="button" id="re-prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-month" aria-label="Month"></select><button type="button" id="re-next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button type="button" id="re-last" aria-label="Last month" title="Last month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
+<div class="strip" id="re-strip"></div><input type="range" class="slide" id="re-slide" min="0" value="0" step="1" aria-label="Scroll through months">
+<div class="row" id="re-under"><button type="button" id="re-whole"></button><span class="soft">Paler months are still to come.</span></div>
+</section>
 <section class="band tiles" id="re-tiles"></section>
-<section class="card" id="re-pbox" aria-labelledby="re-ph"><h2 id="re-ph"></h2><table class="re-t" id="re-pt"></table></section></div>
-<section class="card" id="re-edit" aria-labelledby="re-et" hidden><h2 id="re-et" tabindex="-1"><button type="button" id="re-ex" aria-controls="re-eb"><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="re-etx"></span></button></h2>
-<div class="row"><button type="button" id="re-add" class="main"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add an item</button><button type="button" id="re-alltypes">Show all types</button><button type="button" id="re-every"></button></div>
+<section class="band src" aria-labelledby="re-wh"><h2 id="re-wh"></h2><div id="re-look" role="group" aria-label="Part of the cash flow shown" hidden></div><div class="scroll" id="re-box"><svg id="re-svg" role="group" aria-label="Real estate Sankey diagram"></svg></div>
+<p class="soft" id="re-hint" style="margin-top:10px;font-size:14px"></p>
+<details id="re-flows"><summary>See the numbers as a table</summary><table><thead><tr><th>Flow</th><th class="a">Amount</th><th class="a">Of income</th></tr></thead><tbody id="re-tb"></tbody></table></details></section>
+<section class="band src" aria-label="By property and month"><div id="re-pbox"><h2 id="re-ph"></h2><table class="re-t" id="re-pt"></table></div><details><summary id="re-mh"></summary><table class="re-t" id="re-mt"></table></details></section></div>
+<section class="band src" id="re-edit" aria-labelledby="re-et" hidden><h2 id="re-et" tabindex="-1"><button type="button" id="re-ex" aria-controls="re-eb"><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="re-etx"></span></button></h2>
+<div class="row"><button type="button" id="re-add" class="main" data-i="plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add an item</button><button type="button" id="re-alltypes" data-i="list"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Show all items</button><button type="button" id="re-every" data-i="calendar-days"></button></div>
 <form id="re-f" hidden><h3 id="re-ft"></h3><div class="g">
 <label>Property<input id="re-i0" list="re-dp" autocomplete="off" placeholder="Such as Maple Street house"></label>
 <label>Type<select id="re-i1"></select></label>
@@ -211,14 +215,14 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <p id="re-err" class="bad" role="alert"></p>
 <div class="row"><button class="main">Save</button><button type="button" id="re-cancel">Cancel</button></div></form>
 <datalist id="re-dp"></datalist><datalist id="re-dc"></datalist>
-<div id="re-eb"><form id="re-ren" class="row"><label>Rename this property<input id="re-rn" required autocomplete="off"></label><button>Rename</button></form><ul id="re-items"></ul>
+<div id="re-eb"><form id="re-ren" class="row"><label>Rename this property<input id="re-rn" required autocomplete="off"></label><button>Rename</button></form><table><thead><tr><th>Item</th><th>When</th><th class="a">Amount</th><th></th></tr></thead><tbody id="re-items"></tbody></table>
 <p id="re-none" class="soft" hidden>Nothing here for this period.</p></div></section></div>
 <div id="tip" role="tooltip"></div>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <!-- raise v whenever one of these files, or realestate.css above, changes, so browsers do not run an old copy -->
 <script src="config.js?v=5"></script>
 <script src="sheets.js?v=6"></script>
-<script src="realestate.js?v=1"></script>
+<script src="realestate.js?v=2"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -331,19 +335,18 @@ const KIND={inc:['Income',r=>r.inc],rec:['Recurring expenses',r=>!r.inc&&!r.sav&
 const under=(r,s)=>s.k?KIND[s.k][1](r):r.inc===s.inc&&(s.ded==null||r.ded===s.ded)&&(!s.inc||r.who===s.who)&&s.path.every((p,i)=>(r.path[i]||(r.inc&&i===0?(r.ded?'Deductions':'Income'):''))===p);
 
 // depth is how many spending levels to include; at is the part of the budget to look inside, [] for all of it
-function build(depth,at=[]){
- const m=$('month').value,use=rows.filter(r=>!r.m||r.m===m),lim=levels();
- const mk=(name,path,col,color)=>({name,path,col,color,val:0,kids:[]}),pool=at.length?mk(at.at(-1),['pool',...at].join('\u0001'),2,hues.get(at[0])):mk('Household budget','pool',2,'var(--ink)'),src=mk('','',2);
+function build(depth,at,{use,lim,name,left,hue}){
+ const mk=(name,path,col,color)=>({name,path,col,color,val:0,kids:[]}),pool=at.length?mk(at.at(-1),['pool',...at].join('\u0001'),2,hue(at[0])):mk(name,'pool',2,'var(--ink)'),src=mk('','',2);
  const kid=(p,name,col,color)=>{const path=p.path+'\u0001'+name;let k=p.kids.find(x=>x.path===path);if(!k)p.kids.push(k=mk(name,path,col,color));return k};
  let inc=0,out=0;
  for(const r of use){
-  if(r.inc){if(off.has(r.who))continue;const w=kid(src,r.who,1,'var(--k-inc)');inc+=r.ded?-r.a:r.a;if(r.ded){(w.cut??=[]).push(r);continue}w.val+=r.a;kid(w,r.path[0]||'Income',0,'var(--k-inc)').val+=r.a}
+  if(r.inc){const w=kid(src,r.who,1,'var(--k-inc)');inc+=r.ded?-r.a:r.a;if(r.ded){(w.cut??=[]).push(r);continue}w.val+=r.a;kid(w,r.path[0]||'Income',0,'var(--k-inc)').val+=r.a}
   else{out+=r.a;if(!at.every((p,i)=>r.path[i]===p))continue;if(at.length)pool.val+=r.a;
-   const p=r.path.slice(at.length,lim);let n=pool;p.slice(0,depth).forEach((s,i)=>{n=kid(n,s,3+i,hues.get(r.path[0]));n.val+=r.a;if(p.length>depth)n.more=true})}}
+   const p=r.path.slice(at.length,lim);let n=pool;p.slice(0,depth).forEach((s,i)=>{n=kid(n,s,3+i,hue(r.path[0]));n.val+=r.a;if(p.length>depth)n.more=true})}}
  for(const w of src.kids)if(w.cut){w.gross=w.val;w.less=w.cut.reduce((t,r)=>t+r.a,0);w.val=Math.max(0,w.val-w.less)}
  const gap=Math.round((inc-out)*100)/100;
  if(at.length)return{pool,src:mk('','',2),inc,out,gap};
- if(gap>0){const u=kid(pool,'\u0002',3,'var(--in)');u.name='Left over';u.val=gap}
+ if(gap>0){const u=kid(pool,'\u0002',3,'var(--in)');u.name=left;u.val=gap}
  if(gap<0){const s=kid(src,'\u0002',1,'var(--bad)');s.name='Shortfall';s.val=-gap}
  pool.val=src.val=Math.max(inc,out,0);return{pool,src,inc,out,gap}}
 
@@ -357,29 +360,36 @@ const ink=c=>c==='var(--bad)'?c:c==='var(--in)'||c==='var(--ink)'?'var(--ink)':`
 // ways to lay out the diagram, from roomy to compact. The first that fits the screen is used, and levels are left out only when none does.
 const ROOMY={gap:26,leaf:210,name:170,bar:12,icons:true},TIGHT={...ROOMY,gap:9,tight:true},SNUG={...TIGHT,gap:7,leaf:150,name:110,icons:false},STACK={...SNUG,stack:true},
  PHONE={...SNUG,gap:12,leaf:120,name:90,bar:8,slim:true},PHONE2={...PHONE,leaf:112,stack:true};
-let lastW=0,focus=[],page='budget',estate=null;
+const view={w:0,focus:[],folded}; // how the budget diagram is shown at the moment
+let page='budget',estate=null;
 function draw(){
  if($('app').hidden)return;if(page!=='budget')return estate?.draw();
- const lim=levels(),full=build(lim),{inc,out,gap}=full,svg=$('svg'),m=monthName($('month').value);
+ const mo=$('month').value,m=monthName(mo),V={view,svg:$('svg'),box:$('box'),look:$('look'),table:$('tb'),use:rows.filter(r=>(!r.m||r.m===mo)&&!(r.inc&&off.has(r.who))),lim:levels(),name:'Household budget',short:'Household',all:'Whole budget',whole:'budget',left:'Left over',cut:'Deductions',gross:' (gross)',after:'after deductions',balance:['Balance after savings','Balance'],
+  icons:['briefcase','user','wallet'],iconOf:iconFor,hue:c=>hues.get(c),redraw:draw,pick:n=>{const p=n.path.split('\u0001').slice(1),inc=n.col<2;sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.has&&!inc};if(inc&&p.length>1)sel.ded=false;openSel()},pickCut:who=>{sel={inc:true,ded:true,who,path:[],kids:false};openSel()}};
+ const{inc,out,gap}=build(V.lim,[],V);
  store('cur',$('cur').value);panel();
- $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap);strip();
+ $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap);strip();sankey(V)}
+function openSel(){closeForm();selOpen=true;panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
+/* Draws the money flow of any page. V says what to draw and where: use (rows with inc, ded, who, path and a), lim (levels of spending), names, icons, colours, and what a click does. */
+function sankey(V){
+ const{svg,lim,iconOf}=V,folded=V.view.folded,full=build(lim,[],V),{inc,out,gap}=full,part=inc||out,val=v=>asPct&&part?pct(v,part):money(v);let focus=V.view.focus;
  const all=[],PAD=8;let pool,src,K,o,NW;
  const prep=n=>{n.has=n.kids.length>0||n.more;if(n!==pool&&folded.has(n.path))n.kids=[];n.kids.forEach(prep)};
- while(focus.length&&!rows.some(r=>!r.inc&&(!r.m||r.m===$('month').value)&&r.path.length>focus.length&&focus.length<lim&&focus.every((p,i)=>r.path[i]===p)))focus=focus.slice(0,-1);
+ while(focus.length&&!V.use.some(r=>!r.inc&&r.path.length>focus.length&&focus.length<lim&&focus.every((p,i)=>r.path[i]===p)))focus=focus.slice(0,-1);V.view.focus=focus;
  // everything that is not broken down further lines up in one list on the right, whatever its level
  let list;const deep=n=>{if(n.kids.length)list=Math.max(list,n.col+1);n.kids.forEach(deep)};
- const label=n=>{n.leaf=n.col>2&&!n.kids.length;if(n.leaf)n.col=list;n.h=Math.max(1.5,(n.gross??n.val)*K);n.icon=n===pool?'wallet':n.path.includes('\u0002')?(gap<0?'triangle-alert':'coins'):n.top&&n.col>2?iconFor(n.name):n.col===1?'user':n.col===0?'briefcase':'';
-  n.t=fit((n.has&&folded.has(n.path)?'+ ':'')+(n===pool&&o.tight&&!focus.length?'Household':n.name)+(n.less&&!o.slim?' (gross)':''),n.leaf?o.leaf:o.name);n.bare=n===pool&&o.slim&&!focus.length;if(!o.icons&&!n.leaf)n.icon='';n.v=val(n.gross??n.val);n.mid=!n.leaf&&n.col<3&&n.h>=54&&!(o.slim&&n.col<2);n.two=o.tight&&!n.leaf&&!n.mid;const i=n.icon?22:0;
+ const label=n=>{n.leaf=n.col>2&&!n.kids.length;if(n.leaf)n.col=list;n.h=Math.max(1.5,(n.gross??n.val)*K);n.icon=n===pool?V.icons[2]:n.path.includes('\u0002')?(gap<0?'triangle-alert':'coins'):n.top&&n.col>2?iconOf(n.name):n.col===1?V.icons[1]:n.col===0?V.icons[0]:'';
+  n.t=fit((n.has&&folded.has(n.path)?'+ ':'')+(n===pool&&o.tight&&!focus.length?V.short:n.name)+(n.less&&!o.slim?V.gross:''),n.leaf?o.leaf:o.name);n.bare=n===pool&&o.slim&&!focus.length;if(!o.icons&&!n.leaf)n.icon='';n.v=val(n.gross??n.val);n.mid=!n.leaf&&n.col<3&&n.h>=54&&!(o.slim&&n.col<2);n.two=o.tight&&!n.leaf&&!n.mid;const i=n.icon?22:0;
   n.w=n.bare?0:n.leaf?i+(o.stack?Math.max(wide(n.t),wide(n.v)):wide(n.t)+(o.slim?10:24)+wide(n.v)):n.two?i+Math.max(wide(n.t),wide(n.v))+10:n.mid?Math.max(i+wide(n.t),wide(n.v,'600 17px'))+2*PAD:i+wide(n.t)+6+wide(n.v)+2*PAD;n.kids.forEach(label)};
- const lay=(depth,mode)=>{({pool,src}=build(depth,focus));o=mode;NW=o.bar;K=pool.val?560/pool.val:0;list=3;prep(pool);deep(pool);pool.kids.forEach(k=>k.top=!focus.length);if(o.slim)src.kids.forEach(w=>w.kids=[]);
+ const lay=(depth,mode)=>{({pool,src}=build(depth,focus,V));o=mode;NW=o.bar;K=pool.val?560/pool.val:0;list=3;prep(pool);deep(pool);pool.kids.forEach(k=>k.top=!focus.length);if(o.slim)src.kids.forEach(w=>w.kids=[]);
  label(pool);src.kids.forEach(label);
  const L=Array(list+1).fill(0),R=Array(list+1).fill(0),reach=n=>{if(n.bare)R[n.col]=NW;else if(n.mid){L[n.col]=Math.max(L[n.col],(n.w-NW)/2);R[n.col]=Math.max(R[n.col],(n.w+NW)/2)}else R[n.col]=Math.max(R[n.col],NW+(n.leaf?10:4)+n.w);n.kids.forEach(reach)};
  reach(pool);src.kids.forEach(reach);
  const X=[L[0]+2];for(let c=1;c<=list;c++)X[c]=X[c-1]+R[c-1]+(R[c-1]?o.gap:0)+L[c];return{R,X,depth,need:X[list]+R[list]+4}};
- lastW=$('box').clientWidth;const most=Math.max(1,lim-focus.length),tries=[[most,ROOMY]];
+ const lastW=V.view.w=V.box.clientWidth,most=Math.max(1,lim-focus.length),tries=[[most,ROOMY]];
  for(let d=most;d>=Math.min(2,most);d--)tries.push([d,TIGHT],[d,SNUG],[d,STACK]);for(let d=most;d;d--)tries.push([d,PHONE],[d,PHONE2]);
  let fitd;for(const t of tries){fitd=lay(...t);if(fitd.need<=lastW)break}
- const{R,X,need}=fitd,c0=R.findIndex(Boolean);inside(pool,fitd.depth<most);
+ const{R,X,need}=fitd,c0=R.findIndex(Boolean);inside(pool,fitd.depth<most,V);
  const W=Math.max(lastW,need),room=W-need,wider=o.stack?0:Math.min(room,110);R[list]+=wider;X.forEach((x,c)=>X[c]=x+(room-wider)*Math.max(0,c-c0)/(list-c0));
  const space=n=>n===pool?14:n.col<3?16:4;
  const ext=n=>{n.sum=n.kids.reduce((s,k)=>s+ext(k),0)+space(n)*Math.max(0,n.kids.length-1);return n.ext=Math.max(n.h,n.leaf?(o.stack?36:20):n.two?42:26,n.sum)};
@@ -398,15 +408,15 @@ function draw(){
  const isUnder=(n,a)=>{for(;n;n=n.p)if(n===a)return true;return false};
  function hover(e,n){
   const show=ev=>{const on=x=>n===pool||isUnder(x,n)||isUnder(n,x);links.forEach(([x,l])=>l.classList.toggle('on',on(x)));svg.classList.add('dim');
-   const t=$('tip'),b=document.createElement('b');b.textContent=money(n.gross??n.val);t.replaceChildren(b,trail(n)+(n.less?` · ${money(n.val)} after deductions`:inc>0?` · ${pct(n.val,inc)} of income`:''));t.style.display='block';
+   const t=$('tip'),b=document.createElement('b');b.textContent=money(n.gross??n.val);t.replaceChildren(b,trail(n)+(n.less?` · ${money(n.val)} ${V.after}`:inc>0?` · ${pct(n.val,inc)} of income`:''));t.style.display='block';
    const r=e.getBoundingClientRect(),x=ev.clientX??r.left,y=ev.clientY??r.top;t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=(y+t.offsetHeight+24>innerHeight?y-t.offsetHeight-12:y+16)+'px'};
   const hide=()=>{svg.classList.remove('dim');$('tip').style.display='none'};
   e.addEventListener('pointermove',show);e.addEventListener('pointerleave',hide);e.addEventListener('focus',()=>show({}));e.addEventListener('blur',hide)}
- for(const w of cuts){const t=CUT(w),x0=w.x+NW,x1=pool.x-20,c=(x0+x1)/2,y0=w===lo?w.y+w.h-t:w.y,y1=w.cy,d={name:w.name+' › Deductions',val:w.less,p:null,path:'cut',kids:[],col:1},g=el('g',{class:'n k',tabindex:0,role:'button','aria-label':`${w.name}, deductions, ${money(w.less)}`});
-  const v=val(w.less),tw=Math.max(wide('Deductions'),wide(v)),e=el('path',{class:'l',fill:'var(--in)',d:`M${x0},${y0}C${c},${y0} ${c},${y1} ${x1},${y1}V${y1+t}C${c},${y1+t} ${c},${y0+t} ${x0},${y0+t}Z`}),ly=w===lo?y1+t+17:y1-24;
-  gl.append(e);g.append(el('rect',{x:x1,y:y1,width:NW,height:t,fill:'var(--in)'}),el('rect',{class:'hit',x:x1+NW-tw-4,y:Math.min(y1,ly-14),width:tw+8,height:t+38,fill:'transparent'}),el('text',{x:x1+NW,y:ly,class:'b','text-anchor':'end'},'Deductions'),el('text',{x:x1+NW,y:ly+16,class:'b','text-anchor':'end',style:'fill:var(--soft)'},v));
-  const go=()=>{sel={inc:true,ded:true,who:w.path.split('\u0001')[1],path:[],kids:false};openSel()};hover(g,d);hover(e,d);e.addEventListener('click',go);g.addEventListener('click',go);g.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}});gn.append(g)}
- if(!focus.length){const y=y1+20,end=X[list]+R[list],v=gap>0?'+'+val(gap):val(gap),room=t=>end-wide(t,'600 16px')-wide(v,'600 17px')-16,say=room('Balance after savings')<0?'Balance':'Balance after savings',x=Math.max(0,Math.min(room(say),Math.max(X[2]+40,end-330))),c=gap<0?'var(--bad)':ink('var(--k-inc)');gn.append(el('line',{x1:x,x2:end,y1:y-14,y2:y-14,stroke:c,'stroke-width':1.5}),el('text',{x,y:y+10,style:'font-size:16px;font-weight:600'},say),el('text',{x:end,y:y+10,'text-anchor':'end',class:'big',style:`fill:${c}`},v))}
+ for(const w of cuts){const t=CUT(w),x0=w.x+NW,x1=pool.x-20,c=(x0+x1)/2,y0=w===lo?w.y+w.h-t:w.y,y1=w.cy,d={name:w.name+' › '+V.cut,val:w.less,p:null,path:'cut',kids:[],col:1},g=el('g',{class:'n k',tabindex:0,role:'button','aria-label':`${w.name}, ${V.cut.toLowerCase()}, ${money(w.less)}`});
+  const v=val(w.less),tw=Math.max(wide(V.cut),wide(v)),e=el('path',{class:'l',fill:'var(--in)',d:`M${x0},${y0}C${c},${y0} ${c},${y1} ${x1},${y1}V${y1+t}C${c},${y1+t} ${c},${y0+t} ${x0},${y0+t}Z`}),ly=w===lo?y1+t+17:y1-24;
+  gl.append(e);g.append(el('rect',{x:x1,y:y1,width:NW,height:t,fill:'var(--in)'}),el('rect',{class:'hit',x:x1+NW-tw-4,y:Math.min(y1,ly-14),width:tw+8,height:t+38,fill:'transparent'}),el('text',{x:x1+NW,y:ly,class:'b','text-anchor':'end'},V.cut),el('text',{x:x1+NW,y:ly+16,class:'b','text-anchor':'end',style:'fill:var(--soft)'},v));
+  const go=()=>{$('tip').style.display='none';V.pickCut(w.path.split('\u0001')[1])};hover(g,d);hover(e,d);e.addEventListener('click',go);g.addEventListener('click',go);g.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}});gn.append(g)}
+ if(!focus.length){const y=y1+20,end=X[list]+R[list],v=gap>0?'+'+val(gap):val(gap),room=t=>end-wide(t,'600 16px')-wide(v,'600 17px')-16,say=V.balance[room(V.balance[0])<0?1:0],x=Math.max(0,Math.min(room(say),Math.max(X[2]+40,end-330))),c=gap<0?'var(--bad)':ink('var(--k-inc)');gn.append(el('line',{x1:x,x2:end,y1:y-14,y2:y-14,stroke:c,'stroke-width':1.5}),el('text',{x,y:y+10,style:'font-size:16px;font-weight:600'},say),el('text',{x:end,y:y+10,'text-anchor':'end',class:'big',style:`fill:${c}`},v))}
  all.sort((a,b)=>a.col-b.col||a.y-b.y);
  for(const n of all){const can=(n!==pool||focus.length>0)&&!n.path.includes('\u0002'),g=el('g',{class:'n'+(can?' k':''),tabindex:0,role:can?'button':'img','aria-label':`${trail(n)}, ${money(n.gross??n.val)}`});
   const mid=n.y+n.h/2,rt=n.x+NW,T=(x,y,t,a={})=>g.append(el('text',{x,y,...a},t)),I=(x,y)=>{if(n.icon)g.append(el('use',{href:'#i-'+n.icon,x,y,width:17,height:17,class:'i',style:`color:${ink(n.color)}`}))},i=n.icon?22:0;
@@ -422,19 +432,19 @@ function draw(){
    g.dataset.p=n.path;g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
   gn.append(g)}
  rules.forEach(y=>gn.append(el('line',{class:'rule',x1:X[list]+NW+10,x2:X[list]+R[list],y1:y,y2:y})));svg.append(gl,gn);
- function pick(n){const p=n.path.split('\u0001').slice(1),inc=n.col<2;$('tip').style.display='none';sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.has&&!inc};if(inc&&p.length>1)sel.ded=false;openSel()}
- function openSel(){$('tip').style.display='none';closeForm();selOpen=true;panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
+ function pick(n){$('tip').style.display='none';V.pick(n)}
  function trail(n){return n.path.split('\u0001').slice(1).map(x=>x==='\u0002'?n.name:x).join(' › ')||n.name}
  const tr=[];const walk=n=>{if(n!==full.pool&&n!==full.src)tr.push(n);n.kids.forEach(walk)};prep(full.pool);walk(full.src);tr.push(full.pool);walk(full.pool);
- $('tb').replaceChildren(...tr.map(n=>{const r=document.createElement('tr');[trail(n)+(n.less?' (after deductions)':''),money(n.val),pct(n.val,inc)].forEach((t,i)=>{const d=document.createElement('td');d.textContent=t;if(i)d.className='a';r.append(d)});return r}))}
+ V.table.replaceChildren(...tr.map(n=>{const r=document.createElement('tr');[trail(n)+(n.less?` (${V.after})`:''),money(n.val),pct(n.val,inc)].forEach((t,i)=>{const d=document.createElement('td');d.textContent=t;if(i)d.className='a';r.append(d)});return r}))}
 
 // when the screen is too narrow for every level, buttons above the diagram open one part of it at a time
-function inside(pool,cut){
- const go=(t,at,icon,here)=>{const b=document.createElement('button');if(icon)b.append(ic(icon));b.append(t);if(here)b.setAttribute('aria-current','true');b.onclick=()=>{focus=at;draw();$('look').querySelector('[aria-current]')?.focus()};return b};
- const next=cut?pool.kids.filter(k=>k.more&&!folded.has(k.path)):[],box=$('look');box.hidden=!next.length&&!focus.length;if(box.hidden)return box.replaceChildren();
+function inside(pool,cut,V){
+ const{focus,folded}=V.view,iconFor=V.iconOf;
+ const go=(t,at,icon,here)=>{const b=document.createElement('button');if(icon)b.append(ic(icon));b.append(t);if(here)b.setAttribute('aria-current','true');b.onclick=()=>{V.view.focus=at;V.redraw();V.look.querySelector('[aria-current]')?.focus()};return b};
+ const next=cut?pool.kids.filter(k=>k.more&&!folded.has(k.path)):[],box=V.look;box.hidden=!next.length&&!focus.length;if(box.hidden)return box.replaceChildren();
  const p=document.createElement('p'),row=document.createElement('div');p.className='soft';
- p.textContent=next.length?'Some levels are left out to fit this screen. Look inside:':'Looking inside one part of the budget.';
- row.append(go('Whole budget',[],'wallet',!focus.length),...focus.map((f,i)=>go(f,focus.slice(0,i+1),i?'':iconFor(f),i===focus.length-1)),...next.map(k=>{const b=go(k.name,[...focus,k.name],focus.length?'':iconFor(k.name));const c=ic('chevron-right');c.classList.add('go');b.append(c);return b}));
+ p.textContent=next.length?'Some levels are left out to fit this screen. Look inside:':`Looking inside one part of the ${V.whole}.`;
+ row.append(go(V.all,[],V.icons[2],!focus.length),...focus.map((f,i)=>go(f,focus.slice(0,i+1),i?'':iconFor(f),i===focus.length-1)),...next.map(k=>{const b=go(k.name,[...focus,k.name],focus.length?'':iconFor(k.name));const c=ic('chevron-right');c.classList.add('go');b.append(c);return b}));
  box.replaceChildren(p,row)}
 
 function csv(t){t=t.replace(/^\uFEFF/,'');const d=t.split('\n')[0].includes('\t')?'\t':t.split('\n')[0].includes(';')?';':',';
@@ -446,8 +456,14 @@ function csv(t){t=t.replace(/^\uFEFF/,'');const d=t.split('\n')[0].includes('\t'
  const heads=['Month','Type','Who',...[1,2,3,4,5,6,7].map(i=>'Level '+i),'Amount','Frequency'],h=(out[0]||[]).map(x=>x.trim().toLowerCase()),at=heads.map(x=>h.indexOf(x.toLowerCase())),miss=heads.filter((x,i)=>at[i]<0&&i<11);
  if(miss.length)throw Error('The first row of the file is missing these headings: '+miss.join(', ')+'.');
  return out.slice(1).map((r,i)=>({row:i+2,v:at.map(j=>(r[j]??'').trim())})).filter(x=>x.v.some(Boolean))}
-let shown='',stripW=0;
-function slider(){const b=$('strip'),s=$('slide'),room=b.scrollWidth-b.clientWidth;s.hidden=room<2;s.max=Math.max(1,room);s.value=b.scrollLeft;s.style.setProperty('--tw',Math.max(48,b.clientWidth/b.scrollWidth*b.clientWidth)+'px')}
+// a strip of months with its scroll bar. place() keeps the chosen month in the middle when it or the width changes
+function scroller(b,s){let shown='',width=0;
+ const slider=()=>{const room=b.scrollWidth-b.clientWidth;s.hidden=room<2;s.max=Math.max(1,room);s.value=b.scrollLeft;s.style.setProperty('--tw',Math.max(48,b.clientWidth/b.scrollWidth*b.clientWidth)+'px')};
+ b.addEventListener('scroll',()=>{s.value=b.scrollLeft},{passive:true});s.oninput=()=>{b.scrollLeft=+s.value};
+ return{reset(){shown=''},place(cur){const c=b.querySelector('[aria-current]');
+  if(c&&(cur!==shown||b.clientWidth!==width)){if(width!==b.clientWidth)shown='';width=b.clientWidth;b.scrollTo({left:c.offsetLeft-(b.clientWidth-c.offsetWidth)/2,behavior:shown&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});shown=cur}
+  slider()}}}
+const roll=scroller($('strip'),$('slide'));
 function strip(){
  const cur=$('month').value,T=months.map(m=>{const t={m,i:0,e:0,s:0,o:0};for(const r of rows)if(!r.m||r.m===m){if(r.inc){if(!off.has(r.who))t.i+=r.ded?-r.a:r.a}else if(r.sav)t.s+=r.a;else{t.e+=r.a;if(!r.rec)t.o+=r.a}}return t}),top=Math.max(1,...T.map(t=>Math.max(t.i,t.e,t.s)));
  const box=$('strip'),bar=(c,v)=>{const i=document.createElement('i');i.className=c;i.style.height=(v?Math.max(2,v/top*52):0)+'px';if(!v)i.hidden=true;return i};
@@ -456,9 +472,7 @@ function strip(){
   n.textContent=new Date(+t.m.slice(0,4),+t.m.slice(5)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'});p.className='pair';o.append(bar('ko',t.o),bar('kr',t.e-t.o));p.append(bar('ki',t.i),o,bar('ks',t.s));for(const x of p.children)x.hidden=false;
   s.textContent=g<0?val(-g,t.i||t.e+t.s)+' short':val(g,t.i||t.e+t.s)+' left';if(g<0)s.className='bad';if(t.m===cur)b.setAttribute('aria-current','true');
   b.setAttribute('aria-label',`${monthName(t.m)}: income ${money(t.i)}, expenses ${money(t.e)}, savings ${money(t.s)}, ${s.textContent}`);b.dataset.m=t.m;b.onclick=()=>{go(t.m);box.querySelector('[aria-current]')?.focus({preventScroll:true})};b.append(n,p,s);return b}));
- const c=box.querySelector('[aria-current]');box.scrollLeft=keep;
- if(c&&(cur!==shown||box.clientWidth!==stripW)){if(stripW!==box.clientWidth)shown='';stripW=box.clientWidth;box.scrollTo({left:c.offsetLeft-(box.clientWidth-c.offsetWidth)/2,behavior:shown&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});shown=cur}
- slider();
+ box.scrollLeft=keep;roll.place(cur);
  const at=months.indexOf(cur);$('first').disabled=$('prev').disabled=at<=0;$('last').disabled=$('next').disabled=at<0||at>=months.length-1}
 function go(m){if(m){$('month').value=m;closeForm();draw()}}
 function tiles(inc,gap){
@@ -471,6 +485,12 @@ function tiles(inc,gap){
   gap<0?t('gap','triangle-alert','Short by',-gap,note(-gap,'More planned than earned'),'short'):t('gap','wallet','Left over',gap,note(gap,'Not yet planned'),'left'))}
 // the full list starts folded away; picking something in the diagram or a total always shows its items
 let listOpen=store('items')==='open',selOpen=true;
+// a line in the item list of any page
+function itemRow({label,mon,amt,why,icon,hue,tags,edit,del,sure='Delete for good?'}){const r=document.createElement('tr'),c=[0,1,2,3].map(()=>r.appendChild(document.createElement('td'))),b=document.createElement('div'),btn=(t,f)=>{const e=document.createElement('button');e.append(ic(t==='Edit'?'pencil':'trash-2'),t);e.setAttribute('aria-label',`${t} ${label}`);e.onclick=f;e.disabled=busy;return e};
+ const w=document.createElement('div'),nm=document.createElement('div');w.className='it';nm.textContent=label;w.append(chip(icon||'triangle-alert',hue||'var(--bad)'),nm);c[0].append(w);if(why){const s=document.createElement('small');s.textContent=why;nm.append(s)}
+ c[1].textContent=mon;for(const[i,t]of tags){const g=document.createElement('div');g.className='tag';g.append(ic(i),t);c[1].append(g)}c[2].textContent=amt;c[2].className='a';b.className='row';
+ const d=btn('Delete',()=>{if(d.dataset.sure)del();else{d.dataset.sure=1;d.replaceChildren(ic('trash-2'),sure)}});d.onblur=()=>{delete d.dataset.sure;d.replaceChildren(ic('trash-2'),'Delete')};
+ b.append(btn('Edit',edit),d);c[3].append(b);return r}
 function panel(){
  const m=$('month').value,name=sel&&(sel.k?KIND[sel.k][0]:sel.ded?'deductions':sel.path.at(-1)??sel.who),show=sel?rows.filter(r=>under(r,sel)&&(!r.m||r.m===m)):rows.filter(r=>!r.m||r.m===m);
  $('etx').textContent=sel?(sel.k?name+' in '+monthName(m):[sel.who,...(sel.ded&&!sel.path.length?['Deductions']:sel.path)].filter(Boolean).join(' › ')):`All items in ${monthName(m)} (${show.length})`+(bad.length?`, ${bad.length} to check`:'');
@@ -481,11 +501,7 @@ function panel(){
  const nx=addM(m,1),same=(a,b)=>a.inc===b.inc&&a.ded===b.ded&&a.sav===b.sav&&a.who===b.who&&a.path.join('\u0001')===b.path.join('\u0001'),fresh=rows.filter(r=>r.m===m&&!/^one/i.test(r.x.v[11])&&!rows.some(o=>o.m===nx&&same(o,r)));
  $('copy').hidden=!!sel||!fresh.length;txt('copy',`Copy ${fresh.length} dated ${fresh.length===1?'item':'items'} to ${monthName(nx)}`);$('copy').disabled=busy;
  $('copy').onclick=()=>commit(fresh.map(r=>({row:0,was:null,now:[nx,...r.x.v.slice(1,10),r.a,r.x.v[11]]})),`Copied to ${monthName(nx)}.`).then(()=>{if($('status').className!=='bad')go(nx)});
- const tr=(x,label,mon,amt,why,icon,hue,tag)=>{const r=document.createElement('tr'),c=[0,1,2,3].map(()=>r.appendChild(document.createElement('td'))),b=document.createElement('div'),btn=(t,f)=>{const e=document.createElement('button');e.append(ic(t==='Edit'?'pencil':'trash-2'),t);e.setAttribute('aria-label',`${t} ${label}`);e.onclick=f;e.disabled=busy;return e};
-  const w=document.createElement('div'),nm=document.createElement('div');w.className='it';nm.textContent=label;w.append(chip(icon||'triangle-alert',hue||'var(--bad)'),nm);c[0].append(w);if(why){const s=document.createElement('small');s.textContent=`Not in the diagram: ${why}`;nm.append(s)}
-  c[1].textContent=mon;if(tag){const g=document.createElement('div');g.className='tag';g.append(ic(tag==='Recurring'?'repeat':'calendar-days'),tag);c[1].append(g)}c[2].textContent=amt;c[2].className='a';b.className='row';
-  const del=btn('Delete',()=>{if(del.dataset.sure)commit([{row:x.row,was:x.v,now:null}],'Deleted.');else{del.dataset.sure=1;del.replaceChildren(ic('trash-2'),'Delete for good?')}});del.onblur=()=>{delete del.dataset.sure;del.replaceChildren(ic('trash-2'),'Delete')};
-  b.append(btn('Edit',()=>form(x)),del);c[3].append(b);return r};
+ const tr=(x,label,mon,amt,why,icon,hue,tag)=>itemRow({label,mon,amt,why:why&&'Not in the diagram: '+why,icon,hue,tags:tag?[[tag==='Recurring'?'repeat':'calendar-days',tag]]:[],edit:()=>form(x),del:()=>commit([{row:x.row,was:x.v,now:null}],'Deleted.')});
  $('none').hidden=show.length+(sel?0:bad.length)>0;
  $('items').replaceChildren(...(sel?[]:bad).map(({x,why})=>tr(x,x.v.slice(1,10).filter(Boolean).join(' › ')||'Row '+x.row,x.v[0],String(x.v[10]),why)),
   ...show.map(r=>tr(r.x,[r.ded?'Deduction':r.inc?'Income':'',r.inc?r.who:'',...r.path].filter(Boolean).join(' › '),r.m?monthName(r.m):'Every month',val(r.ded?-r.a:r.a),'',r.inc?'user':iconFor(r.path[0]),r.inc?'var(--k-inc)':hues.get(r.path[0]),r.inc||r.sav?'':r.rec?'Recurring':'One-off')))}
@@ -516,7 +532,7 @@ const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last ref
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));if(page==='real-estate')await estate.load(true);else estate.stale();say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
-function show(d,p,sample){$('month').replaceChildren();shown='';hues.clear();folded.clear();off.clear();focus=[];if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
+function show(d,p,sample){$('month').replaceChildren();roll.reset();hues.clear();folded.clear();off.clear();view.focus=[];if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
 // the view settings live in the sheet as one shared set; without a sheet they stay in this browser
 let want=null,keeping=false,prefsOk=false;
 const pickOpt=(id,t)=>[...$(id).options].find(o=>[o.value.trim(),o.text].some(x=>x.toLowerCase()===t.toLowerCase()));
@@ -569,7 +585,7 @@ $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.pat
  const swap=k<0&&off.delete(old.who);if(swap)off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
  commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
-estate=RealEstate({$,ic,chip,el,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
+estate=RealEstate({$,ic,chip,txt,scroller,sankey,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
 // the menu. A new page needs a line here, a box in the HTML that shows for its data-page, and a call when it opens; its id is also its address, as in #real-estate
 const PAGES=[{id:'budget',name:'Income & Expense Tracking',icon:'wallet',open:()=>draw()},{id:'real-estate',name:'Real Estate Cash Flow',icon:'building-2',open:()=>{if(!$('app').hidden)estate.load()}}];
 $('nav').append(...PAGES.map(p=>{const a=document.createElement('a'),s=document.createElement('span');a.href='#'+p.id;a.id='nav-'+p.id;s.textContent=p.name;a.title=p.name;a.append(ic(p.icon),s);a.onclick=()=>drawer(false);return a}));
@@ -592,8 +608,6 @@ $('theme').onchange=()=>{store('theme',$('theme').value||null);theme($('theme').
 $('month').onchange=()=>go($('month').value);$('first').onclick=()=>go(months[0]);$('last').onclick=()=>go(months.at(-1));$('prev').onclick=()=>go(months[months.indexOf($('month').value)-1]);$('next').onclick=()=>go(months[months.indexOf($('month').value)+1]);$('cur').onchange=()=>{store('cur',$('cur').value);unit(asPct);keep()};
 $('depth').onchange=()=>{store('depth',$('depth').value);draw();keep()};
 $('refresh').onclick=load;
-$('strip').addEventListener('scroll',()=>{$('slide').value=$('strip').scrollLeft},{passive:true});
-$('slide').oninput=()=>{$('strip').scrollLeft=+$('slide').value};
 const markUnit=p=>{asPct=p;store('unit',p?'pct':null);$('u-pct').setAttribute('aria-pressed',p);$('u-amt').setAttribute('aria-pressed',!p);$('u-amt').textContent=$('cur').value.trim()||'123'};
 const unit=p=>{markUnit(p);draw()};
 $('u-amt').onclick=()=>{unit(false);keep()};$('u-pct').onclick=()=>{unit(true);keep()};unit(store('unit')==='pct');
@@ -618,7 +632,7 @@ if(remote){$('go').disabled=true;$('who').textContent='Checking your Google acco
  if(id)$('link').value='https://docs.google.com/spreadsheets/d/'+id+'/edit';say(id?'Sign in with Google to open your sheet.':'Open your Google Sheet in Settings to see your budget.');$('gate').showModal();
 }else{$('who').textContent='Google Sheet links are not switched on for this page yet. You can use a CSV or the sample.';$('link').disabled=$('go').disabled=true;sample()}
 turn();
-const ro=new ResizeObserver(()=>{if(page==='budget'&&$('box').clientWidth!==lastW)draw()});ro.observe($('box'));
+const ro=new ResizeObserver(()=>{if(page==='budget'&&$('box').clientWidth!==view.w)draw()});ro.observe($('box'));
 document.fonts?.ready.then(()=>{widths.clear();draw()});
 }
 </script></body></html>
