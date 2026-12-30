@@ -98,9 +98,13 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 .narrow .cards{gap:10px}.narrow .cards h3{font-size:12px;gap:8px;letter-spacing:0}.narrow .card{grid-template-columns:26px minmax(0,1fr)}.narrow .card .ico{padding-top:9px}.narrow .card .ico .i{width:17px;height:17px}.narrow .card .in{padding:4px 3px}.narrow .card .hd{font-size:14px}.narrow .card .n{padding-inline:4px;column-gap:6px}.narrow .card:has(.tog) .n{padding-right:22px}.narrow .ln{padding-left:calc(var(--d)*7px)}.narrow .ln .tog{width:22px}
 :is(.narrow .sums,.sums.narrow){gap:10px;margin-top:14px}.narrow .tally{gap:10px;padding:8px 10px}.narrow .tally .i{display:none}.narrow .tally .nm{border:0;padding:0;font-size:14px}.narrow .tally b{font-size:18px}.narrow .tally small{font-size:12px}
 @media(hover:none){.flow .ln .n{padding-block:7px}.flow .ln .tog{height:34px}}
+/* the classic Sankey */
+.classic .pill{fill:var(--bg)}.classic .n.k:hover .pill,.classic .n:focus-visible .pill{stroke:var(--act);stroke-width:1.5}.classic .rule{stroke:var(--line)}
+.classic .n{cursor:default}.classic :is(.n.k,.l){cursor:pointer}.classic .n:focus-visible{outline:none}.classic .n:focus-visible .hit{stroke:var(--c0);stroke-width:3}
+.classic .l{fill-opacity:.36}.classic.dim .l{fill-opacity:.1}.classic.dim .l.on{fill-opacity:.6}
 /* the choice of diagram, and the steps, map and ring */
 .dh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}.dh h2{margin:0}.sty button{border-right-width:0;padding-inline:12px;font-size:15px}.sty button:last-child{border-right-width:1px}.sty .i{width:17px;height:17px}.sty button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:#fff}
-@media(max-width:600px){:is(#look,#re-look) button .i:first-child:not(:last-child){display:none}.sty{width:100%}.sty button{flex:1;padding-inline:4px}.sty .i{display:none}}
+@media(max-width:600px){:is(#look,#re-look) button .i:first-child:not(:last-child){display:none}.sty{width:100%}.sty button{flex:1 1 auto;padding-inline:2px}.sty .i{display:none}}
 :is(#look,#re-look){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}:is(#look,#re-look) button{padding:6px 12px;font-size:15px}:is(#look,#re-look) button[aria-current]{border-color:var(--act)}:is(#look,#re-look) .i{width:17px;height:17px}:is(#look,#re-look) p{margin:0;font-size:14px}
 :is(#box,#re-box){--deep:light-dark(#0b4f55,#0d5a61);--done:light-dark(#0a7a2c,#0c7a30);line-height:1.35}
 :is(.steps,.map,.legend) :is(button,.step1,.cat){min-height:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
@@ -174,6 +178,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
 <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
 <symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-classic" viewBox="0 0 24 24"><path d="M3 4v16" /> <path d="M21 3v7" /> <path d="M21 15v6" /> <path d="M3 6c9 0 9-1 18-1" /> <path d="M3 17c9 0 9 1 18 1" /></symbol>
 <symbol id="i-steps" viewBox="0 0 24 24"><path d="M21 5h-3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2H3" transform="matrix(-1 0 0 1 24 0)" /></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
 <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /> <circle cx="12" cy="12" r="3.5" /> <path d="M12 3v5.5" /> <path d="m19 17.5-4-3.5" /> <path d="m5 17.5 4-3.5" /></symbol>
@@ -256,7 +261,8 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <script src="config.js?v=5"></script>
 <script src="sheets.js?v=8"></script>
 <script src="charts.js?v=1"></script>
-<script src="realestate.js?v=7"></script>
+<script src="classic.js?v=1"></script>
+<script src="realestate.js?v=8"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -404,7 +410,7 @@ const view={w:0,open:opened}; // how the budget diagram is shown at the moment
 let page='budget',estate=null;
 function draw(){
  if($('app').hidden)return;if(page!=='budget')return estate?.draw();
- const m=perName(at),now=within(perMonths(at)),V={view,box:$('box'),look:$('look'),table:$('tb'),use:now.filter(r=>!(r.inc&&off.has(r.who))),lim:levels(),name:'Household budget',left:'Left over',cut:'Deductions',after:'after deductions',
+ const m=perName(at),now=within(perMonths(at)),V={view,box:$('box'),look:$('look'),table:$('tb'),use:now.filter(r=>!(r.inc&&off.has(r.who))),lim:levels(),name:'Household budget',short:'Household',all:'Whole budget',whole:'budget',gross:' (gross)',balance:['Balance after savings','Balance'],icons:['briefcase','user','wallet'],left:'Left over',cut:'Deductions',after:'after deductions',
   title:'Income',total:'Total income',heads:'Expenses and savings',spent:'Total expenses and savings',end:'Left over',iconOf:iconFor,hue:c=>hues.get(c),redraw:()=>{panel();diagram(V)},
   split:val=>{const s=V.use.filter(r=>r.sav).reduce((t,r)=>t+r.a,0);return s?`Expenses ${val(cents(out-s))}, savings ${val(cents(s))}`:''},
   pickInc:()=>{sel={k:'inc'};openSel()},pick:n=>{const p=n.path.split('\u0001').slice(1),inc=n.col<2;sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.col>3&&n.kids.length>0};if(inc&&p.length>1)sel.ded=false;openSel()},pickCut:who=>{sel={inc:true,ded:true,who,path:[],kids:false};openSel()}};
@@ -413,7 +419,7 @@ function draw(){
  $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap,now);strip();diagram(V)}
 function openSel(){closeForm();selOpen=true;panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
 /* Draws the diagram of any page in the chosen style. V says what to draw and where: use (rows with inc, ded, who, path and a), lim (levels of spending), names, icons, colours, and what a click does. */
-const STYLES={flow:['Flow','flow'],steps:['Steps','steps'],map:['Map','map'],ring:['Ring','ring']};
+const STYLES={flow:['Flow','flow'],classic:['Classic','classic'],steps:['Steps','steps'],map:['Map','map'],ring:['Ring','ring']};
 let style=STYLES[store('style')]?store('style'):'flow';
 const h=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null&&x!==''));return e};
 const cx=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),wide=(s,f)=>{cx.font=f+' "DM Sans",system-ui,sans-serif';return cx.measureText(s).width},rgb=c=>{cx.fillStyle=c;cx.fillRect(0,0,1,1);return[...cx.getImageData(0,0,1,1).data].slice(0,3)};
@@ -430,6 +436,7 @@ function diagram(V){
  const bar=(cls,icon,name,v,sub)=>h('div','tally '+cls,ic(icon),h('span','nm',name),h('span','am',h('b','',v),sub?h('small','',sub):null));
  const sums=()=>h('div','sums'+(view.w<560?' narrow':''),bar('spent','coins',V.spent,val(out),V.split?.(val)||other(out)),bar(gap<0?'rest neg':'rest',gap<0?'triangle-alert':'piggy-bank',gap<0?'Shortfall':V.end,val(Math.abs(gap)),other(Math.abs(gap))));
  if(style==='flow')sankey(V,{...made,val,trail,sums});
+ else if(style==='classic')Classic({$,el,ic,ink,pct,money,wide,asPct:()=>asPct})(V);
  else{
   // these styles show one or two levels, so buttons above open one part at a time. A part that is not in this period gives way to the one around it
   const find=p=>{let n=pool;for(const k of p){n=n.kids.find(x=>x.name===k&&!x.path.includes('\u0002'));if(!n?.kids.length)return null}return n};let zoom=view.zoom||[],root;while(!(root=find(zoom)))zoom=zoom.slice(0,-1);
@@ -532,7 +539,7 @@ function panel(){
  $('etx').textContent=sel?(sel.k?name+' in '+here:[sel.who,...(sel.ded&&!sel.path.length?['Deductions']:sel.path)].filter(Boolean).join(' › ')):`All items in ${here} (${show.length})`+(bad.length?`, ${bad.length} to check`:'');
  const open=sel?selOpen:listOpen;$('ex').setAttribute('aria-expanded',open);$('eb').hidden=!open;
  txt('add',sel&&!sel.k?`Add an item under ${name}`:'Add an item');
- $('all').hidden=!sel;$('ren').hidden=!sel||!!sel.k||!!sel.ded;$('fold').hidden=!sel?.kids;txt('fold',sel&&opened.has(sel.key)?'Close in diagram':'Open in diagram');
+ $('all').hidden=!sel;$('ren').hidden=!sel||!!sel.k||!!sel.ded;$('fold').hidden=!sel?.kids||style!=='flow';txt('fold',sel&&opened.has(sel.key)?'Close in diagram':'Open in diagram');
  if(sel)$('rn').value=name;
  const nx=addM(m,1),same=(a,b)=>a.inc===b.inc&&a.ded===b.ded&&a.sav===b.sav&&a.who===b.who&&a.path.join('\u0001')===b.path.join('\u0001'),fresh=rows.filter(r=>r.m===m&&!/^one/i.test(r.x.v[11])&&!rows.some(o=>o.m===nx&&same(o,r)));
  $('copy').hidden=per!=='month'||!!sel||!fresh.length;txt('copy',`Copy ${fresh.length} dated ${fresh.length===1?'item':'items'} to ${monthName(nx)}`);$('copy').disabled=busy;
