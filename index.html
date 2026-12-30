@@ -68,11 +68,11 @@ main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);
 .key i.kr,i.kr{background:var(--k-rec)}.key i.ko,i.ko{background:var(--k-one)}.ki{background:var(--k-inc)}.ks{background:var(--k-sav);border:0}.key i{border-radius:3px}.pair i{border-radius:2px}
 .strip button{justify-content:stretch;justify-items:stretch;font-weight:400}.strip button[aria-current]{border-color:var(--act)}
 :is(#f,#re-f){background:var(--plane);border-radius:14px}:is(#edit,#re-edit) h2,.key h2,main h2{font-weight:600}.src{background:var(--bg)}
-.it{display:flex;align-items:center;gap:12px}.it .chip{width:34px;height:34px;border-radius:10px}.tag{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--soft)}.tag .i{width:15px;height:15px}
+.it{display:flex;align-items:center;gap:12px}.it .chip{width:34px;height:34px;border-radius:10px}.tag{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:var(--soft)}.tag .i{width:15px;height:15px}.tag.sum{display:block;font-weight:400}
 :is(#items,#re-items) button{border-color:transparent;background:var(--plane)}:is(#items,#re-items) button:hover{border-color:var(--act)}
 .tiles b{color:var(--t,var(--ink))}.tiles .left b{color:#fff}h1,h2,h3{letter-spacing:-.01em}.tiles .left{background:var(--act);color:#fff}.tiles .left small{color:#e3f2f1}.tiles .left .chip{color:#fff;background:#ffffff2b}:is(#items,#re-items) td{column-gap:10px}:is(#items,#re-items) td:nth-child(2) .tag{display:flex;white-space:nowrap}@media(max-width:600px){:is(#items,#re-items) td:nth-child(2){display:flex;flex-wrap:wrap;align-items:center}}
 .seg{display:flex}.seg button{min-width:44px;border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px;border-right:0}.seg button:last-child{border-radius:0 10px 10px 0}.corner .seg button[aria-pressed=true]{background:#fff;color:#0b4f55}
-.key .step{margin-left:auto;gap:4px}.step button,.step select{border:1px solid var(--line)}.key{align-items:center}@media(max-width:600px){.key .step{margin:6px 0 0;width:100%}.step select{flex:1;padding-inline:8px 2px;font-size:16px}.key .step button{width:38px}}
+.when{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}.when .step{gap:4px}.per button{border-radius:0;border-right-width:0;padding-inline:12px;font-size:15px}.per button:last-child{border-right-width:1px}.per button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:#fff}.step button,.step select{border:1px solid var(--line)}.key{align-items:center}@media(max-width:600px){.when{margin:6px 0 0;width:100%}.when>*{width:100%}.per button{flex:1}.step select{flex:1;padding-inline:8px 2px;font-size:16px}.key .step button{width:38px}}
 .strip::-webkit-scrollbar{display:none}.strip+.slide{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;min-height:0;margin:4px 0 -8px;padding:0;border:0;background:none;cursor:pointer}
 .slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
 .slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw,80px);height:6px;border-radius:3px;background:var(--act);cursor:grab}.slide::-moz-range-thumb{width:var(--tw,80px);height:6px;border:0;border-radius:3px;background:var(--act);cursor:grab}
@@ -91,7 +91,7 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 @media(max-width:600px){.top.band{position:relative}#burger{position:absolute;left:16px;top:16px}}
 @media(prefers-reduced-motion:reduce){#nav{transition:none}}
 body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{display:none}
-</style><link rel="stylesheet" href="realestate.css?v=4"></head><body data-page="budget">
+</style><link rel="stylesheet" href="realestate.css?v=5"></head><body data-page="budget">
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
@@ -160,9 +160,9 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <div><label>Currency<select id="cur"><option value="$">$ Dollar</option><option value="€">€ Euro</option><option value="£">£ Pound</option><option value="₹">₹ Rupee</option><option value="CHF ">CHF Swiss franc</option><option value="">No symbol</option></select></label></div><p id="pst" class="soft" role="status"></p></div></div></dialog>
 <div id="app" hidden>
 <section class="band months" aria-labelledby="mh"><div class="key"><h2 id="mh">Month by month</h2><span><i class="ki"></i>Income</span><span><i class="kr"></i>Recurring</span><span><i class="ko"></i>One-off</span><span><i class="ks"></i>Savings</span>
-<div class="step" role="group" aria-label="Choose a month"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
+<div class="when"><div class="seg per" role="group" aria-label="View by"></div><div class="step" role="group"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div></div>
 <div class="strip" id="strip"></div><input type="range" class="slide" id="slide" min="0" value="0" step="1" aria-label="Scroll through months"></section>
-<section class="band tiles" id="tiles" aria-label="Totals for the month"></section>
+<section class="band tiles" id="tiles" ></section>
 <main class="band"><h2 id="wh">Where the money goes</h2><div id="look" role="group" aria-label="Part of the budget shown" hidden></div><div class="scroll" id="box"><svg id="svg" role="group" aria-label="Budget Sankey diagram"></svg></div>
 <p class="soft" style="margin-top:10px;font-size:14px">Select any part of the diagram to edit what is in it.</p>
 <details><summary>See the numbers as a table</summary><table><thead><tr><th>Flow</th><th class="a">Amount</th><th class="a">Of income</th></tr></thead><tbody id="tb"></tbody></table></details></main>
@@ -184,15 +184,15 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <div class="row"><button class="main" id="sv">Save</button><button type="button" id="cancel">Cancel</button></div></form>
 <div id="lists"></div>
 <div id="eb"><table><thead><tr><th>Item</th><th>Month</th><th class="a">Amount</th><th></th></tr></thead><tbody id="items"></tbody></table>
-<p id="none" class="soft" hidden>Nothing here for this month yet.</p></div>
+<p id="none" class="soft" hidden>Nothing here for this period yet.</p></div>
 </section></div>
 <div id="estate" hidden>
 <section class="band src" id="re-msg" hidden></section>
 <div id="re-body" hidden>
 <div id="re-props" role="group" aria-label="Property"></div>
-<section class="band src" aria-labelledby="re-h"><div class="re-head"><h2 id="re-h">Cash flow by month</h2><div class="step" role="group" aria-label="Choose a month"><button type="button" id="re-first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button type="button" id="re-prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-month" aria-label="Month"></select><button type="button" id="re-next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button type="button" id="re-last" aria-label="Last month" title="Last month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
-<div id="re-key"></div><div id="re-cbox"><svg id="re-axis" aria-hidden="true"></svg><div><div class="strip" id="re-strip"><svg id="re-chart" role="group" aria-label="Income, costs and net cash flow for each month"></svg></div><input type="range" class="slide" id="re-slide" min="0" value="0" step="1" aria-label="Scroll through months"></div></div>
-<p class="soft hint"><span id="re-again"></span> <span id="re-later">Paler months are still to come.</span></p>
+<section class="band src" aria-labelledby="re-h"><div class="re-head"><h2 id="re-h">Cash flow by month</h2><div class="when"><div class="seg per" role="group" aria-label="View by"></div><div class="step" role="group"><button type="button" id="re-first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button type="button" id="re-prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-month" aria-label="Month"></select><button type="button" id="re-next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button type="button" id="re-last" aria-label="Last month" title="Last month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div></div>
+<div id="re-key"></div><div id="re-cbox"><svg id="re-axis" aria-hidden="true"></svg><div><div class="strip" id="re-strip"><svg id="re-chart" role="group" aria-label="Income, costs and net cash flow for each period"></svg></div><input type="range" class="slide" id="re-slide" min="0" value="0" step="1" aria-label="Scroll through months"></div></div>
+<p class="soft hint"><span id="re-again"></span> <span id="re-later"></span></p>
 </section>
 <section class="band tiles" id="re-tiles"></section>
 <section class="band src" aria-labelledby="re-wh"><h2 id="re-wh"></h2><div id="re-look" role="group" aria-label="Part of the cash flow shown" hidden></div><div class="scroll" id="re-box"><svg id="re-svg" role="group" aria-label="Real estate Sankey diagram"></svg></div>
@@ -220,8 +220,8 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <script src="https://accounts.google.com/gsi/client" async></script>
 <!-- raise v whenever one of these files, or realestate.css above, changes, so browsers do not run an old copy -->
 <script src="config.js?v=5"></script>
-<script src="sheets.js?v=6"></script>
-<script src="realestate.js?v=4"></script>
+<script src="sheets.js?v=7"></script>
+<script src="realestate.js?v=5"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -299,7 +299,23 @@ function month(s){s=String(s??'').trim();if(!s||/^(every|all)\b/i.test(s))return
 const monthName=m=>m?new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}):'Every month';
 function amount(s){if(typeof s==='number')return s;s=String(s??'').replace(/[^\d.,-]/g,'');
  if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');return s===''?NaN:+s}
-const COLS=12,addM=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+n,1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};let months=[];let raw=[],bad=[],sel=null,cur=null,busy=false;
+const COLS=12,addM=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+n,1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};let months=[],at='';
+// every page can be viewed by month, quarter or year, one choice for all of them. A period is known by its first month, such as 2026-10 for the fourth quarter,
+// and always covers its whole calendar quarter or year. at is the month last chosen, so going back to months returns to it
+const PER={month:{n:1,view:'Monthly',by:'Month by month'},quarter:{n:3,view:'Quarterly',by:'Quarter by quarter'},year:{n:12,view:'Annual',by:'Year by year'}};
+let per=PER[store('per')]?store('per'):'month';
+const perOf=m=>{const n=PER[per].n;return m.slice(0,5)+String(Math.floor((+m.slice(5)-1)/n)*n+1).padStart(2,'0')};
+const perMonths=m=>Array.from({length:PER[per].n},(_,i)=>addM(perOf(m),i));
+const perList=ms=>[...new Set(ms.map(perOf))];
+const perName=(m,short)=>per==='year'?m.slice(0,4):per==='quarter'?`Q${Math.ceil(+m.slice(5)/3)} ${m.slice(0,4)}`:short?new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'}):monthName(m);
+// the arrows and list that choose a period on any page; pre is the start of their ids. go() gets a month in the chosen period
+function stepper(pre,ms,at,go,last='Last'){
+ const l=perList(ms),i=l.indexOf(perOf(at)),pick=k=>{if(k)go(k===perOf(at)?at:ms.find(m=>perOf(m)===k))},b=(id,t,k,off)=>{const e=$(pre+id);e.title=`${t} ${per}`;e.setAttribute('aria-label',e.title);e.disabled=off;e.onclick=()=>pick(k)};
+ b('first','First',l[0],i<=0);b('prev','Previous',l[i-1],i<=0);b('next','Next',l[i+1],i<0||i>=l.length-1);b('last',last,l.at(-1),i<0||i>=l.length-1);
+ const s=$(pre+'month');s.replaceChildren(...l.map(k=>new Option(perName(k),k)));s.value=perOf(at);s.setAttribute('aria-label',PER[per].view.replace('ly','').replace('Annual','Year'));s.onchange=()=>pick(s.value);
+ s.parentNode.setAttribute('aria-label',`Choose a ${per}`);$(pre+'slide').setAttribute('aria-label',`Scroll through ${per}s`)}
+// how often an item counts in these months, and what it comes to
+const times=(r,ms)=>r.m?+ms.includes(r.m):ms.length,cents=v=>Math.round(v*100)/100,within=ms=>rows.flatMap(r=>{const n=times(r,ms);return n?[n===1?r:{...r,a:cents(r.a*n)}]:[]});let raw=[],bad=[],sel=null,cur=null,busy=false;
 function setRows(data){
  raw=data;rows=[];bad=[];
  for(const x of data){const v=x.v,ded=/^ded/i.test(v[1]),inc=ded||/^inc/i.test(v[1]),out=/^(out|exp|sav|spend)/i.test(v[1]),a=amount(v[10]),m=month(v[0]),path=v.slice(3,10).filter(Boolean),who=v[2];
@@ -313,12 +329,11 @@ function setRows(data){
  // savings keep violet; other categories take the palette in the order they appear in the sheet, then grey
  rows.forEach(r=>{const c=r.path[0];if(!r.inc&&!hues.has(c)){const n=[...hues.values()].filter(v=>v!=='var(--k-sav)').length;hues.set(c,r.sav?'var(--k-sav)':n<6?`var(--c${n})`:'var(--in)')}});
  const d0=new Date(),here=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}`;
- const used=[...new Set(rows.map(r=>r.m).filter(Boolean))].sort(),was=$('month').value,end=used.length?[used.at(-1),here].sort()[1]:addM(here,11);
+ const used=[...new Set(rows.map(r=>r.m).filter(Boolean))].sort(),was=at,end=used.length?[used.at(-1),here].sort()[1]:addM(here,11);
  // the strip runs up to the latest month with data, or this month if that is later; an old or mistyped year must not build hundreds of months
  const run=(a,b)=>{const l=[];while(a<=b&&l.length<120){l.push(a);a=addM(a,1)}return l};
  months=[...new Set([...used,...run([here,...used.filter(m=>m>addM(here,-60))].sort()[0],end)])].sort();
- $('month').replaceChildren(...months.map(m=>new Option(monthName(m),m)));
- $('month').value=months.includes(was)?was:used.at(-1)??here;
+ at=months.includes(was)?was:used.at(-1)??here;
  $('i0').replaceChildren(...['',...new Set([...months,...run(addM(here,-6),addM(here,18))].sort())].map(m=>new Option(monthName(m),m)));
  const ppl=[...new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who))];off=new Set([...off].filter(p=>ppl.includes(p)));
  $('ppl').replaceChildren(...ppl.map((p,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='who'+i;c.checked=!off.has(p);
@@ -363,11 +378,11 @@ const view={w:0,focus:[],folded}; // how the budget diagram is shown at the mome
 let page='budget',estate=null;
 function draw(){
  if($('app').hidden)return;if(page!=='budget')return estate?.draw();
- const mo=$('month').value,m=monthName(mo),V={view,svg:$('svg'),box:$('box'),look:$('look'),table:$('tb'),use:rows.filter(r=>(!r.m||r.m===mo)&&!(r.inc&&off.has(r.who))),lim:levels(),name:'Household budget',short:'Household',all:'Whole budget',whole:'budget',left:'Left over',cut:'Deductions',gross:' (gross)',after:'after deductions',balance:['Balance after savings','Balance'],
+ const m=perName(at),now=within(perMonths(at)),V={view,svg:$('svg'),box:$('box'),look:$('look'),table:$('tb'),use:now.filter(r=>!(r.inc&&off.has(r.who))),lim:levels(),name:'Household budget',short:'Household',all:'Whole budget',whole:'budget',left:'Left over',cut:'Deductions',gross:' (gross)',after:'after deductions',balance:['Balance after savings','Balance'],
   icons:['briefcase','user','wallet'],iconOf:iconFor,hue:c=>hues.get(c),redraw:draw,pick:n=>{const p=n.path.split('\u0001').slice(1),inc=n.col<2;sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.has&&!inc};if(inc&&p.length>1)sel.ded=false;openSel()},pickCut:who=>{sel={inc:true,ded:true,who,path:[],kids:false};openSel()}};
  const{inc,out,gap}=build(V.lim,[],V);
  store('cur',$('cur').value);panel();
- $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap);strip();sankey(V)}
+ $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap,now);strip();sankey(V)}
 function openSel(){closeForm();selOpen=true;panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
 /* Draws the money flow of any page. V says what to draw and where: use (rows with inc, ded, who, path and a), lim (levels of spending), names, icons, colours, and what a click does. */
 function sankey(V){
@@ -464,51 +479,50 @@ function scroller(b,s){let shown='',width=0;
   slider()}}}
 const roll=scroller($('strip'),$('slide'));
 function strip(){
- const cur=$('month').value,T=months.map(m=>{const t={m,i:0,e:0,s:0,o:0};for(const r of rows)if(!r.m||r.m===m){if(r.inc){if(!off.has(r.who))t.i+=r.ded?-r.a:r.a}else if(r.sav)t.s+=r.a;else{t.e+=r.a;if(!r.rec)t.o+=r.a}}return t}),top=Math.max(1,...T.map(t=>Math.max(t.i,t.e,t.s)));
+ const cur=perOf(at),T=perList(months).map(m=>{const t={m,i:0,e:0,s:0,o:0};for(const r of within(perMonths(m))){if(r.inc){if(!off.has(r.who))t.i+=r.ded?-r.a:r.a}else if(r.sav)t.s+=r.a;else{t.e+=r.a;if(!r.rec)t.o+=r.a}}return t}),top=Math.max(1,...T.map(t=>Math.max(t.i,t.e,t.s)));
  const box=$('strip'),bar=(c,v)=>{const i=document.createElement('i');i.className=c;i.style.height=(v?Math.max(2,v/top*52):0)+'px';if(!v)i.hidden=true;return i};
  const keep=box.scrollLeft;
  box.replaceChildren(...T.map(t=>{const b=document.createElement('button'),n=document.createElement('b'),p=document.createElement('span'),o=document.createElement('div'),s=document.createElement('span'),g=Math.round((t.i-t.e-t.s)*100)/100;
-  n.textContent=new Date(+t.m.slice(0,4),+t.m.slice(5)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'});p.className='pair';o.append(bar('ko',t.o),bar('kr',t.e-t.o));p.append(bar('ki',t.i),o,bar('ks',t.s));for(const x of p.children)x.hidden=false;
+  n.textContent=perName(t.m,true);p.className='pair';o.append(bar('ko',t.o),bar('kr',t.e-t.o));p.append(bar('ki',t.i),o,bar('ks',t.s));for(const x of p.children)x.hidden=false;
   s.textContent=g<0?val(-g,t.i||t.e+t.s)+' short':val(g,t.i||t.e+t.s)+' left';if(g<0)s.className='bad';if(t.m===cur)b.setAttribute('aria-current','true');
-  b.setAttribute('aria-label',`${monthName(t.m)}: income ${money(t.i)}, expenses ${money(t.e)}, savings ${money(t.s)}, ${s.textContent}`);b.dataset.m=t.m;b.onclick=()=>{go(t.m);box.querySelector('[aria-current]')?.focus({preventScroll:true})};b.append(n,p,s);return b}));
- box.scrollLeft=keep;roll.place(cur);
- const at=months.indexOf(cur);$('first').disabled=$('prev').disabled=at<=0;$('last').disabled=$('next').disabled=at<0||at>=months.length-1}
-function go(m){if(m){$('month').value=m;closeForm();draw()}}
-function tiles(inc,gap){
- const m=$('month').value,sum=k=>rows.filter(r=>(!r.m||r.m===m)&&KIND[k][1](r)).reduce((s,r)=>s+r.a,0),of=v=>!inc?'No income included':asPct?money(v):pct(v,inc)+' of income',note=(v,t)=>asPct?`${money(v)}, ${t[0].toLowerCase()+t.slice(1)}`:t;
+  b.setAttribute('aria-label',`${perName(t.m)}: income ${money(t.i)}, expenses ${money(t.e)}, savings ${money(t.s)}, ${s.textContent}`);b.dataset.m=t.m;b.onclick=()=>{go(t.m===cur?at:months.find(m=>perOf(m)===t.m));box.querySelector('[aria-current]')?.focus({preventScroll:true})};b.append(n,p,s);return b}));
+ box.scrollLeft=keep;$('mh').textContent=PER[per].by;stepper('',months,at,go,'Latest');roll.place(per+cur)}
+function go(m){if(m){at=m;closeForm();draw()}}
+function tiles(inc,gap,now){
+ const sum=k=>cents(now.filter(KIND[k][1]).reduce((s,r)=>s+r.a,0)),of=v=>!inc?'No income included':asPct?money(v):pct(v,inc)+' of income',note=(v,t)=>asPct?`${money(v)}, ${t[0].toLowerCase()+t.slice(1)}`:t;
  const t=(k,icon,label,v,note,cls)=>{const b=document.createElement('button');b.id='t-'+k;if(cls)b.className=cls;b.append(chip(icon,k==='gap'?(cls==='short'?'var(--bad)':'var(--act)'):`var(--k-${k})`));if(k!=='gap')b.style.setProperty('--t',ink(`var(--k-${k})`));[['span',label],['b',val(v)],['small',note]].forEach(([e,s])=>{const x=document.createElement(e);x.textContent=s;b.append(x)});
   b.onclick=()=>{sel=k==='gap'?null:{k,path:[]};selOpen=true;if(!sel)listOpen=true;closeForm();panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})};return b};
  const ppl=new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who));
- $('tiles').replaceChildren(t('inc','banknote','Total income',inc,(asPct?money(inc)+', ':'')+(off.size?`${ppl.size-off.size} of ${ppl.size} earners included`:[...ppl].join(' + '))+(rows.some(r=>r.ded&&(!r.m||r.m===m)&&!off.has(r.who))?', after deductions':'')),
+ $('tiles').setAttribute('aria-label','Totals for '+perName(at));$('tiles').replaceChildren(t('inc','banknote','Total income',inc,(asPct?money(inc)+', ':'')+(off.size?`${ppl.size-off.size} of ${ppl.size} earners included`:[...ppl].join(' + '))+(now.some(r=>r.ded&&!off.has(r.who))?', after deductions':'')),
   t('rec','repeat','Recurring expenses',sum('rec'),of(sum('rec'))),t('one','calendar-days','One-off expenses',sum('one'),of(sum('one'))),t('sav','piggy-bank','Total savings',sum('sav'),of(sum('sav'))),
   gap<0?t('gap','triangle-alert','Short by',-gap,note(-gap,'More planned than earned'),'short'):t('gap','wallet','Left over',gap,note(gap,'Not yet planned'),'left'))}
 // the full list starts folded away; picking something in the diagram or a total always shows its items
 let listOpen=store('items')==='open',selOpen=true;
 // a line in the item list of any page
-function itemRow({label,mon,amt,why,icon,hue,tags,edit,del,sure='Delete for good?'}){const r=document.createElement('tr'),c=[0,1,2,3].map(()=>r.appendChild(document.createElement('td'))),b=document.createElement('div'),btn=(t,f)=>{const e=document.createElement('button');e.append(ic(t==='Edit'?'pencil':'trash-2'),t);e.setAttribute('aria-label',`${t} ${label}`);e.onclick=f;e.disabled=busy;return e};
+function itemRow({label,mon,amt,sum,why,icon,hue,tags,edit,del,sure='Delete for good?'}){const r=document.createElement('tr'),c=[0,1,2,3].map(()=>r.appendChild(document.createElement('td'))),b=document.createElement('div'),btn=(t,f)=>{const e=document.createElement('button');e.append(ic(t==='Edit'?'pencil':'trash-2'),t);e.setAttribute('aria-label',`${t} ${label}`);e.onclick=f;e.disabled=busy;return e};
  const w=document.createElement('div'),nm=document.createElement('div');w.className='it';nm.textContent=label;w.append(chip(icon||'triangle-alert',hue||'var(--bad)'),nm);c[0].append(w);if(why){const s=document.createElement('small');s.textContent=why;nm.append(s)}
- c[1].textContent=mon;for(const[i,t]of tags){const g=document.createElement('div');g.className='tag';g.append(ic(i),t);c[1].append(g)}c[2].textContent=amt;c[2].className='a';b.className='row';
+ c[1].textContent=mon;for(const[i,t]of tags){const g=document.createElement('div');g.className='tag';g.append(ic(i),t);c[1].append(g)}c[2].textContent=amt;c[2].className='a';if(sum){const s=document.createElement('div');s.className='tag sum';s.textContent=sum;c[2].append(s)}b.className='row';
  const d=btn('Delete',()=>{if(d.dataset.sure)del();else{d.dataset.sure=1;d.replaceChildren(ic('trash-2'),sure)}});d.onblur=()=>{delete d.dataset.sure;d.replaceChildren(ic('trash-2'),'Delete')};
  b.append(btn('Edit',edit),d);c[3].append(b);return r}
 function panel(){
- const m=$('month').value,name=sel&&(sel.k?KIND[sel.k][0]:sel.ded?'deductions':sel.path.at(-1)??sel.who),show=sel?rows.filter(r=>under(r,sel)&&(!r.m||r.m===m)):rows.filter(r=>!r.m||r.m===m);
- $('etx').textContent=sel?(sel.k?name+' in '+monthName(m):[sel.who,...(sel.ded&&!sel.path.length?['Deductions']:sel.path)].filter(Boolean).join(' › ')):`All items in ${monthName(m)} (${show.length})`+(bad.length?`, ${bad.length} to check`:'');
+ const m=at,ms=perMonths(at),here=perName(at),name=sel&&(sel.k?KIND[sel.k][0]:sel.ded?'deductions':sel.path.at(-1)??sel.who),show=rows.filter(r=>times(r,ms)&&(!sel||under(r,sel)));
+ $('etx').textContent=sel?(sel.k?name+' in '+here:[sel.who,...(sel.ded&&!sel.path.length?['Deductions']:sel.path)].filter(Boolean).join(' › ')):`All items in ${here} (${show.length})`+(bad.length?`, ${bad.length} to check`:'');
  const open=sel?selOpen:listOpen;$('ex').setAttribute('aria-expanded',open);$('eb').hidden=!open;
  txt('add',sel&&!sel.k?`Add an item under ${name}`:'Add an item');
  $('all').hidden=!sel;$('ren').hidden=!sel||!!sel.k||!!sel.ded;$('fold').hidden=!sel?.kids;txt('fold',sel&&folded.has(sel.key)?'Unfold in diagram':'Fold in diagram');
  if(sel)$('rn').value=name;
  const nx=addM(m,1),same=(a,b)=>a.inc===b.inc&&a.ded===b.ded&&a.sav===b.sav&&a.who===b.who&&a.path.join('\u0001')===b.path.join('\u0001'),fresh=rows.filter(r=>r.m===m&&!/^one/i.test(r.x.v[11])&&!rows.some(o=>o.m===nx&&same(o,r)));
- $('copy').hidden=!!sel||!fresh.length;txt('copy',`Copy ${fresh.length} dated ${fresh.length===1?'item':'items'} to ${monthName(nx)}`);$('copy').disabled=busy;
+ $('copy').hidden=per!=='month'||!!sel||!fresh.length;txt('copy',`Copy ${fresh.length} dated ${fresh.length===1?'item':'items'} to ${monthName(nx)}`);$('copy').disabled=busy;
  $('copy').onclick=()=>commit(fresh.map(r=>({row:0,was:null,now:[nx,...r.x.v.slice(1,10),r.a,r.x.v[11]]})),`Copied to ${monthName(nx)}.`).then(()=>{if($('status').className!=='bad')go(nx)});
- const tr=(x,label,mon,amt,why,icon,hue,tag)=>itemRow({label,mon,amt,why:why&&'Not in the diagram: '+why,icon,hue,tags:tag?[[tag==='Recurring'?'repeat':'calendar-days',tag]]:[],edit:()=>form(x),del:()=>commit([{row:x.row,was:x.v,now:null}],'Deleted.')});
+ const tr=(x,label,mon,amt,why,icon,hue,tag,sum)=>itemRow({label,mon,amt,sum,why:why&&'Not in the diagram: '+why,icon,hue,tags:tag?[[tag==='Recurring'?'repeat':'calendar-days',tag]]:[],edit:()=>form(x),del:()=>commit([{row:x.row,was:x.v,now:null}],'Deleted.')});
  $('none').hidden=show.length+(sel?0:bad.length)>0;
  $('items').replaceChildren(...(sel?[]:bad).map(({x,why})=>tr(x,x.v.slice(1,10).filter(Boolean).join(' › ')||'Row '+x.row,x.v[0],String(x.v[10]),why)),
-  ...show.map(r=>tr(r.x,[r.ded?'Deduction':r.inc?'Income':'',r.inc?r.who:'',...r.path].filter(Boolean).join(' › '),r.m?monthName(r.m):'Every month',val(r.ded?-r.a:r.a),'',r.inc?'user':iconFor(r.path[0]),r.inc?'var(--k-inc)':hues.get(r.path[0]),r.inc||r.sav?'':r.rec?'Recurring':'One-off')))}
+  ...show.map(r=>tr(r.x,[r.ded?'Deduction':r.inc?'Income':'',r.inc?r.who:'',...r.path].filter(Boolean).join(' › '),r.m?monthName(r.m):'Every month',val((r.ded?-r.a:r.a)*(asPct?times(r,ms):1)),'',r.inc?'user':iconFor(r.path[0]),r.inc?'var(--k-inc)':hues.get(r.path[0]),r.inc||r.sav?'':r.rec?'Recurring':'One-off',!asPct&&times(r,ms)>1?`${money(cents((r.ded?-r.a:r.a)*times(r,ms)))} in ${here}`:'')))}
 const pay=t=>/^(inc|ded)/i.test(t);
 function kind(){const inc=pay($('i1').value);$('lw').hidden=!inc;$('s3').textContent=$('i1').value==='Deduction'?'Deduction':inc?'Source':'Level 1';document.querySelectorAll('.o').forEach(e=>e.hidden=inc);$('lf2').hidden=$('i1').value!=='Expense';span()}
 function span(){const m=$('i0').value,was=$('until').value;$('lu').hidden=!!cur||!m;$('until').replaceChildren(new Option('That month only',''),...Array.from({length:35},(_,i)=>addM(m||'2000-01',i+1)).map(x=>new Option(monthName(x),x)));$('until').value=was>m?was:''}
 function form(x){cur=x;let v=x?x.v:['','Expense','','','','','','','','','',''];
- if(!x&&sel){const u=rows.filter(r=>under(r,sel)),inc=sel.inc||sel.k==='inc';v=[sel.k==='one'?$('month').value:'',inc?(sel.ded?'Deduction':'Income'):sel.k==='sav'||(!sel.k&&u.length&&u.every(r=>r.sav))?'Savings':'Expense',sel.who||'',...[...sel.path,'','','','','','',''].slice(0,7),'','']}
+ if(!x&&sel){const u=rows.filter(r=>under(r,sel)),inc=sel.inc||sel.k==='inc';v=[sel.k==='one'?at:'',inc?(sel.ded?'Deduction':'Income'):sel.k==='sav'||(!sel.k&&u.length&&u.every(r=>r.sav))?'Savings':'Expense',sel.who||'',...[...sel.path,'','','','','','',''].slice(0,7),'','']}
  v.forEach((t,i)=>$('i'+i).value=i===0?month(t)??'':i===11?(/^rec/i.test(t)?'Recurring':/^one/i.test(t)?'One-off':''):i===1?(/^ded/i.test(t)?'Deduction':/^inc/i.test(t)?'Income':/^sav/i.test(t)?'Savings':'Expense'):t);
  $('ft').textContent=x?'Edit item':'New item';$('err').textContent='';$('until').value='';kind();$('f').hidden=false;$('f').scrollIntoView({block:'nearest'});
  (x?$('i10'):$('i'+(sel?Math.min(9,3+sel.path.length):1))).focus()}
@@ -531,17 +545,17 @@ const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last ref
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));if(page==='real-estate')await estate.load(true);else estate.stale();say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
-function show(d,p,sample){$('month').replaceChildren();roll.reset();hues.clear();folded.clear();off.clear();view.focus=[];if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
+function show(d,p,sample){at='';roll.reset();hues.clear();folded.clear();off.clear();view.focus=[];if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
 // the view settings live in the sheet as one shared set; without a sheet they stay in this browser
 let want=null,keeping=false,prefsOk=false;
 const pickOpt=(id,t)=>[...$(id).options].find(o=>[o.value.trim(),o.text].some(x=>x.toLowerCase()===t.toLowerCase()));
-function usePrefs([who,levels,look,cur,unit],data){const o=pickOpt('theme',look),c=pickOpt('cur',cur);
+function usePrefs([who,levels,look,cur,unit,by],data){const v=Object.keys(PER).find(k=>PER[k].view.toLowerCase()===String(by??'').toLowerCase());if(v)markPer(v);const o=pickOpt('theme',look),c=pickOpt('cur',cur);
  if(look&&o){$('theme').value=o.value;store('theme',o.value||null);theme(o.value)}
  if(cur&&c){$('cur').value=c.value;store('cur',c.value)}
  if(/^\d+$/.test(levels)&&+levels>3)store('depth',levels);if(unit)markUnit(unit==='%');
  if(who&&!/^everyone$/i.test(who)){const on=who.split(';').map(x=>x.trim());off=new Set(data.filter(r=>/^inc/i.test(r.v[1])&&!on.includes(r.v[2])).map(r=>r.v[2]))}}
 function keep(){if(!web||!link||!prefsOk)return;const ppl=[...new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who))],text=id=>$(id).selectedOptions[0].text;
- want=[link,[off.size?ppl.filter(p=>!off.has(p)).join('; ')||'No one':'Everyone',store('depth')||'10',text('theme'),text('cur'),asPct?'%':'Amounts']];flush()}
+ want=[link,[off.size?ppl.filter(p=>!off.has(p)).join('; ')||'No one':'Everyone',store('depth')||'10',text('theme'),text('cur'),asPct?'%':'Amounts',PER[per].view]];flush()}
 async function flush(){if(keeping)return;keeping=true;
  while(want){const w=want;try{$('pst').textContent='Saving preferences…';await BudgetSheets.savePrefs(...w);if(want===w)want=null;$('pst').textContent='Saved in the sheet’s Preferences tab.'}
   catch(e){if(want!==w)continue;$('pst').textContent=e.message==='EXPIRED'||/expired/.test(e.message)?'Your Google sign-in has expired. These changes are saved the next time you reload or save.':'Not saved in the sheet: '+e.message;break}}
@@ -584,7 +598,7 @@ $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.pat
  const swap=k<0&&off.delete(old.who);if(swap)off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
  commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
-estate=RealEstate({$,ic,chip,el,txt,scroller,sankey,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
+estate=RealEstate({per:()=>per,perOf,perMonths,perList,perName,stepper,$,ic,chip,el,txt,scroller,sankey,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
 // the menu. A new page needs a line here, a box in the HTML that shows for its data-page, and a call when it opens; its id is also its address, as in #real-estate
 const PAGES=[{id:'budget',name:'Income & Expense Tracking',icon:'wallet',open:()=>draw()},{id:'real-estate',name:'Real Estate Cash Flow',icon:'building-2',open:()=>{if(!$('app').hidden)estate.load()}}];
 $('nav').append(...PAGES.map(p=>{const a=document.createElement('a'),s=document.createElement('span');a.href='#'+p.id;a.id='nav-'+p.id;s.textContent=p.name;a.title=p.name;a.append(ic(p.icon),s);a.onclick=()=>drawer(false);return a}));
@@ -604,9 +618,11 @@ $('cur').value=store('cur')??'$';
 const root=document.documentElement,own=root.dataset.theme,theme=t=>{if(t)root.dataset.theme=t;else if(own)root.dataset.theme=own;else delete root.dataset.theme};
 $('theme').value=store('theme')||'';if($('theme').value)theme($('theme').value);
 $('theme').onchange=()=>{store('theme',$('theme').value||null);theme($('theme').value);keep()};
-$('month').onchange=()=>go($('month').value);$('first').onclick=()=>go(months[0]);$('last').onclick=()=>go(months.at(-1));$('prev').onclick=()=>go(months[months.indexOf($('month').value)-1]);$('next').onclick=()=>go(months[months.indexOf($('month').value)+1]);$('cur').onchange=()=>{store('cur',$('cur').value);unit(asPct);keep()};
+$('cur').onchange=()=>{store('cur',$('cur').value);unit(asPct);keep()};
 $('depth').onchange=()=>{store('depth',$('depth').value);draw();keep()};
 $('refresh').onclick=load;
+const PERS=[...document.querySelectorAll('.per')],markPer=p=>{per=p;store('per',p==='month'?null:p);PERS.forEach(b=>[...b.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.per===p)))};
+PERS.forEach(b=>b.append(...Object.keys(PER).map(k=>{const e=document.createElement('button');e.type='button';e.dataset.per=k;e.textContent=PER[k].view;e.onclick=()=>{markPer(k);draw();keep()};return e})));markPer(per);
 const markUnit=p=>{asPct=p;store('unit',p?'pct':null);$('u-pct').setAttribute('aria-pressed',p);$('u-amt').setAttribute('aria-pressed',!p);$('u-amt').textContent=$('cur').value.trim()||'123'};
 const unit=p=>{markUnit(p);draw()};
 $('u-amt').onclick=()=>{unit(false);keep()};$('u-pct').onclick=()=>{unit(true);keep()};unit(store('unit')==='pct');
