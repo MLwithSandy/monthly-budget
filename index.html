@@ -74,14 +74,13 @@ main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);
 .strip::-webkit-scrollbar{display:none}.strip+.slide{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;min-height:0;margin:4px 0 -8px;padding:0;border:0;background:none;cursor:pointer}
 .slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
 .slide::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw,80px);height:6px;border-radius:3px;background:var(--act);cursor:grab}.slide::-moz-range-thumb{width:var(--tw,80px);height:6px;border:0;border-radius:3px;background:var(--act);cursor:grab}
-:is(#look,#re-look) button{padding:6px 12px;font-size:15px;margin-bottom:14px}:is(#look,#re-look) .i{width:17px;height:17px}
 @media(max-width:600px){main.band,.months.band,.src.band{margin:12px;padding:14px}.tiles.band{margin:12px 0;padding-inline:12px}.top.band{padding:16px}}
 .tiles button{grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:12px 14px;border-radius:14px;align-items:center}.tiles .chip{width:32px;height:32px;border-radius:9px;margin:0 0 6px}.tiles .chip .i{width:18px;height:18px}.tiles span:not(.chip){font-size:14px;line-height:1.15;margin-bottom:6px}.tiles b{font-size:clamp(21px,2vw,26px)}.tiles b,.tiles small{grid-column:1/-1}.tiles small{font-size:13px;line-height:1.35}
 @media(max-width:600px){.tiles{gap:8px}.tiles button{padding:10px 12px}}@media(max-width:360px){.tiles b{font-size:18px}}
 :is(#et,#re-et){margin:0}:is(#ex,#re-ex){width:100%;justify-content:flex-start;text-align:left;padding:0;border:0;background:none;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:inherit}:is(#ex,#re-ex) .i{transition:transform .15s;transform:rotate(-90deg)}:is(#ex,#re-ex)[aria-expanded=true] .i{transform:none}:is(#et,#re-et)+.row{margin:10px 0 0}:is(#eb,#re-eb){margin-top:14px}:is(#ren,#re-ren),:is(#f,#re-f){margin-top:14px}:is(#ren,#re-ren){margin-bottom:0}@media(prefers-reduced-motion:reduce){:is(#ex,#re-ex) .i{transition:none}}
 svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{display:flex!important;gap:8px;align-items:center}dialog h3 .i{color:var(--act)}
 /* the money flow of both pages: income block, streams, category cards and the two sums */
-.flow{--deep:light-dark(#0b4f55,#0d5a61);--done:light-dark(#0a7a2c,#0c7a30);position:relative;display:grid;grid-template-columns:clamp(180px,25%,250px) minmax(0,1fr) minmax(0,58%);max-width:1080px;margin:0 auto;font-size:15px;line-height:1.35}
+.flow{position:relative;display:grid;grid-template-columns:clamp(180px,25%,250px) minmax(0,1fr) minmax(0,58%);max-width:1080px;margin:0 auto;font-size:15px;line-height:1.35}
 .flow>*{position:relative}.flow .streams{position:absolute;inset:0;overflow:visible}.streams .l{cursor:pointer;fill-opacity:.34}.streams.dim .l{fill-opacity:.13}.streams.dim .l.on{fill-opacity:.6}
 .flow h3{margin:0;font-size:16px;letter-spacing:.03em;text-transform:uppercase}
 .flow button{min-height:0;border:0;background:none;color:inherit;font:inherit;border-radius:6px}
@@ -94,11 +93,25 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 .card .in{padding:7px 10px 8px}.card .hd{font-size:17px;font-weight:600}.card .n:hover{background:color-mix(in srgb,var(--k) 18%,transparent)}
 .ln{position:relative;padding-left:calc(var(--d)*16px)}.ln .tog{position:absolute;right:0;top:0;height:29px;width:28px;padding:0}.card:has(.tog) .n{padding-right:30px}.ln .tog .i{width:18px;height:18px;transform:rotate(-90deg)}.ln .tog[aria-expanded=true] .i{transform:none}.flow .tog:hover{background:color-mix(in srgb,var(--k) 30%,transparent)}
 .sums{grid-column:1/-1;display:grid;gap:14px;margin-top:22px}.tally{display:flex;align-items:center;gap:18px;padding:12px 20px;border-radius:10px;background:var(--deep);color:#fff}.tally.rest{background:var(--done)}.tally.neg{background:light-dark(#b3262a,#a32c30)}
-.tally .i{width:40px;height:40px;stroke-width:1.5}.tally .nm{font-size:17px;font-weight:600;border-left:1px solid #ffffff80;padding:10px 0 10px 18px}.tally .nm{flex:1 1 40%}.tally .am{display:grid;flex:0 1 auto;max-width:60%;white-space:normal}.tally b{white-space:nowrap;min-width:0}.tally b{font-size:27px;line-height:1.2;font-weight:600}.tally small{font-size:14px}
-.narrow{grid-template-columns:32% minmax(0,1fr) 57%;font-size:13px}.narrow .inc{padding:14px 7px;border-radius:8px}.narrow .inc>.i{width:30px;height:30px;margin:0 4px 6px}.narrow .inc h3{font-size:14px;padding:0 4px 10px}.narrow .inc .who{margin:0 4px}.narrow .inc .who .n{display:grid;gap:0;margin:0 -4px;padding:4px;width:calc(100% + 8px);font-size:13px}.narrow .inc .n .am{margin:0;text-align:left}.narrow .inc .hd .am{font-size:17px}.narrow .inc .tot{margin:auto 4px 0}.narrow .inc .tot b{font-size:18px}
+.tally .i{width:40px;height:40px;stroke-width:1.5}.tally .nm{font-size:17px;font-weight:600;border-left:1px solid #ffffff80;padding:10px 0 10px 18px}.tally .nm{flex:1 1 40%}.tally .am{display:grid;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;flex:0 1 auto;max-width:60%;white-space:normal}.tally b{white-space:nowrap;min-width:0}.tally b{font-size:27px;line-height:1.2;font-weight:600}.tally small{font-size:14px}
+.flow.narrow{grid-template-columns:32% minmax(0,1fr) 57%;font-size:13px}.sums.narrow{font-size:13px}.narrow .inc{padding:14px 7px;border-radius:8px}.narrow .inc>.i{width:30px;height:30px;margin:0 4px 6px}.narrow .inc h3{font-size:14px;padding:0 4px 10px}.narrow .inc .who{margin:0 4px}.narrow .inc .who .n{display:grid;gap:0;margin:0 -4px;padding:4px;width:calc(100% + 8px);font-size:13px}.narrow .inc .n .am{margin:0;text-align:left}.narrow .inc .hd .am{font-size:17px}.narrow .inc .tot{margin:auto 4px 0}.narrow .inc .tot b{font-size:18px}
 .narrow .cards{gap:10px}.narrow .cards h3{font-size:12px;gap:8px;letter-spacing:0}.narrow .card{grid-template-columns:26px minmax(0,1fr)}.narrow .card .ico{padding-top:9px}.narrow .card .ico .i{width:17px;height:17px}.narrow .card .in{padding:4px 3px}.narrow .card .hd{font-size:14px}.narrow .card .n{padding-inline:4px;column-gap:6px}.narrow .card:has(.tog) .n{padding-right:22px}.narrow .ln{padding-left:calc(var(--d)*7px)}.narrow .ln .tog{width:22px}
-.narrow .sums{gap:10px;margin-top:14px}.narrow .tally{gap:10px;padding:8px 10px}.narrow .tally .i{display:none}.narrow .tally .nm{border:0;padding:0;font-size:14px}.narrow .tally b{font-size:18px}.narrow .tally small{font-size:12px}
+:is(.narrow .sums,.sums.narrow){gap:10px;margin-top:14px}.narrow .tally{gap:10px;padding:8px 10px}.narrow .tally .i{display:none}.narrow .tally .nm{border:0;padding:0;font-size:14px}.narrow .tally b{font-size:18px}.narrow .tally small{font-size:12px}
 @media(hover:none){.flow .ln .n{padding-block:7px}.flow .ln .tog{height:34px}}
+/* the choice of diagram, and the steps, map and ring */
+.dh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}.dh h2{margin:0}.sty button{border-right-width:0;padding-inline:12px;font-size:15px}.sty button:last-child{border-right-width:1px}.sty .i{width:17px;height:17px}.sty button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:#fff}
+@media(max-width:600px){:is(#look,#re-look) button .i:first-child:not(:last-child){display:none}.sty{width:100%}.sty button{flex:1;padding-inline:4px}.sty .i{display:none}}
+:is(#look,#re-look){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}:is(#look,#re-look) button{padding:6px 12px;font-size:15px}:is(#look,#re-look) button[aria-current]{border-color:var(--act)}:is(#look,#re-look) .i{width:17px;height:17px}:is(#look,#re-look) p{margin:0;font-size:14px}
+:is(#box,#re-box){--deep:light-dark(#0b4f55,#0d5a61);--done:light-dark(#0a7a2c,#0c7a30);line-height:1.35}
+:is(.steps,.map,.legend) :is(button,.step1,.cat){min-height:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left}
+.steps .am{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.steps .bar{position:absolute;border-radius:5px;background:var(--k)}.steps .nm .i{width:18px;height:18px;color:color-mix(in oklab,var(--k) 72%,var(--ink))}
+.steps.up{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-top:26px}.up .step1{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:0 0 6px;border-radius:8px;text-align:center}.up .track{position:relative;display:block;width:100%;height:380px;margin-bottom:8px}.up .bar{left:8%;right:8%}.up .am{position:absolute;left:0;right:0;text-align:center;padding-bottom:3px;font-size:15px}.up .nm{display:grid;justify-items:center;gap:2px;font-weight:600;font-size:15px;max-width:100%;overflow-wrap:anywhere}.up small{font-size:13px;color:var(--soft)}
+.up .join{position:absolute;left:92%;width:16%;border-top:1.5px dashed var(--soft)}.up .base{position:absolute;left:0;right:0;top:calc(26px + 380px*var(--at));border-top:1px solid var(--soft);pointer-events:none}
+.steps.rows{display:grid;gap:4px}.rows .step1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:7px 0;width:100%;border-radius:6px;font-size:15px}.rows .nm{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.rows .track{position:relative;grid-column:1/-1;height:18px;border-radius:5px;background:var(--plane)}.rows .bar{top:0;bottom:0}.rows .zero{position:absolute;top:-3px;bottom:-3px;border-right:1.5px solid var(--ink)}
+.map{position:relative}.map :is(.cat,.item){position:absolute;display:block;padding:0;overflow:hidden}.map .cat{border-radius:8px;background:color-mix(in srgb,var(--k) 16%,var(--bg));box-shadow:inset 6px 0 var(--k)}.map .item{border-radius:5px;background:color-mix(in srgb,var(--k) 36%,var(--bg))}.map button:hover{filter:brightness(.96)}
+.map .tx{position:absolute;inset:0 0 auto;padding:6px 8px;font-size:14px;line-height:1.25}.map .cat>.tx{padding:7px 10px 5px 15px;font-size:15px;font-weight:600}.map .cat.wide>.tx{display:flex;justify-content:space-between;gap:10px}.map .cat.wide .nm{white-space:nowrap}.map .tx>*{display:block}.map b{font-weight:600;white-space:nowrap}.map .cat b{font-weight:700}.map .small>.tx{font-size:12px;padding:4px 5px}.map .cat.small>.tx{font-size:13px;padding:5px 5px 3px 11px}.map .mute>.tx{visibility:hidden}
+.ring svg{margin:0 auto;max-width:100%}.ring path{stroke:var(--bg);stroke-width:2.5}.ring .in1{fill:var(--k)}.ring .out1{fill:color-mix(in srgb,var(--k) 45%,var(--bg))}.ring .lead{fill:none;stroke:var(--in);stroke-width:1}.ring .n{cursor:pointer}.ring .n:hover{opacity:.85}.ring .n:focus-visible{outline:none;stroke:var(--ink)}.ring text{font-size:14px}.ring .t1{text-anchor:middle}
+.legend{display:grid;margin-top:14px}.legend .lg{display:flex;justify-content:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);border-radius:0;font-size:15px}.lg i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--k)}.lg .am{margin-left:auto;font-weight:600;white-space:nowrap}.lg .nm{overflow-wrap:anywhere}
 /* the menu: beside the page on wide screens, where it folds to icons, and a drawer over the page on phones and upright tablets */
 #nav{position:fixed;z-index:3;inset:0 auto 0 0;width:var(--nav);padding:14px 12px;background:var(--bg);border-right:1px solid var(--line);overflow:hidden auto;display:flex;flex-direction:column;gap:6px}
 #nav a,#nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-decoration:none}#nav a:hover,#nav button:hover{background:var(--plane)}
@@ -160,6 +173,10 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
 <symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
 <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-steps" viewBox="0 0 24 24"><path d="M21 5h-3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2H3" transform="matrix(-1 0 0 1 24 0)" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /> <circle cx="12" cy="12" r="3.5" /> <path d="M12 3v5.5" /> <path d="m19 17.5-4-3.5" /> <path d="m5 17.5 4-3.5" /></symbol>
 <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" /> <path d="m18 15 4-4" /> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></symbol>
 </defs></svg>
 <nav id="nav" aria-label="Main menu"><button type="button" id="navt" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button></nav><div id="shade"></div>
@@ -180,7 +197,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <div class="when"><div class="seg per" role="group" aria-label="View by"></div><div class="step" role="group"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div></div>
 <div class="strip" id="strip"></div><input type="range" class="slide" id="slide" min="0" value="0" step="1" aria-label="Scroll through months"></section>
 <section class="band tiles" id="tiles" ></section>
-<main class="band"><h2 id="wh">Where the money goes</h2><div id="look" hidden></div><div id="box" role="group" aria-label="Budget Sankey diagram"></div>
+<main class="band"><div class="dh"><h2 id="wh">Where the money goes</h2><div class="seg sty" role="group" aria-label="Diagram style"></div></div><div id="look" role="group" aria-label="Part of the budget shown" hidden></div><div id="box" role="group" aria-label="Budget diagram"></div>
 <p class="soft" style="margin-top:10px;font-size:14px">Select any part of the diagram to edit what is in it.</p>
 <details><summary>See the numbers as a table</summary><table><thead><tr><th>Flow</th><th class="a">Amount</th><th class="a">Of income</th></tr></thead><tbody id="tb"></tbody></table></details></main>
 <section class="band src" id="edit" aria-labelledby="et"><h2 id="et" tabindex="-1"><button id="ex" aria-controls="eb"><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="etx"></span></button></h2>
@@ -212,7 +229,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <p class="soft hint"><span id="re-again"></span> <span id="re-later"></span></p>
 </section>
 <section class="band tiles" id="re-tiles"></section>
-<section class="band src" aria-labelledby="re-wh"><h2 id="re-wh"></h2><div id="re-look" hidden></div><div id="re-box" role="group" aria-label="Real estate Sankey diagram"></div>
+<section class="band src" aria-labelledby="re-wh"><div class="dh"><h2 id="re-wh"></h2><div class="seg sty" role="group" aria-label="Diagram style"></div></div><div id="re-look" role="group" aria-label="Part of the cash flow shown" hidden></div><div id="re-box" role="group" aria-label="Real estate diagram"></div>
 <p class="soft" id="re-hint" style="margin-top:10px;font-size:14px"></p>
 <details id="re-flows"><summary>See the numbers as a table</summary><table><thead><tr><th>Flow</th><th class="a">Amount</th><th class="a">Of income</th></tr></thead><tbody id="re-tb"></tbody></table></details></section>
 <section class="band src" aria-label="By property and month"><div id="re-pbox"><h2 id="re-ph"></h2><table class="re-t" id="re-pt"></table></div><details><summary id="re-mh"></summary><table class="re-t" id="re-mt"></table></details></section></div>
@@ -237,8 +254,9 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <script src="https://accounts.google.com/gsi/client" async></script>
 <!-- raise v whenever one of these files, or realestate.css above, changes, so browsers do not run an old copy -->
 <script src="config.js?v=5"></script>
-<script src="sheets.js?v=7"></script>
-<script src="realestate.js?v=6"></script>
+<script src="sheets.js?v=8"></script>
+<script src="charts.js?v=1"></script>
+<script src="realestate.js?v=7"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -387,30 +405,53 @@ let page='budget',estate=null;
 function draw(){
  if($('app').hidden)return;if(page!=='budget')return estate?.draw();
  const m=perName(at),now=within(perMonths(at)),V={view,box:$('box'),look:$('look'),table:$('tb'),use:now.filter(r=>!(r.inc&&off.has(r.who))),lim:levels(),name:'Household budget',left:'Left over',cut:'Deductions',after:'after deductions',
-  title:'Income',total:'Total income',heads:'Expenses and savings',spent:'Total expenses and savings',end:'Left over',iconOf:iconFor,hue:c=>hues.get(c),redraw:()=>{panel();sankey(V)},
+  title:'Income',total:'Total income',heads:'Expenses and savings',spent:'Total expenses and savings',end:'Left over',iconOf:iconFor,hue:c=>hues.get(c),redraw:()=>{panel();diagram(V)},
   split:val=>{const s=V.use.filter(r=>r.sav).reduce((t,r)=>t+r.a,0);return s?`Expenses ${val(cents(out-s))}, savings ${val(cents(s))}`:''},
-  pick:n=>{const p=n.path.split('\u0001').slice(1),inc=n.col<2;sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.col>3&&n.kids.length>0};if(inc&&p.length>1)sel.ded=false;openSel()},pickCut:who=>{sel={inc:true,ded:true,who,path:[],kids:false};openSel()}};
+  pickInc:()=>{sel={k:'inc'};openSel()},pick:n=>{const p=n.path.split('\u0001').slice(1),inc=n.col<2;sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.col>3&&n.kids.length>0};if(inc&&p.length>1)sel.ded=false;openSel()},pickCut:who=>{sel={inc:true,ded:true,who,path:[],kids:false};openSel()}};
  const{inc,out,gap}=build(V.lim,V);
  store('cur',$('cur').value);panel();
- $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap,now);strip();sankey(V)}
+ $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap,now);strip();diagram(V)}
 function openSel(){closeForm();selOpen=true;panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
+/* Draws the diagram of any page in the chosen style. V says what to draw and where: use (rows with inc, ded, who, path and a), lim (levels of spending), names, icons, colours, and what a click does. */
+const STYLES={flow:['Flow','flow'],steps:['Steps','steps'],map:['Map','map'],ring:['Ring','ring']};
+let style=STYLES[store('style')]?store('style'):'flow';
+const h=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null&&x!==''));return e};
+const cx=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),wide=(s,f)=>{cx.font=f+' "DM Sans",system-ui,sans-serif';return cx.measureText(s).width},rgb=c=>{cx.fillStyle=c;cx.fillRect(0,0,1,1);return[...cx.getImageData(0,0,1,1).data].slice(0,3)};
+// shows an amount and what it is for beside the pointer, or beside what has the keyboard focus
+function tip(e,v,say,on,off){
+ const show=ev=>{if(ev.pointerType==='touch')return;on?.();const t=$('tip'),r=e.getBoundingClientRect(),x=ev.clientX??r.left,y=ev.clientY??r.top;t.replaceChildren(h('b','',money(v)),say);t.style.display='block';
+  t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=(y+t.offsetHeight+24>innerHeight?y-t.offsetHeight-12:y+16)+'px'};
+ const hide=()=>{off?.();$('tip').style.display='none'};
+ e.addEventListener('pointermove',show);e.addEventListener('pointerleave',hide);e.addEventListener('focus',()=>{if(e.matches(':focus-visible'))show({})});e.addEventListener('blur',hide)}
+function diagram(V){
+ const{box,look,view}=V,made=build(V.lim,V),{pool,src,inc,out,gap}=made,part=inc||out,val=v=>asPct&&part?pct(v,part):money(v),other=v=>asPct?money(v):inc>0?pct(v,inc)+' of income':'';
+ const trail=n=>n.path.split('\u0001').slice(1).map(x=>x==='\u0002'?n.name:x).join(' › ')||n.name;view.w=box.clientWidth;
+ // the total and what is left, as two bars
+ const bar=(cls,icon,name,v,sub)=>h('div','tally '+cls,ic(icon),h('span','nm',name),h('span','am',h('b','',v),sub?h('small','',sub):null));
+ const sums=()=>h('div','sums'+(view.w<560?' narrow':''),bar('spent','coins',V.spent,val(out),V.split?.(val)||other(out)),bar(gap<0?'rest neg':'rest',gap<0?'triangle-alert':'piggy-bank',gap<0?'Shortfall':V.end,val(Math.abs(gap)),other(Math.abs(gap))));
+ if(style==='flow')sankey(V,{...made,val,trail,sums});
+ else{
+  // these styles show one or two levels, so buttons above open one part at a time. A part that is not in this period gives way to the one around it
+  const find=p=>{let n=pool;for(const k of p){n=n.kids.find(x=>x.name===k&&!x.path.includes('\u0002'));if(!n?.kids.length)return null}return n};let zoom=view.zoom||[],root;while(!(root=find(zoom)))zoom=zoom.slice(0,-1);
+  const go=(t,at,icon,here,more)=>{const b=h('button','',icon?ic(icon):null,t,more?ic('chevron-right'):null);b.type='button';if(here)b.setAttribute('aria-current','true');b.onclick=()=>{view.zoom=at;V.redraw();look.querySelector('[aria-current]')?.focus({preventScroll:true})};return b};
+  const next=root.kids.filter(k=>k.kids.length&&(style==='steps'||k.kids.some(x=>x.kids.length)));look.hidden=!next.length&&!zoom.length;
+  look.replaceChildren(...(look.hidden?[]:[h('p','soft','Look inside:'),go('All',[],'',!zoom.length),...zoom.map((z,i)=>go(z,zoom.slice(0,i+1),i?'':V.iconOf(z),i===zoom.length-1)),...next.map(k=>go(k.name,[...zoom,k.name],zoom.length?'':V.iconOf(k.name),false,true))]));
+  const more=v=>inc>0?` · ${pct(v,inc)} of income`:'';
+  Charts({h,el,ic,pct,wide,rgb,SEP:'\u0001',fmt:x=>x.val,tip:(e,v,say,t)=>tip(e,v,say+(t===' '?'':t?': '+t:more(v)))})[style]({V,box,root,whole:!zoom.length,inc,out,gap,w:view.w,val,trail,sums,other,src:src.kids.filter(w=>w.path!=='\u0001\u0002')});
+  shrinkAll(box)}
+ const tr=[],walk=n=>{if(n!==pool&&n!==src)tr.push(n);n.kids.forEach(walk)};walk(src);tr.push(pool);walk(pool);
+ V.table.replaceChildren(...tr.map(n=>{const r=document.createElement('tr');[trail(n)+(n.less?` (${V.after})`:''),money(n.val),pct(n.val,inc)].forEach((t,i)=>{const d=document.createElement('td');d.textContent=t;if(i)d.className='a';r.append(d)});return r}))}
+// a sum too wide for its box shrinks to fit
+const shrink=e=>{const s=e.clientWidth/e.scrollWidth;if(s<1)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*s*.98+'px'},shrinkAll=b=>b.querySelectorAll('.tally b').forEach(shrink);
 /* Draws the money flow of any page: one income block, a stream to a card for each category, and the total and what is left at the bottom.
-   V says what to draw and where: use (rows with inc, ded, who, path and a), lim (levels of spending), names, icons, colours, and what a click does.
    The cards are ordinary HTML, so names wrap and nothing scrolls sideways; the streams are drawn behind them once their places are known. */
-function sankey(V){
- const{box,look,iconOf}=V,{open}=V.view,{pool,src,inc,out,gap}=build(V.lim,V),part=inc||out,val=v=>asPct&&part?pct(v,part):money(v),other=v=>asPct?money(v):inc>0?pct(v,inc)+' of income':'';
- const h=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null&&x!==''));return e},small=t=>t?h('small','',t):null;
- const trail=n=>n.path.split('\u0001').slice(1).map(x=>x==='\u0002'?n.name:x).join(' › ')||n.name,streams=[];V.view.w=box.clientWidth;
- // what the pointer is on, with its share of income; the stream it belongs to stands out
- function hover(e,key,say,v,more=''){
-  const show=ev=>{if(ev.pointerType==='touch')return;svg.classList.add('dim');streams.forEach(([k,l])=>l.classList.toggle('on',k===key||key==='in'));
-   const t=$('tip'),b=h('b','',money(v)),r=e.getBoundingClientRect(),x=ev.clientX??r.left,y=ev.clientY??r.top;t.replaceChildren(b,say+(more||(inc>0?` · ${pct(v,inc)} of income`:'')));t.style.display='block';
-   t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=(y+t.offsetHeight+24>innerHeight?y-t.offsetHeight-12:y+16)+'px'};
-  const hide=()=>{svg.classList.remove('dim');$('tip').style.display='none'};
-  e.addEventListener('pointermove',show);e.addEventListener('pointerleave',hide);e.addEventListener('focus',()=>{if(e.matches(':focus-visible'))show({})});e.addEventListener('blur',hide)}
+function sankey(V,{pool,src,inc,out,gap,val,trail,sums:made}){
+ const{box,look,iconOf}=V,{open}=V.view,streams=[];
+ // the stream that the pointer is on, or that belongs to the line it is on, stands out
+ const hover=(e,key,say,v,more='')=>tip(e,v,say+(more||(inc>0?` · ${pct(v,inc)} of income`:'')),()=>{svg.classList.add('dim');streams.forEach(([k,l])=>l.classList.toggle('on',k===key||key==='in'))},()=>svg.classList.remove('dim'));
  // one line that opens its items when selected. key names the stream it belongs to
  const line=(cls,name,v,say,path,go,key,more)=>{const b=h('button','n k '+cls,h('span','nm',name),h('span','am',v));b.type='button';b.dataset.p=path;b.setAttribute('aria-label',`${say}, ${v}`);b.onclick=()=>{$('tip').style.display='none';go()};hover(b,key,say,more.v,more.t);return b};
- const svg=el('svg',{class:'streams','aria-hidden':'true'}),bar=(cls,icon,name,v,sub)=>h('div','tally '+cls,ic(icon),h('span','nm',name),h('span','am',h('b','',v),small(sub)));
+ const svg=el('svg',{class:'streams','aria-hidden':'true'});
  // income, with what each earner or property brings in and what is taken off it
  const who=src.kids.filter(w=>w.path!=='\u0001\u0002'),block=h('div','inc',ic('wallet'),h('h3','',V.title),...who.map(w=>{const one=w.kids.length===1&&!w.less,n=w.path.split('\u0001')[1];
   return h('div','who',line('hd',w.name,val(w.val),w.name,w.path,()=>V.pick(w),'in',{v:w.val,t:w.less?' '+V.after:''}),...(one?[]:w.kids).map(k=>line('',k.name,val(k.val),trail(k),k.path,()=>V.pick(k),'in',{v:k.val,t:' '})),
@@ -421,15 +462,15 @@ function sankey(V){
  const again=t=>{V.redraw();[...box.querySelectorAll('.tog')].find(e=>e.dataset.t===t)?.focus({preventScroll:true})};
  const cats=pool.kids.filter(n=>n.path!=='pool\u0001\u0002'),cards=cats.map(n=>{const c=h('div','card',h('span','ico',ic(iconOf(n.name))),h('div','in',line('hd',n.name,val(n.val),trail(n),n.path,()=>V.pick(n),n.path,{v:n.val}),...rowsOf(n,n,0)));c.style.setProperty('--k',n.color);return c});
  const list=h('div','cards',h('h3','',h('span','',V.heads)),...cards);
- const spent=bar('spent','coins',V.spent,val(out),V.split?.(val)||other(out)),rest=bar(gap<0?'rest neg':'rest',gap<0?'triangle-alert':'piggy-bank',gap<0?'Shortfall':V.end,val(Math.abs(gap)),other(Math.abs(gap))),sums=h('div','sums',spent,rest);
+ const sums=made(),rest=sums.lastChild;
  const flow=h('div','flow'+(V.view.w<560?' narrow':''),svg,block,list,sums);box.replaceChildren(flow);
  // the amount goes under a name whose words do not fit beside it; only a word wider than its card is broken, and sums too wide for their box shrink to fit
  flow.querySelectorAll('.nm').forEach(e=>{if(e.scrollWidth>e.parentNode.clientWidth||e.offsetWidth>e.parentNode.clientWidth-6)e.classList.add('long')});
- const shrink=e=>{const s=e.clientWidth/e.scrollWidth;if(s<1)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*s*.98+'px'};block.querySelectorAll('.am,.tot b').forEach(shrink);
+ block.querySelectorAll('.am,.tot b').forEach(shrink);
  // every stream has the same scale: the largest that fits beside the income block, keeps the cards from growing much beyond their text, and lets what is left turn into its bar
  const T=Math.max(inc,out),tall=Math.max(block.offsetHeight,list.offsetHeight),wide=block.offsetWidth,room=wide*.72,natural=cards.map(c=>c.offsetHeight);
  const K0=T?tall*.84/T:0,K=Math.max(K0*.5,Math.min(K0,gap?room/Math.abs(gap):K0,...cats.map((n,i)=>Math.max(natural[i]*1.5,110)/n.val).filter(isFinite))),pipe=gap?Math.max(2,Math.min(room,Math.abs(gap)*K)):0;
- cards.forEach((c,i)=>c.style.minHeight=Math.ceil(cats[i].val*K+8)+'px');sums.style.marginLeft=(pipe?pipe+wide*.05+(V.view.w<560?16:34):0)+'px';rest.style.minHeight=pipe+'px';sums.querySelectorAll('b').forEach(shrink);
+ cards.forEach((c,i)=>c.style.minHeight=Math.ceil(cats[i].val*K+8)+'px');sums.style.marginLeft=(pipe?pipe+wide*.05+(V.view.w<560?16:34):0)+'px';rest.style.minHeight=pipe+'px';shrinkAll(flow);
  const o=flow.getBoundingClientRect(),at=e=>{const r=e.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height}},B=at(block);
  svg.setAttribute('width',o.width);svg.setAttribute('height',o.height);
  const stream=(key,color,d,go,say,v)=>{const e=el('path',{class:'l',fill:color,d});if(go)e.addEventListener('click',go);else e.style.cursor='default';svg.append(e);streams.push([key,e]);hover(e,key,say,v)};
@@ -441,9 +482,7 @@ function sankey(V){
   stream('left',gap<0?'var(--bad)':'var(--done)',`M${x},${top}H${x+pipe}V${y1-q}Q${x+pipe},${y1} ${x+pipe+q},${y1}H${end}V${y1+pipe}H${x+R}Q${x},${y1+pipe} ${x},${y1+pipe-R}Z`,null,gap<0?'Shortfall':V.end,Math.abs(gap));hover(rest,'left',gap<0?'Shortfall':V.end,Math.abs(gap))}
  // one button opens or closes every level at once
  look.hidden=!nest.length;if(nest.length){const all=nest.every(p=>open.has(p)),b=h('button','',ic(all?'chevrons-down-up':'list'),all?'Hide details':'Show all details');b.type='button';
-  b.onclick=()=>{const walk=n=>n.kids.forEach(k=>{if(k.col>3&&k.kids.length)all?open.delete(k.path):open.add(k.path);walk(k)});walk(pool);V.redraw();look.querySelector('button')?.focus({preventScroll:true})};look.replaceChildren(b)}else look.replaceChildren();
- const tr=[],walk=n=>{if(n!==pool&&n!==src)tr.push(n);n.kids.forEach(walk)};walk(src);tr.push(pool);walk(pool);
- V.table.replaceChildren(...tr.map(n=>{const r=document.createElement('tr');[trail(n)+(n.less?` (${V.after})`:''),money(n.val),pct(n.val,inc)].forEach((t,i)=>{const d=document.createElement('td');d.textContent=t;if(i)d.className='a';r.append(d)});return r}))}
+  b.onclick=()=>{const walk=n=>n.kids.forEach(k=>{if(k.col>3&&k.kids.length)all?open.delete(k.path):open.add(k.path);walk(k)});walk(pool);V.redraw();look.querySelector('button')?.focus({preventScroll:true})};look.replaceChildren(b)}else look.replaceChildren();}
 
 function csv(t){t=t.replace(/^\uFEFF/,'');const d=t.split('\n')[0].includes('\t')?'\t':t.split('\n')[0].includes(';')?';':',';
  const out=[];let r=[],c='',q=false;
@@ -529,17 +568,17 @@ const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last ref
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));if(page==='real-estate')await estate.load(true);else estate.stale();say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
-function show(d,p,sample){at='';roll.reset();hues.clear();opened.clear();off.clear();if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
+function show(d,p,sample){at='';roll.reset();hues.clear();opened.clear();view.zoom=[];off.clear();if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
 // the view settings live in the sheet as one shared set; without a sheet they stay in this browser
 let want=null,keeping=false,prefsOk=false;
 const pickOpt=(id,t)=>[...$(id).options].find(o=>[o.value.trim(),o.text].some(x=>x.toLowerCase()===t.toLowerCase()));
-function usePrefs([who,levels,look,cur,unit,by],data){const v=Object.keys(PER).find(k=>PER[k].view.toLowerCase()===String(by??'').toLowerCase());if(v)markPer(v);const o=pickOpt('theme',look),c=pickOpt('cur',cur);
+function usePrefs([who,levels,look,cur,unit,by,dia],data){const d=Object.keys(STYLES).find(k=>k===String(dia??'').trim().toLowerCase());if(d)markStyle(d);const v=Object.keys(PER).find(k=>PER[k].view.toLowerCase()===String(by??'').toLowerCase());if(v)markPer(v);const o=pickOpt('theme',look),c=pickOpt('cur',cur);
  if(look&&o){$('theme').value=o.value;store('theme',o.value||null);theme(o.value)}
  if(cur&&c){$('cur').value=c.value;store('cur',c.value)}
  if(/^\d+$/.test(levels)&&+levels>3)store('depth',levels);if(unit)markUnit(unit==='%');
  if(who&&!/^everyone$/i.test(who)){const on=who.split(';').map(x=>x.trim());off=new Set(data.filter(r=>/^inc/i.test(r.v[1])&&!on.includes(r.v[2])).map(r=>r.v[2]))}}
 function keep(){if(!web||!link||!prefsOk)return;const ppl=[...new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who))],text=id=>$(id).selectedOptions[0].text;
- want=[link,[off.size?ppl.filter(p=>!off.has(p)).join('; ')||'No one':'Everyone',store('depth')||'10',text('theme'),text('cur'),asPct?'%':'Amounts',PER[per].view]];flush()}
+ want=[link,[off.size?ppl.filter(p=>!off.has(p)).join('; ')||'No one':'Everyone',store('depth')||'10',text('theme'),text('cur'),asPct?'%':'Amounts',PER[per].view,STYLES[style][0]]];flush()}
 async function flush(){if(keeping)return;keeping=true;
  while(want){const w=want;try{$('pst').textContent='Saving preferences…';await BudgetSheets.savePrefs(...w);if(want===w)want=null;$('pst').textContent='Saved in the sheet’s Preferences tab.'}
   catch(e){if(want!==w)continue;$('pst').textContent=e.message==='EXPIRED'||/expired/.test(e.message)?'Your Google sign-in has expired. These changes are saved the next time you reload or save.':'Not saved in the sheet: '+e.message;break}}
@@ -582,7 +621,7 @@ $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.pat
  const swap=k<0&&off.delete(old.who);if(swap)off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
  commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
-estate=RealEstate({per:()=>per,perOf,perMonths,perList,perName,stepper,$,ic,chip,el,txt,scroller,sankey,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
+estate=RealEstate({per:()=>per,perOf,perMonths,perList,perName,stepper,$,ic,chip,el,txt,scroller,diagram,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
 // the menu. A new page needs a line here, a box in the HTML that shows for its data-page, and a call when it opens; its id is also its address, as in #real-estate
 const PAGES=[{id:'budget',name:'Income & Expense Tracking',icon:'wallet',open:()=>draw()},{id:'real-estate',name:'Real Estate Cash Flow',icon:'building-2',open:()=>{if(!$('app').hidden)estate.load()}}];
 $('nav').append(...PAGES.map(p=>{const a=document.createElement('a'),s=document.createElement('span');a.href='#'+p.id;a.id='nav-'+p.id;s.textContent=p.name;a.title=p.name;a.append(ic(p.icon),s);a.onclick=()=>drawer(false);return a}));
@@ -607,6 +646,8 @@ $('depth').onchange=()=>{store('depth',$('depth').value);draw();keep()};
 $('refresh').onclick=load;
 const PERS=[...document.querySelectorAll('.per')],markPer=p=>{per=p;store('per',p==='month'?null:p);PERS.forEach(b=>[...b.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.per===p)))};
 PERS.forEach(b=>b.append(...Object.keys(PER).map(k=>{const e=document.createElement('button');e.type='button';e.dataset.per=k;e.textContent=PER[k].view;e.onclick=()=>{markPer(k);draw();keep()};return e})));markPer(per);
+const STYS=[...document.querySelectorAll('.sty')],markStyle=k=>{style=k;store('style',k==='flow'?null:k);STYS.forEach(b=>[...b.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.sty===k)))};
+STYS.forEach(b=>b.append(...Object.keys(STYLES).map(k=>{const e=h('button','',ic(STYLES[k][1]),STYLES[k][0]);e.type='button';e.dataset.sty=k;e.onclick=()=>{markStyle(k);draw();keep()};return e})));markStyle(style);
 const markUnit=p=>{asPct=p;store('unit',p?'pct':null);$('u-pct').setAttribute('aria-pressed',p);$('u-amt').setAttribute('aria-pressed',!p);$('u-amt').textContent=$('cur').value.trim()||'123'};
 const unit=p=>{markUnit(p);draw()};
 $('u-amt').onclick=()=>{unit(false);keep()};$('u-pct').onclick=()=>{unit(true);keep()};unit(store('unit')==='pct');

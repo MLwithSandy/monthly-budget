@@ -6,7 +6,9 @@ Monthly Budget Dashboard: totals, a month-by-month strip and a Sankey diagram of
 
 Both pages can be viewed **Monthly**, **Quarterly** or **Annual**. A quarter or year always covers its whole calendar period, so an item without a month counts 3 times in a quarter and 12 times in a year.
 
-The diagram shows income in one block on the left, a stream to a card for each category, and the total and what is left at the bottom. Stream widths are in proportion to the amounts. An arrow beside an item opens the levels inside it.
+The diagram has four styles, chosen beside its title: **Flow**, **Steps** (from income down to what is left), **Map** (a bigger tile means more money) and **Ring** (categories inside, items outside). In the last three, "Look inside" opens the deeper levels of one part.
+
+Flow shows income in one block on the left, a stream to a card for each category, and the total and what is left at the bottom. Stream widths are in proportion to the amounts. An arrow beside an item opens the levels inside it.
 
 ## Turn on GitHub Pages
 
@@ -47,7 +49,7 @@ The Real Estate Cash Flow page keeps its items in a tab named `Real Estate` in t
 
 These items are not added to the budget.
 
-Settings such as included incomes, levels, appearance, currency, amounts or % and the monthly, quarterly or annual view are saved in a tab named `Preferences`, which the page adds the first time one is changed. It holds one set, shared by everyone who uses the sheet.
+Settings such as included incomes, levels, appearance, currency, amounts or %, the monthly, quarterly or annual view and the diagram style are saved in a tab named `Preferences`, which the page adds the first time one is changed. It holds one set, shared by everyone who uses the sheet.
 
 Before saving, the page checks that the row has not changed in the sheet since it was read.
 
@@ -55,6 +57,7 @@ Before saving, the page checks that the row has not changed in the sheet since i
 
 - `index.html`: the page
 - `sheets.js`: Google sign-in, reading and saving
+- `charts.js`: the Steps, Map and Ring diagrams
 - `realestate.js`, `realestate.css`: the Real Estate Cash Flow page. The Sankey diagram and item list are shared with the budget page and live in `index.html`
 - `config.js`: the OAuth client ID
 - `dummy-budget.csv`: made-up data in the sheet's format

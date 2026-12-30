@@ -43,7 +43,7 @@ window.RealEstate = D => {
   let rows = [], bad = [], mem = [], state = 'stale', why = '', turn = 0;
   let months = [], at = '', prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null;
   // sel is what was picked in the diagram or the totals: {k, cat, prop}
-  const view = { w: 0, open: new Set() };
+  const view = { w: 0, open: new Set(), zoom: [] };
 
   const roll = D.scroller($('re-strip'), $('re-slide'));
   const h = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) if (k === 'class') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k]); e.append(...kids.filter(x => x != null)); return e; };
@@ -195,9 +195,9 @@ window.RealEstate = D => {
     $('re-box').hidden = $('re-flows').hidden = !use.length;
     if (!use.length) $('re-look').hidden = true;
     $('re-hint').textContent = use.length ? 'Select any part of the diagram to edit what is in it.' : 'No income or costs in ' + periodName() + '.';
-    if (use.length) D.sankey({ view, box: $('re-box'), look: $('re-look'), table: $('re-tb'), use, lim: one ? 2 : 3, name, left: 'Left over',
+    if (use.length) D.diagram({ view, box: $('re-box'), look: $('re-look'), table: $('re-tb'), use, lim: one ? 2 : 3, name, left: 'Left over',
       cut: 'Lost rent', after: 'after lost rent', title: 'Income', total: 'Total income', heads: 'Costs', spent: 'Total costs', end: 'Net cash flow', iconOf: n => headOf(n)?.icon || 'tag', hue: n => headOf(n).hue, redraw: flow,
-      pick: n => { const p = n.path.split('\u0001').slice(1); pick(n.col < 2 ? { k: 'inc', prop: p[0], cat: p[1] } : p[0] === 'Lost rent' ? { k: 'lost', prop: p[1] } : { k: headOf(p[0]).k, cat: p[1], prop: p[2] }); },
+      pickInc: () => pick({ k: 'inc' }), pick: n => { const p = n.path.split('\u0001').slice(1); pick(n.col < 2 ? { k: 'inc', prop: p[0], cat: p[1] } : p[0] === 'Lost rent' ? { k: 'lost', prop: p[1] } : { k: headOf(p[0]).k, cat: p[1], prop: p[2] }); },
       pickCut: p => pick({ k: 'lost', prop: p }) });
   }
 
