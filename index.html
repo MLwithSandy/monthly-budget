@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monthly budget flow</title>
+<title>Income &amp; Expense Tracking</title>
 <meta name="description" content="A monthly household budget dashboard with a Sankey diagram, fed by your own Google Sheet or a CSV file.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -41,7 +41,7 @@ dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);paddin
 .strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:relative}
 .strip button{flex:none;width:118px;display:grid;gap:4px;padding:10px;text-align:left;font-size:14px;border-color:transparent;background:var(--plane)}.strip button:hover{border-color:var(--line)}
 .strip button[aria-current]{border:2px solid var(--ink);padding:9px;background:var(--bg)}.strip b{font-size:15px;font-weight:600}.strip .bad{margin:0;font-weight:400}
-.pair{display:flex;gap:4px;align-items:flex-end;height:56px}.pair>*{flex:1}.pair div{display:grid;gap:2px}
+.pair{display:flex;gap:6px;align-items:flex-end;height:56px}.pair>*{flex:none;width:14px}.pair div{display:grid;gap:2px}
 .tiles{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:0}
 .tiles button{display:grid;gap:2px;text-align:left;align-content:start;padding:14px 16px;background:var(--plane);border:1px solid transparent}.tiles button:hover{border-color:var(--ink)}
 .tiles span{font-size:15px}.tiles b{font-size:clamp(24px,2.5vw,34px);line-height:1.15;font-weight:600}.tiles small{font-size:14px;color:var(--soft)}
@@ -80,6 +80,7 @@ main.band,.months.band,.src.band{background:var(--bg);margin:16px max(3vw,16px);
 @media(max-width:600px){#look button{padding:6px 10px}#look .i:not(.go){display:none}main.band,.months.band,.src.band{margin:12px;padding:14px}.tiles.band{margin:12px 0;padding-inline:12px}.top.band{padding:16px}}
 .tiles button{grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:12px 14px;border-radius:14px;align-items:center}.tiles .chip{width:32px;height:32px;border-radius:9px;margin:0 0 6px}.tiles .chip .i{width:18px;height:18px}.tiles span:not(.chip){font-size:14px;line-height:1.15;margin-bottom:6px}.tiles b{font-size:clamp(21px,2vw,26px)}.tiles b,.tiles small{grid-column:1/-1}.tiles small{font-size:13px;line-height:1.35}
 @media(max-width:600px){.tiles{gap:8px}.tiles button{padding:10px 12px}}@media(max-width:360px){.tiles b{font-size:18px}}
+#et{margin:0}#ex{width:100%;justify-content:flex-start;text-align:left;padding:0;border:0;background:none;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:inherit}#ex .i{transition:transform .15s;transform:rotate(-90deg)}#ex[aria-expanded=true] .i{transform:none}#et+.row{margin:10px 0 0}#eb{margin-top:14px}#ren,#f{margin-top:14px}#ren{margin-bottom:0}@media(prefers-reduced-motion:reduce){#ex .i{transition:none}}
 svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{display:flex!important;gap:8px;align-items:center}dialog h3 .i{color:var(--act)}
 </style></head><body>
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
@@ -131,7 +132,7 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <symbol id="i-chevrons-left" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5" /> <path d="m18 17-5-5 5-5" /></symbol>
 <symbol id="i-chevrons-right" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5" /> <path d="m13 17 5-5-5-5" /></symbol>
 </defs></svg>
-<header class="band top"><div><h1 id="title">Monthly budget</h1><p id="status" class="soft" role="status"></p></div>
+<header class="band top"><div><h1>Income &amp; Expense Tracking</h1><p id="status" class="soft" role="status"></p></div>
 <div class="corner"><div class="seg" role="group" aria-label="Show values as"><button id="u-amt" aria-pressed="true" aria-label="Amounts"></button><button id="u-pct" aria-pressed="false" aria-label="Percent of income">%</button></div><button id="refresh" class="ico" hidden aria-label="Reload sheet" title="Reload sheet"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><a class="btn ico" id="open" target="_blank" rel="noopener" hidden aria-label="Open sheet in Google Sheets" title="Open sheet in Google Sheets"><svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a><button id="set" aria-haspopup="dialog"><svg class="i gear" aria-hidden="true"><use href="#i-settings"/></svg><i id="ini" aria-hidden="true"></i><span id="nm">Settings</span><svg class="i dn" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div></header>
 <dialog id="gate" aria-labelledby="gt"><div class="top"><h2 id="gt">Settings</h2><button id="cls" data-i="x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Close</button></div>
 <p id="who" role="status"></p><p><a class="btn" id="other" target="_top" hidden data-i="user-round-cog"><svg class="i" aria-hidden="true"><use href="#i-user-round-cog"/></svg>Use another Google account</a></p>
@@ -148,10 +149,10 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <div class="step" role="group" aria-label="Choose a month"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
 <div class="strip" id="strip"></div><input type="range" id="slide" min="0" value="0" step="1" aria-label="Scroll through months"></section>
 <section class="band tiles" id="tiles" aria-label="Totals for the month"></section>
-<main class="band"><h2>Where the money goes</h2><div id="look" role="group" aria-label="Part of the budget shown" hidden></div><div class="scroll" id="box"><svg id="svg" role="group" aria-label="Budget Sankey diagram"></svg></div>
+<main class="band"><h2 id="wh">Where the money goes</h2><div id="look" role="group" aria-label="Part of the budget shown" hidden></div><div class="scroll" id="box"><svg id="svg" role="group" aria-label="Budget Sankey diagram"></svg></div>
 <p class="soft" style="margin-top:10px;font-size:14px">Select any part of the diagram to edit what is in it.</p>
 <details><summary>See the numbers as a table</summary><table><thead><tr><th>Flow</th><th class="a">Amount</th><th class="a">Of income</th></tr></thead><tbody id="tb"></tbody></table></details></main>
-<section class="band src" id="edit" aria-labelledby="et"><h2 id="et" tabindex="-1"></h2>
+<section class="band src" id="edit" aria-labelledby="et"><h2 id="et" tabindex="-1"><button id="ex" aria-controls="eb"><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="etx"></span></button></h2>
 <div class="row"><button id="add" class="main" data-i="plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add an item</button><button id="fold" data-i="chevrons-down-up"><svg class="i" aria-hidden="true"><use href="#i-chevrons-down-up"/></svg>Fold</button><button id="all" data-i="list"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Show all items</button><button id="copy" data-i="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
 <form id="ren" class="row"><label>Rename in every month<input id="rn" required autocomplete="off"></label><button>Rename</button></form>
 <form id="f" hidden><h3 id="ft"></h3><div class="g">
@@ -168,8 +169,8 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 <p id="err" class="bad" role="alert"></p>
 <div class="row"><button class="main" id="sv">Save</button><button type="button" id="cancel">Cancel</button></div></form>
 <div id="lists"></div>
-<table><thead><tr><th>Item</th><th>Month</th><th class="a">Amount</th><th></th></tr></thead><tbody id="items"></tbody></table>
-<p id="none" class="soft" hidden>Nothing here for this month yet.</p>
+<div id="eb"><table><thead><tr><th>Item</th><th>Month</th><th class="a">Amount</th><th></th></tr></thead><tbody id="items"></tbody></table>
+<p id="none" class="soft" hidden>Nothing here for this month yet.</p></div>
 </section></div>
 <div id="tip" role="tooltip"></div>
 <script src="https://accounts.google.com/gsi/client" async></script>
@@ -319,7 +320,7 @@ function draw(){
  if($('app').hidden)return;
  const lim=levels(),full=build(lim),{inc,out,gap}=full,svg=$('svg'),m=monthName($('month').value);
  store('cur',$('cur').value);panel();
- $('title').textContent=m+' budget';base=inc||out;tiles(inc,gap);strip();
+ $('wh').textContent='Where the money goes in '+m;base=inc||out;tiles(inc,gap);strip();
  const all=[],PAD=8;let pool,src,K,o,NW;
  const prep=n=>{n.has=n.kids.length>0||n.more;if(n!==pool&&folded.has(n.path))n.kids=[];n.kids.forEach(prep)};
  while(focus.length&&!rows.some(r=>!r.inc&&(!r.m||r.m===$('month').value)&&r.path.length>focus.length&&focus.length<lim&&focus.every((p,i)=>r.path[i]===p)))focus=focus.slice(0,-1);
@@ -380,7 +381,7 @@ function draw(){
   gn.append(g)}
  rules.forEach(y=>gn.append(el('line',{class:'rule',x1:X[list]+NW+10,x2:X[list]+R[list],y1:y,y2:y})));svg.append(gl,gn);
  function pick(n){const p=n.path.split('\u0001').slice(1),inc=n.col<2;$('tip').style.display='none';sel={inc,who:inc?p[0]:'',path:inc?p.slice(1):p,key:n.path,kids:n.has&&!inc};if(inc&&p.length>1)sel.ded=false;openSel()}
- function openSel(){$('tip').style.display='none';closeForm();panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
+ function openSel(){$('tip').style.display='none';closeForm();selOpen=true;panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})}
  function trail(n){return n.path.split('\u0001').slice(1).map(x=>x==='\u0002'?n.name:x).join(' › ')||n.name}
  const tr=[];const walk=n=>{if(n!==full.pool&&n!==full.src)tr.push(n);n.kids.forEach(walk)};prep(full.pool);walk(full.src);tr.push(full.pool);walk(full.pool);
  $('tb').replaceChildren(...tr.map(n=>{const r=document.createElement('tr');[trail(n)+(n.less?' (after deductions)':''),money(n.val),pct(n.val,inc)].forEach((t,i)=>{const d=document.createElement('td');d.textContent=t;if(i)d.className='a';r.append(d)});return r}))}
@@ -406,11 +407,11 @@ function csv(t){t=t.replace(/^\uFEFF/,'');const d=t.split('\n')[0].includes('\t'
 let shown='',stripW=0;
 function slider(){const b=$('strip'),s=$('slide'),room=b.scrollWidth-b.clientWidth;s.hidden=room<2;s.max=Math.max(1,room);s.value=b.scrollLeft;s.style.setProperty('--tw',Math.max(48,b.clientWidth/b.scrollWidth*b.clientWidth)+'px')}
 function strip(){
- const cur=$('month').value,T=months.map(m=>{const t={m,i:0,e:0,s:0,o:0};for(const r of rows)if(!r.m||r.m===m){if(r.inc){if(!off.has(r.who))t.i+=r.ded?-r.a:r.a}else if(r.sav)t.s+=r.a;else{t.e+=r.a;if(!r.rec)t.o+=r.a}}return t}),top=Math.max(1,...T.map(t=>Math.max(t.i,t.e+t.s)));
+ const cur=$('month').value,T=months.map(m=>{const t={m,i:0,e:0,s:0,o:0};for(const r of rows)if(!r.m||r.m===m){if(r.inc){if(!off.has(r.who))t.i+=r.ded?-r.a:r.a}else if(r.sav)t.s+=r.a;else{t.e+=r.a;if(!r.rec)t.o+=r.a}}return t}),top=Math.max(1,...T.map(t=>Math.max(t.i,t.e,t.s)));
  const box=$('strip'),bar=(c,v)=>{const i=document.createElement('i');i.className=c;i.style.height=(v?Math.max(2,v/top*52):0)+'px';if(!v)i.hidden=true;return i};
  const keep=box.scrollLeft;
  box.replaceChildren(...T.map(t=>{const b=document.createElement('button'),n=document.createElement('b'),p=document.createElement('span'),o=document.createElement('div'),s=document.createElement('span'),g=Math.round((t.i-t.e-t.s)*100)/100;
-  n.textContent=new Date(+t.m.slice(0,4),+t.m.slice(5)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'});p.className='pair';o.append(bar('ks',t.s),bar('ko',t.o),bar('kr',t.e-t.o));p.append(bar('ki',t.i),o);
+  n.textContent=new Date(+t.m.slice(0,4),+t.m.slice(5)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'});p.className='pair';o.append(bar('ko',t.o),bar('kr',t.e-t.o));p.append(bar('ki',t.i),o,bar('ks',t.s));for(const x of p.children)x.hidden=false;
   s.textContent=g<0?val(-g,t.i||t.e+t.s)+' short':val(g,t.i||t.e+t.s)+' left';if(g<0)s.className='bad';if(t.m===cur)b.setAttribute('aria-current','true');
   b.setAttribute('aria-label',`${monthName(t.m)}: income ${money(t.i)}, expenses ${money(t.e)}, savings ${money(t.s)}, ${s.textContent}`);b.dataset.m=t.m;b.onclick=()=>{go(t.m);box.querySelector('[aria-current]')?.focus({preventScroll:true})};b.append(n,p,s);return b}));
  const c=box.querySelector('[aria-current]');box.scrollLeft=keep;
@@ -421,14 +422,17 @@ function go(m){if(m){$('month').value=m;closeForm();draw()}}
 function tiles(inc,gap){
  const m=$('month').value,sum=k=>rows.filter(r=>(!r.m||r.m===m)&&KIND[k][1](r)).reduce((s,r)=>s+r.a,0),of=v=>!inc?'No income included':asPct?money(v):pct(v,inc)+' of income',note=(v,t)=>asPct?`${money(v)}, ${t[0].toLowerCase()+t.slice(1)}`:t;
  const t=(k,icon,label,v,note,cls)=>{const b=document.createElement('button');b.id='t-'+k;if(cls)b.className=cls;b.append(chip(icon,k==='gap'?(cls==='short'?'var(--bad)':'var(--act)'):`var(--k-${k})`));if(k!=='gap')b.style.setProperty('--t',ink(`var(--k-${k})`));[['span',label],['b',val(v)],['small',note]].forEach(([e,s])=>{const x=document.createElement(e);x.textContent=s;b.append(x)});
-  b.onclick=()=>{sel=k==='gap'?null:{k,path:[]};closeForm();panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})};return b};
+  b.onclick=()=>{sel=k==='gap'?null:{k,path:[]};selOpen=true;if(!sel)listOpen=true;closeForm();panel();$('edit').scrollIntoView({block:'start'});$('et').focus({preventScroll:true})};return b};
  const ppl=new Set(rows.filter(r=>r.inc&&!r.ded).map(r=>r.who));
  $('tiles').replaceChildren(t('inc','banknote','Total income',inc,(asPct?money(inc)+', ':'')+(off.size?`${ppl.size-off.size} of ${ppl.size} earners included`:[...ppl].join(' + '))+(rows.some(r=>r.ded&&(!r.m||r.m===m)&&!off.has(r.who))?', after deductions':'')),
   t('rec','repeat','Recurring expenses',sum('rec'),of(sum('rec'))),t('one','calendar-days','One-off expenses',sum('one'),of(sum('one'))),t('sav','piggy-bank','Total savings',sum('sav'),of(sum('sav'))),
   gap<0?t('gap','triangle-alert','Short by',-gap,note(-gap,'More planned than earned'),'short'):t('gap','wallet','Left over',gap,note(gap,'Not yet planned'),'left'))}
+// the full list starts folded away; picking something in the diagram or a total always shows its items
+let listOpen=store('items')==='open',selOpen=true;
 function panel(){
  const m=$('month').value,name=sel&&(sel.k?KIND[sel.k][0]:sel.ded?'deductions':sel.path.at(-1)??sel.who),show=sel?rows.filter(r=>under(r,sel)&&(!r.m||r.m===m)):rows.filter(r=>!r.m||r.m===m);
- $('et').textContent=sel?(sel.k?name+' in '+monthName(m):[sel.who,...(sel.ded&&!sel.path.length?['Deductions']:sel.path)].filter(Boolean).join(' › ')):'All items in '+monthName(m);
+ $('etx').textContent=sel?(sel.k?name+' in '+monthName(m):[sel.who,...(sel.ded&&!sel.path.length?['Deductions']:sel.path)].filter(Boolean).join(' › ')):`All items in ${monthName(m)} (${show.length})`+(bad.length?`, ${bad.length} to check`:'');
+ const open=sel?selOpen:listOpen;$('ex').setAttribute('aria-expanded',open);$('eb').hidden=!open;
  txt('add',sel&&!sel.k?`Add an item under ${name}`:'Add an item');
  $('all').hidden=!sel;$('ren').hidden=!sel||!!sel.k||!!sel.ded;$('fold').hidden=!sel?.kids;txt('fold',sel&&folded.has(sel.key)?'Unfold in diagram':'Fold in diagram');
  if(sel)$('rn').value=name;
@@ -465,7 +469,7 @@ async function server(fn,ops){
  if(ops){for(const o of ops)if(o.now){if(o.row)mem.find(x=>x.row===o.row).v=o.now;else mem.push({row:Math.max(1,...mem.map(x=>x.row))+1,v:o.now})}
   mem=mem.filter(x=>!ops.some(o=>!o.now&&o.row===x.row))}
  return{rows:mem.map(x=>({row:x.row,v:[...x.v]}))}}
-function setBusy(b){busy=b;document.querySelectorAll('#edit button,#refresh').forEach(e=>e.disabled=b)}
+function setBusy(b){busy=b;document.querySelectorAll('#edit button:not(#ex),#refresh').forEach(e=>e.disabled=b)}
 const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last refreshed: ${new Date().toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}`:from+' Changes here are not saved.';
 const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
@@ -506,7 +510,8 @@ async function commit(ops,done){
  finally{setBusy(false)}}
 $('i1').onchange=kind;$('i0').onchange=span;
 $('add').onclick=()=>form(null);$('cancel').onclick=closeForm;
-$('all').onclick=()=>{sel=null;closeForm();panel()};
+$('ex').onclick=()=>{if(sel)selOpen=!selOpen;else{listOpen=!listOpen;store('items',listOpen?'open':null)}panel()};
+$('all').onclick=()=>{sel=null;listOpen=true;closeForm();panel()};
 $('fold').onclick=()=>{folded.has(sel.key)?folded.delete(sel.key):folded.add(sel.key);draw()};
 $('f').onsubmit=e=>{e.preventDefault();const inc=pay($('i1').value),v=Array.from({length:COLS},(_,i)=>$('i'+i).value.trim()),err=t=>$('err').textContent=t;
  if(v[1]!=='Expense')v[11]='';if(!v[0]&&v[11]==='One-off')return err('Choose a month for a one-off item.');
