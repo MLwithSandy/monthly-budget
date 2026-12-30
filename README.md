@@ -6,7 +6,7 @@ Monthly Budget Dashboard: totals, a month-by-month strip and a Sankey diagram of
 
 Both pages can be viewed **Monthly**, **Quarterly** or **Annual**. A quarter or year always covers its whole calendar period, so an item without a month counts 3 times in a quarter and 12 times in a year.
 
-The diagram has four styles, chosen beside its title: **Flow**, **Steps** (from income down to what is left), **Map** (a bigger tile means more money) and **Ring** (categories inside, items outside). In the last three, "Look inside" opens the deeper levels of one part.
+The diagram has five styles, chosen beside its title: **Flow**, **Classic** (the first Sankey, with a column for each level), **Steps** (from income down to what is left), **Map** (a bigger tile means more money) and **Ring** (categories inside, items outside). In the last three, and in Classic when not all levels fit the screen, "Look inside" opens the deeper levels of one part.
 
 Flow shows income in one block on the left, a stream to a card for each category, and the total and what is left at the bottom. Stream widths are in proportion to the amounts. An arrow beside an item opens the levels inside it.
 
@@ -58,6 +58,7 @@ Before saving, the page checks that the row has not changed in the sheet since i
 - `index.html`: the page
 - `sheets.js`: Google sign-in, reading and saving
 - `charts.js`: the Steps, Map and Ring diagrams
+- `classic.js`: the Classic Sankey
 - `realestate.js`, `realestate.css`: the Real Estate Cash Flow page. The Sankey diagram and item list are shared with the budget page and live in `index.html`
 - `config.js`: the OAuth client ID
 - `dummy-budget.csv`: made-up data in the sheet's format

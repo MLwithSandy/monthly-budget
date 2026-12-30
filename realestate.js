@@ -195,7 +195,7 @@ window.RealEstate = D => {
     $('re-box').hidden = $('re-flows').hidden = !use.length;
     if (!use.length) $('re-look').hidden = true;
     $('re-hint').textContent = use.length ? 'Select any part of the diagram to edit what is in it.' : 'No income or costs in ' + periodName() + '.';
-    if (use.length) D.diagram({ view, box: $('re-box'), look: $('re-look'), table: $('re-tb'), use, lim: one ? 2 : 3, name, left: 'Left over',
+    if (use.length) D.diagram({ view, box: $('re-box'), look: $('re-look'), table: $('re-tb'), use, lim: one ? 2 : 3, name, short: one ? name : 'Properties', all: 'All cash flow', whole: 'cash flow', gross: ' (full rent)', balance: ['Net cash flow', 'Net'], icons: ['banknote', 'house', 'building-2'], left: 'Left over',
       cut: 'Lost rent', after: 'after lost rent', title: 'Income', total: 'Total income', heads: 'Costs', spent: 'Total costs', end: 'Net cash flow', iconOf: n => headOf(n)?.icon || 'tag', hue: n => headOf(n).hue, redraw: flow,
       pickInc: () => pick({ k: 'inc' }), pick: n => { const p = n.path.split('\u0001').slice(1); pick(n.col < 2 ? { k: 'inc', prop: p[0], cat: p[1] } : p[0] === 'Lost rent' ? { k: 'lost', prop: p[1] } : { k: headOf(p[0]).k, cat: p[1], prop: p[2] }); },
       pickCut: p => pick({ k: 'lost', prop: p }) });
