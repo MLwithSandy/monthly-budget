@@ -2,7 +2,7 @@
 #estate{container-type:inline-size}
 #estate h2{font-weight:600}#re-edit>.row{margin-bottom:0}#re-msg p{margin-bottom:16px}
 #re-props{display:flex;flex-wrap:wrap;gap:8px;margin:16px max(3vw,16px)}#re-props button{padding:6px 12px;font-size:15px;border-color:transparent;background:var(--bg)}#re-props button[aria-pressed=true]{border-color:var(--act);background:var(--bg)}#re-props .i{width:18px;height:18px}
-#re-key span{white-space:nowrap}#re-key .kn{height:3px;width:16px;border-radius:2px;background:var(--ink);vertical-align:4px}.src .re-head .step select{width:auto}.re-head .step button{flex:none}.re-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}.re-head h2{margin:0}.re-head .step{margin-left:auto;gap:4px}.re-head .step button{width:44px}
+#re-key span{white-space:nowrap}#re-key .kn{height:3px;width:16px;border-radius:2px;background:var(--ink);vertical-align:4px}.src .re-head .step select{width:auto}.re-head .step button{flex:none}.re-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}.re-head h2{margin:0}.re-head .step button{width:44px}
 #re-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:3px}#re-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-bottom:8px}
 #re-cbox{display:flex}#re-cbox>div{flex:1}#re-axis,#re-chart{flex:none}#re-cbox .ax{font-size:12px;fill:var(--soft)}#re-chart .ax.b{fill:var(--ink)}#re-chart .zero{stroke:var(--soft)}
 #re-chart .mo{cursor:pointer;outline:none}#re-chart .mo .hit{fill:transparent}#re-chart .mo:hover .hit{fill:var(--plane)}#re-chart .mo.on .hit{fill:var(--plane);stroke:var(--act);stroke-width:1.5}#re-chart .mo:focus-visible .hit{stroke:var(--c0);stroke-width:3}#re-chart .later .bars{opacity:.45}
@@ -17,4 +17,4 @@
  .re-t,.re-t tbody{display:block}.re-t thead{display:none}.re-t tr{display:flex;flex-wrap:wrap;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}.re-t .sum{border-bottom:0}.re-t td{border:0;padding:0;font-size:14px}
  .re-t td:first-child{flex:1 0 60%;font-size:16px;font-weight:500}.re-t td.net{order:1;font-size:16px;margin-left:auto}.re-t td.a:not(.net){order:2;color:var(--soft)}.re-t td.a:not(.net)::before{content:attr(data-l) " "}.re-t tr::after{content:"";order:1;flex-basis:100%}.re-t .z{display:none}.re-t tr{align-items:center}.re-t .sum td.a:not(.net){font-weight:400}.lnk{min-height:36px}}
 @container (max-width:600px){
- #estate #re-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#re-props{margin:12px}.re-head .step{margin:0;width:100%}.re-head .step select{flex:1;padding-inline:8px 2px}.re-head .step button{width:38px}}
+ #estate #re-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#re-props{margin:12px}.re-head .when{margin:0;width:100%}.re-head .when>*{width:100%}.re-head .per button{flex:1}.re-head .step select{flex:1;padding-inline:8px 2px}.re-head .step button{width:38px}}

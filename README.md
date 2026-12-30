@@ -4,6 +4,8 @@ Monthly Budget Dashboard: totals, a month-by-month strip and a Sankey diagram of
 
 **Only sample data belongs in this repository.** A published GitHub Pages site is public. Your real budget stays in your Google Sheet, and only people you share the sheet with can open it.
 
+Both pages can be viewed **Monthly**, **Quarterly** or **Annual**. A quarter or year always covers its whole calendar period, so an item without a month counts 3 times in a quarter and 12 times in a year.
+
 ## Turn on GitHub Pages
 
 1. GitHub Free only publishes public repositories. If this one is private: Settings > General > Danger Zone > Change visibility.
@@ -43,7 +45,7 @@ The Real Estate Cash Flow page keeps its items in a tab named `Real Estate` in t
 
 These items are not added to the budget.
 
-Settings such as included incomes, levels, appearance, currency and amounts or % are saved in a tab named `Preferences`, which the page adds the first time one is changed. It holds one set, shared by everyone who uses the sheet.
+Settings such as included incomes, levels, appearance, currency, amounts or % and the monthly, quarterly or annual view are saved in a tab named `Preferences`, which the page adds the first time one is changed. It holds one set, shared by everyone who uses the sheet.
 
 Before saving, the page checks that the row has not changed in the sheet since it was read.
 

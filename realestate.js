@@ -1,10 +1,10 @@
 /**
- * The Real Estate Cash Flow page: rent and costs of each property, month by month.
+ * The Real Estate Cash Flow page: rent and costs of each property, by month, quarter or year.
  * index.html passes in the helpers it shares with this page. Rows come from the sheet's Real Estate tab through sheets.js.
  * One row is one item that repeats from one month until another, so a mortgage or a rent is entered once.
  */
 window.RealEstate = D => {
-  const { $, ic, chip, el, txt, money, val, pct, month, monthName, addM, amount, store, say, ink } = D;
+  const { $, ic, chip, el, txt, money, val, pct, month, monthName, addM, amount, store, say, ink, per, perOf, perMonths, perList, perName } = D;
   const COL = { prop: 0, type: 1, cat: 2, amt: 3, rep: 4, from: 5, until: 6, note: 7 };
   // key, name of the type in the sheet, heading, icon, colour, how the type may be written in the sheet, usual categories
   const TYPES = [
@@ -41,7 +41,7 @@ window.RealEstate = D => {
   ];
 
   let rows = [], bad = [], mem = [], state = 'stale', why = '', turn = 0;
-  let months = [], at = '', whole = false, prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null;
+  let months = [], at = '', prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null;
   // sel is what was picked in the diagram or the totals: {k, cat, prop}
   const view = { w: 0, focus: [], folded: new Set() };
 
@@ -81,8 +81,7 @@ window.RealEstate = D => {
     return l;
   }
   const year = () => at.slice(0, 4), yearMonths = () => Array.from({ length: 12 }, (_, i) => `${year()}-${String(i + 1).padStart(2, '0')}`);
-  const period = () => whole ? yearMonths() : [at];
-  const periodName = () => whole ? year() : monthName(at);
+  const period = () => perMonths(at), periodName = () => perName(at);
 
   function total(ms, p = prop) {
     const t = { inc: 0, lost: 0, run: 0, tax: 0, mor: 0, imp: 0 };
@@ -118,19 +117,18 @@ window.RealEstate = D => {
     const all = props(), pick = p => () => { prop = p; sel = null; view.focus = []; closeForm(); draw(); $('re-props').querySelector('[aria-pressed=true]')?.focus(); };
     $('re-props').hidden = all.length < 2;
     $('re-props').replaceChildren(btn('All properties', 'building-2', pick(''), { 'aria-pressed': !prop }), ...all.map(p => btn(p, '', pick(p), { 'aria-pressed': p === prop })));
-    $('re-month').replaceChildren(new Option('All of ' + year(), '', false, whole), ...months.map(m => new Option(monthName(m), m, false, !whole && m === at)));
-    const i = months.indexOf(at); $('re-first').disabled = $('re-prev').disabled = i <= 0; $('re-last').disabled = $('re-next').disabled = i >= months.length - 1;
+    $('re-h').textContent = 'Cash flow by ' + per(); D.stepper('re-', months, at, go);
   }
 
   const step = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(x => x * p).find(x => x >= v); };
   const compact = v => (v < 0 ? '-' : '') + $('cur').value + Math.abs(v).toLocaleString('en', { notation: 'compact', maximumFractionDigits: 1 });
-  // all months in one row that scrolls sideways; the scale beside it stays in place
+  // all months, quarters or years in one row that scrolls sideways; the scale beside it stays in place
   function chart() {
     const svg = $('re-chart'), axis = $('re-axis'), full = $('re-cbox').clientWidth; if (!full) return;
-    const ms = months, T = ms.map(m => total([m])), now = today(), slim = full < 560, H = slim ? 240 : 290, A = slim ? 44 : 56, room = full - A;
+    const ms = perList(months), T = ms.map(m => total(perMonths(m))), now = today(), here = perOf(at), slim = full < 560, H = slim ? 240 : 290, A = slim ? 44 : 56, room = full - A;
     const hi = Math.max(0, ...T.map(t => Math.max(t.inc, t.net))), lo = Math.min(0, ...T.map(t => Math.min(-t.out, t.inc, t.net)));
     const s = step(Math.max(1, hi - lo) / 5), top = Math.max(s, Math.ceil(hi / s) * s), low = Math.floor(lo / s) * s;
-    const PT = 10, PB = 26, Y = v => PT + (top - v) / (top - low) * (H - PT - PB), band = Math.max(slim ? 64 : 76, room / ms.length), W = band * ms.length, bw = 24;
+    const PT = 10, PB = 26, Y = v => PT + (top - v) / (top - low) * (H - PT - PB), band = Math.max(slim ? 64 : 76, room / ms.length), W = band * ms.length, bw = per() === 'month' ? 24 : Math.min(56, Math.round(band * .4));
     svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren(); axis.setAttribute('width', A); axis.setAttribute('height', H); axis.replaceChildren();
     for (let i = Math.round(low / s); i <= Math.round(top / s); i++) { svg.append(el('line', { class: i ? 'rule' : 'zero', x1: 0, x2: W, y1: Y(i * s), y2: Y(i * s) })); axis.append(el('text', { class: 'ax', x: A - 8, y: Y(i * s) + 4, 'text-anchor': 'end' }, compact(cents(i * s)))); }
     const X = i => band * i + band / 2, line = el('g');
@@ -138,36 +136,36 @@ window.RealEstate = D => {
     const bar = (x, y0, y1, fill, round) => { const a = Math.min(y0, y1), b = Math.max(y0, y1), r = Math.min(round ? 4 : 0, b - a, bw / 2), up = y1 < y0;
       return el('path', { fill, d: up ? `M${x},${b}V${a + r}Q${x},${a} ${x + r},${a}H${x + bw - r}Q${x + bw},${a} ${x + bw},${a + r}V${b}Z` : `M${x},${a}V${b - r}Q${x},${b} ${x + r},${b}H${x + bw - r}Q${x + bw},${b} ${x + bw},${b - r}V${a}Z` }); };
     ms.forEach((m, i) => {
-      const t = T[i], x = X(i) - bw / 2, on = whole ? m.startsWith(year()) : m === at, g = el('g', { class: 'mo' + (m > now ? ' later' : '') + (on ? ' on' : ''), tabindex: 0, role: 'button', 'data-m': m, 'aria-label': `${monthName(m)}: income ${money(t.inc)}, costs ${money(t.out)}, net cash flow ${money(t.net)}` });
-      if (m === at) g.setAttribute('aria-current', 'true');
+      const t = T[i], x = X(i) - bw / 2, on = m === here, late = m > now, g = el('g', { class: 'mo' + (late ? ' later' : '') + (on ? ' on' : ''), tabindex: 0, role: 'button', 'data-m': m, 'aria-label': `${perName(m)}: income ${money(t.inc)}, costs ${money(t.out)}, net cash flow ${money(t.net)}` });
+      if (on) g.setAttribute('aria-current', 'true');
       g.append(el('rect', { class: 'hit', x: band * i + 1, y: 2, width: band - 2, height: H - 4, rx: 8 }));
       const bars = el('g', { class: 'bars' });
       if (t.inc) bars.append(bar(x, Y(0), Y(t.inc), 'var(--k-inc)', true));
       const parts = COSTS.filter(c => t[c.k] > 0); let sum = 0;
       parts.forEach((c, j) => { const a = Y(-sum) + (j ? 2 : 1), b = Y(-(sum += t[c.k])); if (b - a > .4) bars.append(bar(x, a, b, c.hue, j === parts.length - 1)); });
-      g.append(bars, el('text', { class: 'ax' + (on ? ' b' : ''), x: X(i), y: H - 9, 'text-anchor': 'middle' }, `${short(m)} ${m.slice(0, 4)}`));
+      g.append(bars, el('text', { class: 'ax' + (on ? ' b' : ''), x: X(i), y: H - 9, 'text-anchor': 'middle' }, perName(m, true)));
       const tip = ev => {
-        TIP.replaceChildren(h('b', {}, `${money(t.net)} net`), h('span', {}, monthName(m) + (m > now ? ', expected' : '')), ...[kindOf('inc'), ...COSTS].filter(c => t[c.k]).map(c => h('span', { class: 'tl' }, h('i', { style: `background:${c.hue}` }), c.head, h('em', {}, money(c.k === 'inc' ? t.inc : -t[c.k])))));
+        TIP.replaceChildren(h('b', {}, `${money(t.net)} net`), h('span', {}, perName(m) + (late ? ', expected' : perMonths(m).at(-1) > now ? ', partly expected' : '')), ...[kindOf('inc'), ...COSTS].filter(c => t[c.k]).map(c => h('span', { class: 'tl' }, h('i', { style: `background:${c.hue}` }), c.head, h('em', {}, money(c.k === 'inc' ? t.inc : -t[c.k])))));
         TIP.style.display = 'block'; const r = g.getBoundingClientRect(), px = ev.clientX ?? r.left, py = ev.clientY ?? r.top + 20;
         TIP.style.left = Math.max(8, Math.min(px + 14, innerWidth - TIP.offsetWidth - 8)) + 'px'; TIP.style.top = (py + TIP.offsetHeight + 24 > innerHeight ? Math.max(8, py - TIP.offsetHeight - 12) : py + 16) + 'px'; };
-      const go = () => { whole = !whole && m === at; at = m; hide(); closeForm(); draw(); svg.querySelector(`[data-m="${m}"]`)?.focus({ preventScroll: true }); };
+      const choose = () => { hide(); go(on ? at : months.find(x => perOf(x) === m)); svg.querySelector(`[data-m="${m}"]`)?.focus({ preventScroll: true }); };
       g.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') tip(e); }); g.addEventListener('pointerleave', hide); g.addEventListener('focus', () => { if (g.matches(':focus-visible')) tip({}); }); g.addEventListener('blur', hide);
-      g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      g.addEventListener('click', choose); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
       svg.append(g);
     });
     line.append(el('path', { class: 'net', d: T.map((t, i) => `${i ? 'L' : 'M'}${X(i)},${Y(t.net)}`).join('') }), ...T.map((t, i) => el('circle', { class: 'dot', cx: X(i), cy: Y(t.net), r: slim ? 4 : 5 })));
-    svg.append(line); roll.place(at);
-    $('re-again').textContent = whole ? `Showing all of ${year()}. Select a month to see only that month.` : `Select a month to see its details, or select it again for all of ${year()}.`;
-    $('re-later').hidden = ms.at(-1) <= now;
+    svg.append(line); roll.place(per() + here);
+    $('re-again').textContent = `Select a ${per()} to see its details.`;
+    $('re-later').textContent = `Paler ${per()}s are still to come.`; $('re-later').hidden = ms.at(-1) <= now;
     $('re-key').replaceChildren(...[kindOf('inc'), ...COSTS].filter(c => T.some(t => t[c.k])).map(c => h('span', {}, h('i', { style: `background:${c.hue}` }), c.head)), h('span', {}, h('i', { class: 'kn' }), 'Net cash flow'));
   }
 
   function tiles() {
-    const t = total(period()), base = t.inc, of = v => !v ? 'None ' + (whole ? 'in ' + year() : 'this month') : !base ? 'No income' : D.asPct() ? money(v) : pct(v, base) + ' of income';
+    const t = total(period()), base = t.inc, of = v => !v ? 'None ' + (per() === 'month' ? 'this month' : 'in ' + periodName()) : !base ? 'No income' : D.asPct() ? money(v) : pct(v, base) + ' of income';
     const tile = (k, icon, hue, label, v, note, cls) => {
       const b = h('button', { type: 'button', class: cls, 'data-k': k, onclick: () => { pick(k === 'net' ? null : { k }); } }, chip(icon, hue), h('span', {}, label), h('b', {}, val(v, base)), h('small', {}, note));
       if (k !== 'net') b.style.setProperty('--t', ink(hue)); return b; };
-    const inc = kindOf('inc'), y = whole ? 0 : total(yearMonths()).net, note = (D.asPct() ? money(t.net) + ', ' : '') + (whole ? `${money(cents(t.net / 12))} a month on average` : `${money(y)} in all of ${year()}`);
+    const inc = kindOf('inc'), all = per() === 'year', y = all ? 0 : total(yearMonths()).net, note = (D.asPct() ? money(t.net) + ', ' : '') + (all ? `${money(cents(t.net / 12))} a month on average` : `${money(y)} in all of ${year()}`);
     $('re-tiles').replaceChildren(tile('inc', inc.icon, inc.hue, 'Income', t.inc, t.lost ? `After ${money(t.lost)} lost rent` : D.asPct() ? money(t.inc) : prop || (n => `${n} ${n === 1 ? 'property' : 'properties'}`)(props().length)),
       ...COSTS.map(c => tile(c.k, c.icon, c.hue, c.head, t[c.k], of(t[c.k]))),
       tile('net', t.net < 0 ? 'triangle-alert' : 'wallet', t.net < 0 ? 'var(--bad)' : 'var(--act)', 'Net cash flow', t.net, note, t.net < 0 ? 'short' : 'left'));
@@ -222,7 +220,7 @@ window.RealEstate = D => {
   function list() {
     const ms = period(), some = rows.length + bad.length > 0, name = sel && (sel.cat || kindOf(sel.k).head);
     const mine = r => (!prop || r.prop === prop) && (!sel || ((r.k === sel.k || (sel.k === 'inc' && !sel.cat && r.k === 'lost')) && (!sel.cat || r.cat === sel.cat) && (!sel.prop || r.prop === sel.prop)));
-    const now = rows.filter(r => mine(r) && ms.some(m => hits(r, m))), use = every ? rows.filter(mine) : now, wrong = prop || sel ? [] : bad, shown = sel ? selOpen : open;
+    const count = r => ms.filter(m => hits(r, m)).length, now = rows.filter(r => mine(r) && count(r)), use = every ? rows.filter(mine) : now, wrong = prop || sel ? [] : bad, shown = sel ? selOpen : open;
     $('re-etx').textContent = (sel ? [sel.prop || prop, sel.cat ? kindOf(sel.k).head : '', name].filter(Boolean).join(' › ') : 'All items' + (prop ? ` for ${prop}` : '')) + (every ? ' in every month' : ` in ${periodName()}`) + ` (${use.length})` + (wrong.length ? `, ${wrong.length} to check` : '');
     $('re-ex').setAttribute('aria-expanded', shown); $('re-eb').hidden = !shown || !some; $('re-et').hidden = !some;
     txt('re-add', sel ? `Add an item under ${name}` : 'Add an item');
@@ -230,7 +228,7 @@ window.RealEstate = D => {
     $('re-alltypes').hidden = !sel; $('re-ren').hidden = !prop || !!sel; if (prop) $('re-rn').value = prop;
     const tr = (x, o) => D.itemRow({ tags: [], ...o, edit: () => form(x), del: () => commit([{ row: x.row, was: x.v, now: null }], 'Deleted.'), sure: EVERY[x.v[COL.rep]] ? 'Delete in all months?' : undefined });
     $('re-items').replaceChildren(...wrong.map(({ x, why }) => tr(x, { label: [x.v[COL.prop], x.v[COL.cat]].filter(Boolean).join(' › ') || 'Row ' + x.row, mon: [x.v[COL.from], x.v[COL.until]].filter(Boolean).join(' to '), amt: String(x.v[COL.amt]), why: 'Not counted: ' + why })),
-      ...use.map(r => { const t = kindOf(r.k); return tr(r.x, { label: [prop ? '' : r.prop, t.name, r.cat].filter((n, i, l) => n && n !== l[i - 1]).join(' › '), mon: when(r), amt: money(r.k === 'inc' ? r.a : -r.a), icon: t.icon, hue: t.hue, tags: [[r.step ? 'repeat' : 'calendar-days', r.rep], ...(r.note ? [['tag', r.note]] : [])] }); }));
+      ...use.map(r => { const t = kindOf(r.k); return tr(r.x, { label: [prop ? '' : r.prop, t.name, r.cat].filter((n, i, l) => n && n !== l[i - 1]).join(' › '), mon: when(r), amt: money(r.k === 'inc' ? r.a : -r.a), sum: count(r) > 1 ? `${money(cents((r.k === 'inc' ? r.a : -r.a) * count(r)))} in ${periodName()}` : '', icon: t.icon, hue: t.hue, tags: [[r.step ? 'repeat' : 'calendar-days', r.rep], ...(r.note ? [['tag', r.note]] : [])] }); }));
     $('re-none').hidden = use.length + wrong.length > 0;
   }
 
@@ -291,7 +289,7 @@ window.RealEstate = D => {
   }
   /** Reads the tab when the page is opened for the first time, or again when asked. */
   async function load(again) {
-    if (!D.link()) { if (state === 'stale') take({ rows: mem }); return; }
+    if (!D.link()) { if (state === 'stale') take({ rows: mem }); else draw(); return; }
     if (state === 'loading' || (!again && state !== 'stale')) return draw();
     const id = ++turn, had = state === 'ready'; if (!had) { state = 'loading'; draw(); }
     try { const d = await D.call('getEstate', D.link()); if (id === turn) take(d); }
@@ -304,13 +302,11 @@ window.RealEstate = D => {
   }
   /** A different sheet, file or sample was opened. */
   function reset(sample) {
-    turn++; rows = []; bad = []; at = ''; whole = false; roll.reset(); prop = ''; sel = null; view.focus = []; every = false; state = 'stale'; closeForm();
+    turn++; rows = []; bad = []; at = ''; roll.reset(); prop = ''; sel = null; view.focus = []; every = false; state = 'stale'; closeForm();
     mem = sample ? SAMPLE.map((v, i) => ({ row: i + 2, v: [...v] })) : [];
   }
 
-  const go = (m, all = false) => { if (!m) return; at = m; whole = all; closeForm(); draw(); }, move = n => go(months[months.indexOf(at) + n]);
-  $('re-month').onchange = () => { const m = $('re-month').value; go(m || at, !m); };
-  $('re-first').onclick = () => go(months[0]); $('re-last').onclick = () => go(months.at(-1)); $('re-prev').onclick = () => move(-1); $('re-next').onclick = () => move(1);
+  const go = m => { if (!m) return; at = m; closeForm(); draw(); };
   $('re-ex').onclick = () => { if (sel) selOpen = !selOpen; else { open = !open; store('re-items', open ? 'open' : null); } list(); };
   $('re-every').onclick = () => { every = !every; if (sel) selOpen = true; else open = true; list(); };
   $('re-alltypes').onclick = () => { sel = null; open = true; closeForm(); list(); };

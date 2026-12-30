@@ -172,7 +172,7 @@ window.BudgetSheets = (() => {
   }
 
   // One set for the sheet, shared by everyone who opens it: a row for each preference
-  const PREFS = ['Include income from', 'Levels shown', 'Appearance', 'Currency', 'Values shown as'];
+  const PREFS = ['Include income from', 'Levels shown', 'Appearance', 'Currency', 'Values shown as', 'View by'];
   const PREF_HEAD = ['Preference', 'Value'];
 
   async function prefsTab(id) {
