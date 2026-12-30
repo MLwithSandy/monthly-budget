@@ -41,10 +41,11 @@ window.RealEstate = D => {
   ];
 
   let rows = [], bad = [], mem = [], state = 'stale', why = '', turn = 0;
-  let at = '', whole = false, prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null, width = 0;
+  let months = [], at = '', whole = false, prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null;
   // sel is what was picked in the diagram or the totals: {k, cat, prop}
   const view = { w: 0, focus: [], folded: new Set() };
 
+  const roll = D.scroller($('re-strip'), $('re-slide'));
   const h = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) if (k === 'class') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k]); e.append(...kids.filter(x => x != null)); return e; };
   const btn = (label, icon, onclick, a = {}) => h('button', { type: 'button', onclick, ...a }, icon ? ic(icon) : null, label);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
@@ -69,14 +70,15 @@ window.RealEstate = D => {
       else rows.push({ x, prop: v[COL.prop], k: t.k, cat: v[COL.cat] || t.name, a, rep, step: EVERY[rep], from, until: rep === 'Once' ? '' : until, note: v[COL.note] });
     }
     if (prop && !rows.some(r => r.prop === prop)) prop = '';
-    if (!years().includes(+year())) at = today();
+    months = monthsShown();
+    if (!months.includes(at)) at = today();
   }
   const props = () => [...new Set(rows.map(r => r.prop))];
-  // years with data, this year and the next; a mistyped year must not build hundreds of them
-  function years() {
-    const now = +today().slice(0, 4), at = rows.flatMap(r => [r.from, r.until]).filter(Boolean).map(m => +m.slice(0, 4)).filter(y => y > now - 60 && y < now + 60);
-    const a = Math.min(now, ...at), b = Math.max(now + 1, ...at);
-    return Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  // from the first month with an item to a year from now, or later if an item starts or ends later; a mistyped year must not build hundreds of months
+  function monthsShown() {
+    const now = today(), used = rows.flatMap(r => [r.from, r.until]).filter(m => m && m >= addM(now, -120) && m <= addM(now, 60)).sort(), end = [addM(now, 12), used.at(-1) || ''].sort()[1], l = [];
+    for (let m = [now, used[0] || now].sort()[0]; m <= end; m = addM(m, 1)) l.push(m);
+    return l;
   }
   const year = () => at.slice(0, 4), yearMonths = () => Array.from({ length: 12 }, (_, i) => `${year()}-${String(i + 1).padStart(2, '0')}`);
   const period = () => whole ? yearMonths() : [at];
@@ -116,45 +118,46 @@ window.RealEstate = D => {
     const all = props(), pick = p => () => { prop = p; sel = null; view.focus = []; closeForm(); draw(); $('re-props').querySelector('[aria-pressed=true]')?.focus(); };
     $('re-props').hidden = all.length < 2;
     $('re-props').replaceChildren(btn('All properties', 'building-2', pick(''), { 'aria-pressed': !prop }), ...all.map(p => btn(p, '', pick(p), { 'aria-pressed': p === prop })));
-    const ys = years(), y = +year();
-    $('re-year').replaceChildren(...ys.map(n => new Option(n, n, false, n === y)));
-    $('re-month').replaceChildren(new Option('Whole year', '', false, whole), ...yearMonths().map(m => new Option(new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString(undefined, { month: 'long' }), m, false, !whole && m === at)));
-    $('re-prev').disabled = y <= ys[0]; $('re-next').disabled = y >= ys.at(-1);
+    $('re-month').replaceChildren(new Option('All of ' + year(), '', false, whole), ...months.map(m => new Option(monthName(m), m, false, !whole && m === at)));
+    const i = months.indexOf(at); $('re-first').disabled = $('re-prev').disabled = i <= 0; $('re-last').disabled = $('re-next').disabled = i >= months.length - 1;
   }
 
   const step = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(x => x * p).find(x => x >= v); };
   const compact = v => (v < 0 ? '-' : '') + $('cur').value + Math.abs(v).toLocaleString('en', { notation: 'compact', maximumFractionDigits: 1 });
+  // all months in one row that scrolls sideways; the scale beside it stays in place
   function chart() {
-    const svg = $('re-chart'), W = width = $('re-cbox').clientWidth; if (!W) return;
-    const ms = yearMonths(), T = ms.map(m => total([m])), now = today(), slim = W < 560, H = slim ? 240 : 290;
+    const svg = $('re-chart'), axis = $('re-axis'), full = $('re-cbox').clientWidth; if (!full) return;
+    const ms = months, T = ms.map(m => total([m])), now = today(), slim = full < 560, H = slim ? 240 : 290, A = slim ? 44 : 56, room = full - A;
     const hi = Math.max(0, ...T.map(t => Math.max(t.inc, t.net))), lo = Math.min(0, ...T.map(t => Math.min(-t.out, t.inc, t.net)));
     const s = step(Math.max(1, hi - lo) / 5), top = Math.max(s, Math.ceil(hi / s) * s), low = Math.floor(lo / s) * s;
-    const L = slim ? 44 : 60, PT = 10, PB = 26, Y = v => PT + (top - v) / (top - low) * (H - PT - PB), band = (W - L) / 12, bw = Math.min(24, Math.round(band * .5));
-    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
-    for (let i = Math.round(low / s); i <= Math.round(top / s); i++) svg.append(el('line', { class: i ? 'rule' : 'zero', x1: L, x2: W, y1: Y(i * s), y2: Y(i * s) }), el('text', { class: 'ax', x: L - 8, y: Y(i * s) + 4, 'text-anchor': 'end' }, compact(cents(i * s))));
-    const X = i => L + band * i + band / 2, line = el('g');
+    const PT = 10, PB = 26, Y = v => PT + (top - v) / (top - low) * (H - PT - PB), band = Math.max(slim ? 64 : 76, room / ms.length), W = band * ms.length, bw = 24;
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren(); axis.setAttribute('width', A); axis.setAttribute('height', H); axis.replaceChildren();
+    for (let i = Math.round(low / s); i <= Math.round(top / s); i++) { svg.append(el('line', { class: i ? 'rule' : 'zero', x1: 0, x2: W, y1: Y(i * s), y2: Y(i * s) })); axis.append(el('text', { class: 'ax', x: A - 8, y: Y(i * s) + 4, 'text-anchor': 'end' }, compact(cents(i * s)))); }
+    const X = i => band * i + band / 2, line = el('g');
     // the end away from zero is rounded, the end on zero is square
     const bar = (x, y0, y1, fill, round) => { const a = Math.min(y0, y1), b = Math.max(y0, y1), r = Math.min(round ? 4 : 0, b - a, bw / 2), up = y1 < y0;
       return el('path', { fill, d: up ? `M${x},${b}V${a + r}Q${x},${a} ${x + r},${a}H${x + bw - r}Q${x + bw},${a} ${x + bw},${a + r}V${b}Z` : `M${x},${a}V${b - r}Q${x},${b} ${x + r},${b}H${x + bw - r}Q${x + bw},${b} ${x + bw},${b - r}V${a}Z` }); };
     ms.forEach((m, i) => {
-      const t = T[i], x = X(i) - bw / 2, on = !whole && m === at, g = el('g', { class: 'mo' + (m > now ? ' later' : ''), tabindex: 0, role: 'button', 'aria-pressed': on, 'data-m': m, 'aria-label': `${monthName(m)}: income ${money(t.inc)}, costs ${money(t.out)}, net cash flow ${money(t.net)}` });
-      g.append(el('rect', { class: 'hit', x: L + band * i + 1, y: 2, width: band - 2, height: H - 4, rx: 8 }));
+      const t = T[i], x = X(i) - bw / 2, on = whole ? m.startsWith(year()) : m === at, g = el('g', { class: 'mo' + (m > now ? ' later' : '') + (on ? ' on' : ''), tabindex: 0, role: 'button', 'data-m': m, 'aria-label': `${monthName(m)}: income ${money(t.inc)}, costs ${money(t.out)}, net cash flow ${money(t.net)}` });
+      if (m === at) g.setAttribute('aria-current', 'true');
+      g.append(el('rect', { class: 'hit', x: band * i + 1, y: 2, width: band - 2, height: H - 4, rx: 8 }));
       const bars = el('g', { class: 'bars' });
       if (t.inc) bars.append(bar(x, Y(0), Y(t.inc), 'var(--k-inc)', true));
       const parts = COSTS.filter(c => t[c.k] > 0); let sum = 0;
       parts.forEach((c, j) => { const a = Y(-sum) + (j ? 2 : 1), b = Y(-(sum += t[c.k])); if (b - a > .4) bars.append(bar(x, a, b, c.hue, j === parts.length - 1)); });
-      g.append(bars, el('text', { class: 'ax' + (on ? ' b' : ''), x: X(i), y: H - 9, 'text-anchor': 'middle' }, slim ? short(m).slice(0, 1) : short(m)));
+      g.append(bars, el('text', { class: 'ax' + (on ? ' b' : ''), x: X(i), y: H - 9, 'text-anchor': 'middle' }, `${short(m)} ${m.slice(0, 4)}`));
       const tip = ev => {
         TIP.replaceChildren(h('b', {}, `${money(t.net)} net`), h('span', {}, monthName(m) + (m > now ? ', expected' : '')), ...[kindOf('inc'), ...COSTS].filter(c => t[c.k]).map(c => h('span', { class: 'tl' }, h('i', { style: `background:${c.hue}` }), c.head, h('em', {}, money(c.k === 'inc' ? t.inc : -t[c.k])))));
         TIP.style.display = 'block'; const r = g.getBoundingClientRect(), px = ev.clientX ?? r.left, py = ev.clientY ?? r.top + 20;
         TIP.style.left = Math.max(8, Math.min(px + 14, innerWidth - TIP.offsetWidth - 8)) + 'px'; TIP.style.top = (py + TIP.offsetHeight + 24 > innerHeight ? Math.max(8, py - TIP.offsetHeight - 12) : py + 16) + 'px'; };
-      const go = () => { if (on) whole = true; else { at = m; whole = false; } hide(); closeForm(); draw(); svg.querySelector(`[data-m="${m}"]`)?.focus({ preventScroll: true }); };
+      const go = () => { whole = !whole && m === at; at = m; hide(); closeForm(); draw(); svg.querySelector(`[data-m="${m}"]`)?.focus({ preventScroll: true }); };
       g.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') tip(e); }); g.addEventListener('pointerleave', hide); g.addEventListener('focus', () => { if (g.matches(':focus-visible')) tip({}); }); g.addEventListener('blur', hide);
       g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       svg.append(g);
     });
     line.append(el('path', { class: 'net', d: T.map((t, i) => `${i ? 'L' : 'M'}${X(i)},${Y(t.net)}`).join('') }), ...T.map((t, i) => el('circle', { class: 'dot', cx: X(i), cy: Y(t.net), r: slim ? 4 : 5 })));
-    svg.append(line);
+    svg.append(line); roll.place(at);
+    $('re-again').textContent = whole ? `Showing all of ${year()}. Select a month to see only that month.` : `Select a month to see its details, or select it again for all of ${year()}.`;
     $('re-later').hidden = ms.at(-1) <= now;
     $('re-key').replaceChildren(...[kindOf('inc'), ...COSTS].filter(c => T.some(t => t[c.k])).map(c => h('span', {}, h('i', { style: `background:${c.hue}` }), c.head)), h('span', {}, h('i', { class: 'kn' }), 'Net cash flow'));
   }
@@ -301,13 +304,13 @@ window.RealEstate = D => {
   }
   /** A different sheet, file or sample was opened. */
   function reset(sample) {
-    turn++; rows = []; bad = []; at = ''; whole = false; prop = ''; sel = null; view.focus = []; every = false; state = 'stale'; closeForm();
+    turn++; rows = []; bad = []; at = ''; whole = false; roll.reset(); prop = ''; sel = null; view.focus = []; every = false; state = 'stale'; closeForm();
     mem = sample ? SAMPLE.map((v, i) => ({ row: i + 2, v: [...v] })) : [];
   }
 
-  const go = (m, all = whole) => { at = m; whole = all; closeForm(); draw(); };
-  $('re-year').onchange = () => go($('re-year').value + at.slice(4)); $('re-prev').onclick = () => go(addM(at, -12)); $('re-next').onclick = () => go(addM(at, 12));
+  const go = (m, all = false) => { if (!m) return; at = m; whole = all; closeForm(); draw(); }, move = n => go(months[months.indexOf(at) + n]);
   $('re-month').onchange = () => { const m = $('re-month').value; go(m || at, !m); };
+  $('re-first').onclick = () => go(months[0]); $('re-last').onclick = () => go(months.at(-1)); $('re-prev').onclick = () => move(-1); $('re-next').onclick = () => move(1);
   $('re-ex').onclick = () => { if (sel) selOpen = !selOpen; else { open = !open; store('re-items', open ? 'open' : null); } list(); };
   $('re-every').onclick = () => { every = !every; if (sel) selOpen = true; else open = true; list(); };
   $('re-alltypes').onclick = () => { sel = null; open = true; closeForm(); list(); };
