@@ -43,7 +43,7 @@ window.RealEstate = D => {
   let rows = [], bad = [], mem = [], state = 'stale', why = '', turn = 0;
   let months = [], at = '', prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null;
   // sel is what was picked in the diagram or the totals: {k, cat, prop}
-  const view = { w: 0, focus: [], folded: new Set() };
+  const view = { w: 0, open: new Set(), zoom: [] };
 
   const roll = D.scroller($('re-strip'), $('re-slide'));
   const h = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) if (k === 'class') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k]); e.append(...kids.filter(x => x != null)); return e; };
@@ -114,7 +114,7 @@ window.RealEstate = D => {
   }
 
   function filters() {
-    const all = props(), pick = p => () => { prop = p; sel = null; view.focus = []; closeForm(); draw(); $('re-props').querySelector('[aria-pressed=true]')?.focus(); };
+    const all = props(), pick = p => () => { prop = p; sel = null; closeForm(); draw(); $('re-props').querySelector('[aria-pressed=true]')?.focus(); };
     $('re-props').hidden = all.length < 2;
     $('re-props').replaceChildren(btn('All properties', 'building-2', pick(''), { 'aria-pressed': !prop }), ...all.map(p => btn(p, '', pick(p), { 'aria-pressed': p === prop })));
     $('re-h').textContent = 'Cash flow by ' + per(); D.stepper('re-', months, at, go);
@@ -192,11 +192,12 @@ window.RealEstate = D => {
     use.sort((a, b) => place(a) - place(b));
     const headOf = n => TYPES.find(t => t.head === n), name = prop || (one ? props()[0] : 'All properties');
     $('re-wh').textContent = 'Where the money goes in ' + periodName();
-    $('re-box').hidden = $('re-flows').hidden = !use.length; $('re-look').hidden = true;
+    $('re-box').hidden = $('re-flows').hidden = !use.length;
+    if (!use.length) $('re-look').hidden = true;
     $('re-hint').textContent = use.length ? 'Select any part of the diagram to edit what is in it.' : 'No income or costs in ' + periodName() + '.';
-    if (use.length) D.sankey({ view, svg: $('re-svg'), box: $('re-box'), look: $('re-look'), table: $('re-tb'), use, lim: one ? 2 : 3, name, short: one ? name : 'Properties', all: 'All cash flow', whole: 'cash flow', left: 'Left over',
-      cut: 'Lost rent', gross: ' (full rent)', after: 'after lost rent', balance: ['Net cash flow', 'Net'], icons: ['banknote', 'house', 'building-2'], iconOf: n => headOf(n)?.icon || 'tag', hue: n => headOf(n).hue, redraw: flow,
-      pick: n => { const p = n.path.split('\u0001').slice(1); pick(n.col < 2 ? { k: 'inc', prop: p[0], cat: p[1] } : p[0] === 'Lost rent' ? { k: 'lost', prop: p[1] } : { k: headOf(p[0]).k, cat: p[1], prop: p[2] }); },
+    if (use.length) D.diagram({ view, box: $('re-box'), look: $('re-look'), table: $('re-tb'), use, lim: one ? 2 : 3, name, left: 'Left over',
+      cut: 'Lost rent', after: 'after lost rent', title: 'Income', total: 'Total income', heads: 'Costs', spent: 'Total costs', end: 'Net cash flow', iconOf: n => headOf(n)?.icon || 'tag', hue: n => headOf(n).hue, redraw: flow,
+      pickInc: () => pick({ k: 'inc' }), pick: n => { const p = n.path.split('\u0001').slice(1); pick(n.col < 2 ? { k: 'inc', prop: p[0], cat: p[1] } : p[0] === 'Lost rent' ? { k: 'lost', prop: p[1] } : { k: headOf(p[0]).k, cat: p[1], prop: p[2] }); },
       pickCut: p => pick({ k: 'lost', prop: p }) });
   }
 
@@ -210,7 +211,7 @@ window.RealEstate = D => {
   function byProperty() {
     const ms = period(), all = props().map(p => [p, total(ms, p)]);
     $('re-ph').textContent = 'By property in ' + periodName(); $('re-pbox').hidden = !!prop || all.length < 2;
-    grid('re-pt', 'Property', all.map(([p, t]) => [btn(p, 'chevron-right', () => { prop = p; sel = null; view.focus = []; closeForm(); draw(); $('re-props').scrollIntoView({ block: 'center' }); $('re-props').querySelector('[aria-pressed=true]')?.focus({ preventScroll: true }); }, { class: 'lnk' }), t]), total(ms, ''));
+    grid('re-pt', 'Property', all.map(([p, t]) => [btn(p, 'chevron-right', () => { prop = p; sel = null; closeForm(); draw(); $('re-props').scrollIntoView({ block: 'center' }); $('re-props').querySelector('[aria-pressed=true]')?.focus({ preventScroll: true }); }, { class: 'lnk' }), t]), total(ms, ''));
   }
   const byMonth = () => { $('re-mh').textContent = `See every month of ${year()} as a table`; grid('re-mt', 'Month', yearMonths().map(m => [short(m), total([m])]), total(yearMonths())); };
 
@@ -302,7 +303,7 @@ window.RealEstate = D => {
   }
   /** A different sheet, file or sample was opened. */
   function reset(sample) {
-    turn++; rows = []; bad = []; at = ''; roll.reset(); prop = ''; sel = null; view.focus = []; every = false; state = 'stale'; closeForm();
+    turn++; rows = []; bad = []; at = ''; roll.reset(); prop = ''; sel = null; every = false; state = 'stale'; closeForm();
     mem = sample ? SAMPLE.map((v, i) => ({ row: i + 2, v: [...v] })) : [];
   }
 
