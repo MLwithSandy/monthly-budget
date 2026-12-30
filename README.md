@@ -51,7 +51,7 @@ Before saving, the page checks that the row has not changed in the sheet since i
 
 - `index.html`: the page
 - `sheets.js`: Google sign-in, reading and saving
-- `realestate.js`, `realestate.css`: the Real Estate Cash Flow page. The month strip, Sankey diagram and item list are shared with the budget page and live in `index.html`, so the pages look the same
+- `realestate.js`, `realestate.css`: the Real Estate Cash Flow page. The Sankey diagram and item list are shared with the budget page and live in `index.html`
 - `config.js`: the OAuth client ID
 - `dummy-budget.csv`: made-up data in the sheet's format
 
