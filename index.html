@@ -91,7 +91,7 @@ svg use{pointer-events:none}.nd{rx:4px}dialog{border-radius:16px}dialog h3{displ
 @media(max-width:600px){.top.band{position:relative}#burger{position:absolute;left:16px;top:16px}}
 @media(prefers-reduced-motion:reduce){#nav{transition:none}}
 body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{display:none}
-</style><link rel="stylesheet" href="realestate.css?v=3"></head><body data-page="budget">
+</style><link rel="stylesheet" href="realestate.css?v=4"></head><body data-page="budget">
 <!-- Icons: Lucide, ISC License, copyright Lucide Contributors and Cole Bemis -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
@@ -190,9 +190,9 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <section class="band src" id="re-msg" hidden></section>
 <div id="re-body" hidden>
 <div id="re-props" role="group" aria-label="Property"></div>
-<section class="band src" aria-labelledby="re-h"><div class="re-head"><h2 id="re-h">Cash flow by month</h2><div class="step" role="group" aria-label="Choose a year and month"><button type="button" id="re-prev" aria-label="Previous year" title="Previous year"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-year" aria-label="Year"></select><button type="button" id="re-next" aria-label="Next year" title="Next year"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><select id="re-month" aria-label="Month"></select></div></div>
-<div id="re-key"></div><div id="re-cbox"><svg id="re-chart" role="group" aria-label="Income, costs and net cash flow for each month of the year"></svg></div>
-<p class="soft hint">Select a month to see its details, or select it again for the whole year. <span id="re-later">Paler months are still to come.</span></p>
+<section class="band src" aria-labelledby="re-h"><div class="re-head"><h2 id="re-h">Cash flow by month</h2><div class="step" role="group" aria-label="Choose a month"><button type="button" id="re-first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button type="button" id="re-prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="re-month" aria-label="Month"></select><button type="button" id="re-next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button type="button" id="re-last" aria-label="Last month" title="Last month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div>
+<div id="re-key"></div><div id="re-cbox"><svg id="re-axis" aria-hidden="true"></svg><div><div class="strip" id="re-strip"><svg id="re-chart" role="group" aria-label="Income, costs and net cash flow for each month"></svg></div><input type="range" class="slide" id="re-slide" min="0" value="0" step="1" aria-label="Scroll through months"></div></div>
+<p class="soft hint"><span id="re-again"></span> <span id="re-later">Paler months are still to come.</span></p>
 </section>
 <section class="band tiles" id="re-tiles"></section>
 <section class="band src" aria-labelledby="re-wh"><h2 id="re-wh"></h2><div id="re-look" role="group" aria-label="Part of the cash flow shown" hidden></div><div class="scroll" id="re-box"><svg id="re-svg" role="group" aria-label="Real estate Sankey diagram"></svg></div>
@@ -221,7 +221,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <!-- raise v whenever one of these files, or realestate.css above, changes, so browsers do not run an old copy -->
 <script src="config.js?v=5"></script>
 <script src="sheets.js?v=6"></script>
-<script src="realestate.js?v=3"></script>
+<script src="realestate.js?v=4"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -460,7 +460,7 @@ function scroller(b,s){let shown='',width=0;
  const slider=()=>{const room=b.scrollWidth-b.clientWidth;s.hidden=room<2;s.max=Math.max(1,room);s.value=b.scrollLeft;s.style.setProperty('--tw',Math.max(48,b.clientWidth/b.scrollWidth*b.clientWidth)+'px')};
  b.addEventListener('scroll',()=>{s.value=b.scrollLeft},{passive:true});s.oninput=()=>{b.scrollLeft=+s.value};
  return{reset(){shown=''},place(cur){const c=b.querySelector('[aria-current]');
-  if(c&&(cur!==shown||b.clientWidth!==width)){if(width!==b.clientWidth)shown='';width=b.clientWidth;b.scrollTo({left:c.offsetLeft-(b.clientWidth-c.offsetWidth)/2,behavior:shown&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});shown=cur}
+  if(c&&(cur!==shown||b.clientWidth!==width)){if(width!==b.clientWidth)shown='';width=b.clientWidth;const r=c.getBoundingClientRect();b.scrollTo({left:b.scrollLeft+r.left-b.getBoundingClientRect().left-(b.clientWidth-r.width)/2,behavior:shown&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});shown=cur}
   slider()}}}
 const roll=scroller($('strip'),$('slide'));
 function strip(){
@@ -584,7 +584,7 @@ $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.pat
  const swap=k<0&&off.delete(old.who);if(swap)off.add(to);if(!sel.inc&&k===0&&!hues.has(to))hues.set(to,hues.get(old.path[0]));
  commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
-estate=RealEstate({$,ic,chip,el,txt,sankey,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
+estate=RealEstate({$,ic,chip,el,txt,scroller,sankey,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
 // the menu. A new page needs a line here, a box in the HTML that shows for its data-page, and a call when it opens; its id is also its address, as in #real-estate
 const PAGES=[{id:'budget',name:'Income & Expense Tracking',icon:'wallet',open:()=>draw()},{id:'real-estate',name:'Real Estate Cash Flow',icon:'building-2',open:()=>{if(!$('app').hidden)estate.load()}}];
 $('nav').append(...PAGES.map(p=>{const a=document.createElement('a'),s=document.createElement('span');a.href='#'+p.id;a.id='nav-'+p.id;s.textContent=p.name;a.title=p.name;a.append(ic(p.icon),s);a.onclick=()=>drawer(false);return a}));
