@@ -6,6 +6,8 @@ Monthly Budget Dashboard: totals, a month-by-month strip and a Sankey diagram of
 
 Both pages can be viewed **Monthly**, **Quarterly** or **Annual**. A quarter or year always covers its whole calendar period, so an item without a month counts 3 times in a quarter and 12 times in a year.
 
+The diagram shows income in one block on the left, a stream to a card for each category, and the total and what is left at the bottom. Stream widths are in proportion to the amounts. An arrow beside an item opens the levels inside it.
+
 ## Turn on GitHub Pages
 
 1. GitHub Free only publishes public repositories. If this one is private: Settings > General > Danger Zone > Change visibility.
