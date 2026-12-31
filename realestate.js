@@ -40,7 +40,7 @@ window.RealEstate = D => {
     ['Garden studio', 'Tax', 'Property tax', 690, 'Yearly', '2026-11', '', '']
   ];
 
-  let rows = [], bad = [], mem = [], state = 'stale', why = '', turn = 0;
+  let rows = [], bad = [], mem = [], state = 'stale', why = '', turn = 0, reading = null;
   let months = [], at = '', prop = '', sel = null, every = false, open = store('re-items') === 'open', selOpen = true, cur = null;
   // sel is what was picked in the diagram or the totals: {k, cat, prop}
   const view = { w: 0, open: new Set(), zoom: [] };
@@ -289,12 +289,22 @@ window.RealEstate = D => {
     } finally { D.setBusy(false); }
   }
   /** Reads the tab when the page is opened for the first time, or again when asked. */
-  async function load(again) {
+  function load(again) {
+    if (state === 'loading') { draw(); return reading; }
+    return reading = fetchRows(again);
+  }
+  async function fetchRows(again) {
     if (!D.link()) { if (state === 'stale') take({ rows: mem }); else draw(); return; }
-    if (state === 'loading' || (!again && state !== 'stale')) return draw();
+    if (!again && state !== 'stale') return draw();
     const id = ++turn, had = state === 'ready'; if (!had) { state = 'loading'; draw(); }
     try { const d = await D.call('getEstate', D.link()); if (id === turn) take(d); }
     catch (e) { if (id !== turn) return; state = /NOTAB/.test(e.message) ? 'none' : 'error'; why = e.message; draw(); }
+  }
+  /** What the PDF report needs of every property, whatever is chosen on the page. Null if the sheet has no Real Estate tab. */
+  async function facts() {
+    if (state !== 'ready') await load(state === 'error');
+    if (state === 'error') throw new Error(why);
+    return state === 'ready' ? { rows, bad, months, props: props(), total, hits, when, TYPES, COSTS } : null;
   }
   async function addTab(data) {
     if (D.busy()) return; const id = turn; D.setBusy(true); say('Adding the Real Estate tab…');
@@ -322,5 +332,5 @@ window.RealEstate = D => {
   };
   new ResizeObserver(() => { if (state === 'ready' && D.shown() && $('re-box').clientWidth && $('re-box').clientWidth !== view.w) { chart(); flow(); } }).observe($('re-box'));
   // the budget was read again, so read this again too the next time the page is opened
-  return { draw, load, reset, stale: () => { if (D.link()) state = 'stale'; } };
+  return { draw, load, reset, facts, at: () => at, stale: () => { if (D.link()) state = 'stale'; } };
 };
