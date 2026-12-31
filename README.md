@@ -10,6 +10,12 @@ The diagram has five styles, chosen beside its title: **Flow**, **Classic** (the
 
 Flow shows income in one block on the left, a stream to a card for each category, and the total and what is left at the bottom. Stream widths are in proportion to the amounts. An arrow beside an item opens the levels inside it.
 
+## PDF report
+
+The button beside the amount and % switch exports an A4 landscape report of the period on screen, monthly, quarterly or annual: cover, contents, executive summary, points to review, charts with takeaways and explanations, lists of every item, and definitions. Either page and the item lists can be left out.
+
+The PDF is made in the browser and is not sent anywhere. Its text and page titles are written from the figures by fixed rules in `report.js`; the last chapter of the report lists them.
+
 ## Turn on GitHub Pages
 
 1. GitHub Free only publishes public repositories. If this one is private: Settings > General > Danger Zone > Change visibility.
@@ -60,6 +66,8 @@ Before saving, the page checks that the row has not changed in the sheet since i
 - `charts.js`: the Steps, Map and Ring diagrams
 - `classic.js`: the Classic Sankey
 - `realestate.js`, `realestate.css`: the Real Estate Cash Flow page. The Sankey diagram and item list are shared with the budget page and live in `index.html`
+- `report.js`: the PDF report
+- `lib/`: [jsPDF](https://github.com/parallax/jsPDF) 4.2.1 (MIT) and the DM Sans letters for the PDF (SIL Open Font License), loaded only when a report is made
 - `config.js`: the OAuth client ID
 - `dummy-budget.csv`: made-up data in the sheet's format
 

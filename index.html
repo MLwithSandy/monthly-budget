@@ -55,6 +55,7 @@ td.a,th.a{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:500}
 @media(max-width:600px){table{font-size:14px}:is(#edit,#re-edit) thead{display:none}:is(#items,#re-items) tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}:is(#items,#re-items) td{border:0;padding:0}:is(#items,#re-items) td:nth-child(1){font-size:16px}:is(#items,#re-items) td:nth-child(3){grid-area:1/2;font-size:16px;font-weight:600}:is(#items,#re-items) .row{gap:4px}:is(#items,#re-items) .row button{padding:0;width:44px;font-size:0;gap:0}:is(#items,#re-items) .row button[data-sure]{width:auto;padding:0 10px;font-size:14px;gap:6px}:is(#items,#re-items) tr{align-items:center}}
 :is(#items,#re-items) button{white-space:nowrap}
+#rep{width:min(640px,calc(100vw - 32px))}#rf .soft{margin:14px 0}#rmsg{margin:12px 0 0}#rmsg:empty{display:none}
 
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:500}button:not(:disabled):hover,.btn:hover{border-color:var(--act)}
@@ -138,6 +139,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
 <symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol>
 <symbol id="i-file-up" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 12v6" /> <path d="m15 15-3-3-3 3" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
 <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /> <path d="M8.5 2h7" /> <path d="M7 16h10" /></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
 <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
@@ -186,7 +188,7 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 </defs></svg>
 <nav id="nav" aria-label="Main menu"><button type="button" id="navt" aria-controls="nav"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button></nav><div id="shade"></div>
 <header class="band top"><button type="button" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><div><h1 id="h1">Income &amp; Expense Tracking</h1><p id="status" class="soft" role="status"></p></div>
-<div class="corner"><div class="seg" role="group" aria-label="Show values as"><button id="u-amt" aria-pressed="true" aria-label="Amounts"></button><button id="u-pct" aria-pressed="false" aria-label="Percent of income">%</button></div><button id="refresh" class="ico" hidden aria-label="Reload sheet" title="Reload sheet"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><a class="btn ico" id="open" target="_blank" rel="noopener" hidden aria-label="Open sheet in Google Sheets" title="Open sheet in Google Sheets"><svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a><button id="set" aria-haspopup="dialog"><svg class="i gear" aria-hidden="true"><use href="#i-settings"/></svg><i id="ini" aria-hidden="true"></i><span id="nm">Settings</span><svg class="i dn" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div></header>
+<div class="corner"><div class="seg" role="group" aria-label="Show values as"><button id="u-amt" aria-pressed="true" aria-label="Amounts"></button><button id="u-pct" aria-pressed="false" aria-label="Percent of income">%</button></div><button id="pdf" class="ico" hidden aria-haspopup="dialog" aria-label="Export as PDF report" title="Export as PDF report"><svg class="i" aria-hidden="true"><use href="#i-file-down"/></svg></button><button id="refresh" class="ico" hidden aria-label="Reload sheet" title="Reload sheet"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><a class="btn ico" id="open" target="_blank" rel="noopener" hidden aria-label="Open sheet in Google Sheets" title="Open sheet in Google Sheets"><svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg></a><button id="set" aria-haspopup="dialog"><svg class="i gear" aria-hidden="true"><use href="#i-settings"/></svg><i id="ini" aria-hidden="true"></i><span id="nm">Settings</span><svg class="i dn" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div></header>
 <dialog id="gate" aria-labelledby="gt"><div class="top"><h2 id="gt">Settings</h2><button id="cls" data-i="x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Close</button></div>
 <p id="who" role="status"></p><p><a class="btn" id="other" target="_top" hidden data-i="user-round-cog"><svg class="i" aria-hidden="true"><use href="#i-user-round-cog"/></svg>Use another Google account</a></p>
 <div class="cols"><div class="ways"><form id="lf"><h3><svg class="i" aria-hidden="true"><use href="#i-sheet"/></svg>Google Sheet</h3><label>Link to the sheet<input id="link" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" required autocomplete="off"></label><button class="main" id="go">Open sheet</button><button type="button" id="mk" hidden>Add a Budget tab with sample rows</button><p id="gerr" class="bad" role="alert"></p></form>
@@ -197,6 +199,10 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <label>Levels shown<select id="depth"></select></label></div>
 <div><label>Appearance<select id="theme"><option value="">Same as my device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
 <div><label>Currency<select id="cur"><option value="$">$ Dollar</option><option value="€">€ Euro</option><option value="£">£ Pound</option><option value="₹">₹ Rupee</option><option value="CHF ">CHF Swiss franc</option><option value="">No symbol</option></select></label></div><p id="pst" class="soft" role="status"></p></div></div></dialog>
+<dialog id="rep" aria-labelledby="rt"><div class="top"><h2 id="rt">Export as PDF report</h2><button id="rcls" data-i="x"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Close</button></div>
+<p id="rwhen"></p><form id="rf"><fieldset><legend>Include</legend><div class="ppl"><label><input type="checkbox" id="r-budget" checked>Income &amp; Expense Tracking</label><label><input type="checkbox" id="r-estate" checked>Real Estate Cash Flow</label><label><input type="checkbox" id="r-items" checked>Lists of every item</label></div></fieldset>
+<p class="soft">A4 landscape, with a cover, contents, summary, charts with explanations, and definitions. It is made on this device and not sent anywhere.</p>
+<div class="row"><button class="main" id="rgo" data-i="file-down"><svg class="i" aria-hidden="true"><use href="#i-file-down"/></svg>Download PDF</button><a class="btn" id="ropen" target="_blank" hidden><svg class="i" aria-hidden="true"><use href="#i-external-link"/></svg>Open the report</a></div><p id="rmsg" role="status"></p></form></dialog>
 <div id="app" hidden>
 <section class="band months" aria-labelledby="mh"><div class="key"><h2 id="mh">Month by month</h2><span><i class="ki"></i>Income</span><span><i class="kr"></i>Recurring</span><span><i class="ko"></i>One-off</span><span><i class="ks"></i>Savings</span>
 <div class="when"><div class="seg per" role="group" aria-label="View by"></div><div class="step" role="group"><button id="first" aria-label="First month" title="First month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button><button id="prev" aria-label="Previous month" title="Previous month"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><select id="month" aria-label="Month"></select><button id="next" aria-label="Next month" title="Next month"><svg class="i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button id="last" aria-label="Latest month" title="Latest month"><svg class="i" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button></div></div></div>
@@ -262,7 +268,8 @@ body:not([data-page=budget]) #app,body:not([data-page=real-estate]) #estate{disp
 <script src="sheets.js?v=8"></script>
 <script src="charts.js?v=1"></script>
 <script src="classic.js?v=1"></script>
-<script src="realestate.js?v=8"></script>
+<script src="realestate.js?v=9"></script>
+<script src="report.js?v=1"></script>
 <script>
 {
 const SAMPLE=[["", "Income", "Me", "Salary", "", "", "", "", "", "", 6600, ""],
@@ -564,7 +571,7 @@ const web=!remote&&!!window.BudgetSheets?.ready;
 if(web)BudgetSheets.sample=SAMPLE;
 const call=(fn,...a)=>web?BudgetSheets.call(fn,...a):new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
 const OPEN=web?'Sign in and open sheet':'Open sheet';
-let mem=[],link='',from='',book='',app='';
+let mem=[],link='',from='',book='',app='',readAt=null;
 async function server(fn,ops){
  if(link)return call(fn,link,...(ops?[ops]:[]));
  if(ops){for(const o of ops)if(o.now){if(o.row)mem.find(x=>x.row===o.row).v=o.now;else mem.push({row:Math.max(1,...mem.map(x=>x.row))+1,v:o.now})}
@@ -572,10 +579,10 @@ async function server(fn,ops){
  return{rows:mem.map(x=>({row:x.row,v:[...x.v]}))}}
 function setBusy(b){busy=b;document.querySelectorAll('#edit button:not(#ex),#refresh,#re-msg button,#re-items button,#re-f .main').forEach(e=>e.disabled=b)}
 const stamp=()=>link?`From ${book?`“${book}”`:'your Google Sheet'}. Last refreshed: ${new Date().toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}`:from+' Changes here are not saved.';
-const take=d=>{book=d.name||'';if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
+const take=d=>{book=d.name||'';readAt=new Date();if(d.url){$('open').href=d.url;$('open').hidden=false}setRows(d.rows)};
 async function load(){if(busy)return;setBusy(true);say('Reading your Google Sheet…');try{take(await server('getData'));if(page==='real-estate')await estate.load(true);else estate.stale();say(stamp());flush()}catch(e){say('Could not read the sheet: '+e.message,true)}finally{setBusy(false)}}
 // the launch screen: a source is only shown once it has been read
-function show(d,p,sample){at='';roll.reset();hues.clear();opened.clear();view.zoom=[];off.clear();if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
+function show(d,p,sample){at='';roll.reset();hues.clear();opened.clear();view.zoom=[];off.clear();if(p)usePrefs(p,d.rows);sel=null;closeForm();$('gate').close();$('app').hidden=$('view').hidden=false;$('refresh').hidden=!link;$('pdf').hidden=false;$('open').hidden=true;estate.reset(sample);$('estate').hidden=false;take(d);say(stamp());if(page==='real-estate')estate.load()}
 // the view settings live in the sheet as one shared set; without a sheet they stay in this browser
 let want=null,keeping=false,prefsOk=false;
 const pickOpt=(id,t)=>[...$(id).options].find(o=>[o.value.trim(),o.text].some(x=>x.toLowerCase()===t.toLowerCase()));
@@ -629,6 +636,21 @@ $('ren').onsubmit=e=>{e.preventDefault();const to=$('rn').value.trim(),k=sel.pat
  commit(ops,`Renamed in ${ops.length} ${ops.length===1?'row':'rows'}.`).then(()=>{if($('status').className==='bad'){sel=null;panel()}else if(k<0&&off.size)keep()})};
 
 estate=RealEstate({per:()=>per,perOf,perMonths,perList,perName,stepper,$,ic,chip,el,txt,scroller,diagram,itemRow,money,val,pct,month,monthName,addM,amount,store,say,ink,call,stamp,setBusy,link:()=>link,busy:()=>busy,asPct:()=>asPct,shown:()=>page==='real-estate'&&!$('app').hidden});
+// the PDF report: covers the period and view on screen, for the pages ticked in its window
+const nowAt=()=>page==='real-estate'?estate.at():at;
+const report=Report({money,pct,monthName,addM,iconFor,perOf,perMonths,perList,perName,per:()=>per,view:()=>PER[per].view,at:nowAt,cur:()=>$('cur').value,
+ budget:()=>({rows,bad,months,off,within,hue:c=>hues.get(c)||'var(--in)'}),
+ source:tab=>link?`Google Sheet${book?` “${book}”`:''}${tab?`, ${tab} tab`:''}, read on ${readAt.toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}`:from==='Sample data.'?'sample data, not real figures':tab==='Real Estate'?'entries made on the dashboard':'a CSV file opened in the dashboard'});
+let made='';
+const clearReport=()=>{if(made)URL.revokeObjectURL(made);made='';$('ropen').hidden=true;$('rmsg').textContent='';$('rmsg').className=''};
+$('pdf').onclick=()=>{clearReport();$('rwhen').textContent=`The report covers ${perName(nowAt())} (${PER[per].view.toLowerCase()} view), as chosen on the dashboard. To report on another period, choose it there first.`;$('rep').showModal()};
+$('rcls').onclick=()=>$('rep').close();
+$('rf').onsubmit=async e=>{e.preventDefault();clearReport();const want={budget:$('r-budget').checked,estate:$('r-estate').checked,items:$('r-items').checked},msg=(t,bad)=>{$('rmsg').textContent=t;$('rmsg').className=bad?'bad':''};
+ if(!want.budget&&!want.estate)return msg('Tick at least one of the two pages.',true);
+ $('rgo').disabled=true;msg('Making the report…');
+ try{const r=await report.build(want,want.estate?await estate.facts():null),a=document.createElement('a');made=URL.createObjectURL(r.blob);a.href=$('ropen').href=made;a.download=r.file;document.body.append(a);a.click();a.remove();$('ropen').hidden=false;
+  msg(`Done: ${r.pages} pages, saved as ${r.file}.`+(r.skipped.length?` Nothing is entered for ${r.skipped.join(' or ')} yet, so that part is left out.`:''))}
+ catch(x){msg('The report was not made: '+x.message,true)}finally{$('rgo').disabled=false}};
 // the menu. A new page needs a line here, a box in the HTML that shows for its data-page, and a call when it opens; its id is also its address, as in #real-estate
 const PAGES=[{id:'budget',name:'Income & Expense Tracking',icon:'wallet',open:()=>draw()},{id:'real-estate',name:'Real Estate Cash Flow',icon:'building-2',open:()=>{if(!$('app').hidden)estate.load()}}];
 $('nav').append(...PAGES.map(p=>{const a=document.createElement('a'),s=document.createElement('span');a.href='#'+p.id;a.id='nav-'+p.id;s.textContent=p.name;a.title=p.name;a.append(ic(p.icon),s);a.onclick=()=>drawer(false);return a}));
